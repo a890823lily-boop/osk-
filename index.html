@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩五日行程</title>
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，分頁切換總覽、航班、那霸飯店、每天的時間軸與出發前清單，不必一直往下捲。總覽有沖繩海與跨海大橋插畫和五天摘要卡，航班是登機證卡片，清單可勾選。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單，不必一直往下捲。總覽有沖繩海與跨海大橋插畫和五天摘要卡，航班是登機證卡片，清單可勾選。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -33,21 +33,24 @@ h2{font-size:clamp(28px,4.5vw,42px)}
 /* header + tabs */
 html,body{height:100%}
 body{display:flex;flex-direction:column}
-.top{background:var(--deep);color:#fff;flex:none}
+.hdr{background:var(--deep);color:#fff;flex:none}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px) 6px}
-.top h1{font-size:clamp(24px,4vw,34px)}
+.hdr h1{font-size:clamp(24px,4vw,34px)}
 .dates{font-weight:700;color:#9ff0e6;margin-top:4px}
 .cd{display:inline-flex;align-items:baseline;gap:6px;background:var(--hib);color:#fff;border-radius:12px;padding:6px 14px;font-weight:700}
 .cd b{font-size:26px;line-height:1}
-@media(max-width:600px){.hd{flex-wrap:nowrap;padding-top:12px}.top h1{font-size:22px}.dates{font-size:14px}.cd{flex-direction:column;align-items:center;gap:0;padding:6px 10px;font-size:13px}.cd span:last-child{display:none}}
+@media(max-width:600px){.hd{flex-wrap:nowrap;padding-top:12px}.hdr h1{font-size:22px}.dates{font-size:14px}.cd{flex-direction:column;align-items:center;gap:0;padding:6px 10px;font-size:13px}.cd span:last-child{display:none}}
 nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px) 10px}
 nav a{flex:none;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;color:#cfe9ee}
 nav a:hover{background:rgba(255,255,255,.12)}
 nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 nav a[aria-selected=true]{background:#fff;color:var(--deep)}
-main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.pane{display:none;min-height:100%}
-.pane.on{display:block}
+main{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always}
+.pane.check{background:var(--sea)}
+.hint{display:none;text-align:center;color:var(--mute);font-size:13px;align-self:center}
+@media(hover:none){.hint{display:block}}
 .pager{flex:none;width:100%;display:flex;justify-content:space-between;gap:10px;padding:8px max(5vw,16px);border-top:1px solid var(--line);background:var(--bg);max-width:none}
 .pager button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--sea);background:transparent;color:inherit;cursor:pointer}
 .pager button:disabled{visibility:hidden}
@@ -65,7 +68,7 @@ footer{display:none}
 @media(max-width:760px){.ov{grid-template-columns:1fr}.ov svg{max-height:30vh;object-fit:cover}}
 /* flights */
 .passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:26px}
-.pass{background:var(--zone);border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) 120px;overflow:hidden}
+.pass{background:var(--zone);border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,22vw,120px);overflow:hidden}
 .pass .m{padding:22px 24px}
 .pass .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-weight:700}
 .pass .route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:16px 0 10px}
@@ -77,7 +80,8 @@ footer{display:none}
 .pass .plane::after{content:"✈";position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:20px;color:var(--hib)}
 .pass .city{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
 .pass .stub{background:var(--hib);color:#fff;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;border-left:2px dashed rgba(255,255,255,.6)}
-.pass .stub b{font-size:26px;line-height:1.1}
+.pass .stub b{font-size:clamp(20px,5vw,26px);line-height:1.1}
+@media(max-width:600px){.pass .m{padding:18px 16px}.pass .stub{padding:18px 12px}.pass .city{font-size:14px;gap:8px}.pass .city span:last-child{text-align:right}}
 .pass .note{margin:14px 0 0;font-size:15px}
 
 /* hotel */
@@ -134,13 +138,13 @@ footer p{margin:0 0 6px}
 </head>
 <body>
 
-<header class="top">
+<header class="hdr">
  <div class="w hd">
   <div><h1>沖繩五日行程</h1><div class="dates">2027/1/24（日）– 1/28（四）</div></div>
   <div class="cd" id="cd"><span>距離出發</span><b id="cdn">—</b><span>天</span></div>
  </div>
  <nav aria-label="分頁"><div class="scroll w" id="tabs" role="tablist">
-  <a href="#home">總覽</a><a href="#flights">航班</a><a href="#hotel">住宿</a><a href="#d1">1/24</a><a href="#d2">1/25</a><a href="#d3">1/26</a><a href="#d4">1/27</a><a href="#d5">1/28</a><a href="#todo">清單</a>
+  <a href="#home">總覽</a><a href="#flights">航班住宿</a><a href="#d1">1/24</a><a href="#d2">1/25</a><a href="#d3">1/26</a><a href="#d4">1/27</a><a href="#d5">1/28</a><a href="#todo">清單</a>
  </div></nav>
 </header>
 <main id="main">
@@ -192,9 +196,9 @@ footer p{margin:0 0 6px}
  </div>
 </section>
 
-<section class="band pane" id="flights">
+<section class="pane" id="flights"><div class="band">
  <div class="w">
-  <h2>航班：樂桃航空 A320</h2>
+  <h2>航班：樂桃 A320</h2>
   <div class="passes">
    <article class="pass">
     <div class="m">
@@ -218,9 +222,8 @@ footer p{margin:0 0 6px}
    </article>
   </div>
  </div>
-</section>
-
-<section class="band pane hotel" id="hotel">
+</div>
+<div class="band hotel" id="hotel">
  <div class="w">
   <h2>住宿：HOTEL STRATA NAHA</h2>
   <div class="hgrid">
@@ -245,7 +248,7 @@ footer p{margin:0 0 6px}
    </div>
   </div>
  </div>
-</section>
+</div></section>
 
 
 
@@ -324,7 +327,7 @@ footer p{margin:0 0 6px}
 </section>
 
 </main>
-<div class="pager w"><button id="prev" type="button">← 上一頁</button><button id="next" type="button">下一頁 →</button></div>
+<div class="pager w"><button id="prev" type="button">← 上一頁</button><span class="hint">左右滑動切換</span><button id="next" type="button">下一頁 →</button></div>
 <footer class="band">
  <div class="w">
   <p>1 月的那霸白天約 20°C，早晚和海邊風大，帶件外套。</p>
@@ -357,12 +360,19 @@ footer p{margin:0 0 6px}
  cl.addEventListener('change',e=>{done[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}upd()});
  upd();
 
- const ids=[...document.querySelectorAll('.pane')].map(p=>p.id),tabs=[...document.querySelectorAll('#tabs a')],main=document.getElementById('main'),pv=document.getElementById('prev'),nx=document.getElementById('next');
- const show=id=>{if(!ids.includes(id))id='home';for(const p of document.querySelectorAll('.pane'))p.classList.toggle('on',p.id===id);for(const t of tabs){const on=t.getAttribute('href')==='#'+id;t.setAttribute('aria-selected',on);if(on)t.scrollIntoView({block:'nearest',inline:'nearest'})}main.scrollTop=0;const i=ids.indexOf(id);pv.disabled=i===0;nx.disabled=i===ids.length-1;cur=i};
- let cur=0;
- const go=i=>{if(i>=0&&i<ids.length){history.replaceState(null,'','#'+ids[i]);show(ids[i])}};
+ const panes=[...document.querySelectorAll('.pane')],ids=panes.map(p=>p.id),tabs=[...document.querySelectorAll('#tabs a')],main=document.getElementById('main'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let cur=-1;
+ const mark=i=>{if(i===cur)return;cur=i;for(const t of tabs){const on=t.getAttribute('href')==='#'+ids[i];t.setAttribute('aria-selected',on);if(on)t.scrollIntoView({block:'nearest',inline:'nearest'})}pv.disabled=i===0;nx.disabled=i===ids.length-1;history.replaceState(null,'','#'+ids[i])};
+ const go=(i,smooth=true)=>{if(i<0||i>=ids.length)return;main.scrollTo({left:panes[i].offsetLeft,behavior:smooth&&!calm?'smooth':'auto'});mark(i)};
+ const idx=id=>{if(id==='hotel')return ids.indexOf('flights');const i=ids.indexOf(id);return i<0?0:i};
+ const show=(id,smooth)=>{const i=idx(id);go(i,smooth);if(id==='hotel')document.getElementById('hotel').scrollIntoView()};
+ for(const t of tabs)t.addEventListener('click',e=>{e.preventDefault();show(t.getAttribute('href').slice(1))});
+ for(const a of document.querySelectorAll('.dc'))a.addEventListener('click',e=>{e.preventDefault();show(a.getAttribute('href').slice(1))});
+ let st;main.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>mark(Math.round(main.scrollLeft/main.clientWidth)),60)},{passive:true});
+ const ro=new ResizeObserver(()=>{if(cur>=0)main.scrollLeft=panes[cur].offsetLeft});ro.observe(main);
  pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
- addEventListener('hashchange',()=>show(location.hash.slice(1)));
+ addEventListener('hashchange',()=>{const i=idx(location.hash.slice(1));if(i!==cur)go(i)});
  addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  const dep=new Date(2027,0,24),ret=new Date(2027,0,28);
@@ -371,7 +381,7 @@ footer p{margin:0 0 6px}
  else if(today<=ret)cd.innerHTML='<b>旅途中</b>';
  else cd.innerHTML='<b>旅程結束，歡迎回家</b>';
  const tripDay=n<=0&&today<=ret?'d'+(1-n):'';
- show(location.hash.slice(1)||tripDay||'home');
+ show(location.hash.slice(1)||tripDay||'home',false);
 }
 </script>
 </body>
