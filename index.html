@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩五日行程</title>
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。插畫風的度假手冊，海水藍配扶桑花紅，每天有自己的主色和插畫：飛機、鯨鯊、鳥居與達摩、海灘、日出。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。插畫風的度假手冊，海水藍配扶桑花紅，每天有自己的主色和插畫：飛機、鯨鯊、鳥居與達摩、海灘、日出。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -125,6 +125,17 @@ dd{margin:0}
 .cl input:checked+span{text-decoration:line-through;color:var(--mute)}
 .tips{color:var(--mute);font-size:15px;margin-top:18px}
 .body{margin-top:18px}
+
+.av{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid var(--sun);flex:none}
+.ttl{display:flex;align-items:center;gap:12px}
+.buddy{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.buddy img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow);transform:rotate(-5deg);flex:none}
+.buddy:nth-of-type(2n) img{transform:rotate(4deg)}
+.say{position:relative;background:var(--card);border:3px solid var(--c);border-radius:20px;padding:10px 16px;font-family:var(--disp);font-size:18px;line-height:1.35;box-shadow:var(--shadow)}
+.say::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:12px solid var(--c);border-left:0}
+.say small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mute)}
+.cats{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:6px}
+.cats img{width:110px;height:110px;border-radius:18px;object-fit:cover;flex:none;scroll-snap-align:start;border:4px solid #fff;box-shadow:var(--shadow)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -132,7 +143,7 @@ dd{margin:0}
 
 <header class="hdr">
  <div class="w hd">
-  <div><h1>沖繩五日行程</h1><div class="dates">2027/1/24（日）– 1/28（四）</div></div>
+  <div class="ttl"><img class="av" src="img/cat-hi.jpg" alt="抱抱"><div><h1>沖繩五日行程</h1><div class="dates">2027/1/24（日）– 1/28（四）</div></div></div>
   <div class="cd" id="cd">距離出發<b id="cdn">—</b>天</div>
  </div>
  <nav class="w" aria-label="分頁"><div id="tabs">
@@ -176,7 +187,8 @@ dd{margin:0}
   <h2>めんそーれ 沖繩！</h2>
   <p>5 天 4 夜 · 那霸出發</p>
  </div>
- <div class="w">
+ <div class="w body">
+  <div class="buddy"><img src="img/cat-hi.jpg" alt="抱抱睜大眼睛看鏡頭"><div class="say">我是抱抱！這趟沖繩我也要一起去喵～<small>— 抱抱</small></div></div>
   <div class="cards">
    <a class="dc" href="#d1" style="--c:#ff8a4c"><span class="dd">1/24<small>日</small></span><b>飛往那霸</b><span>18:20 起飛 · 20:50 抵達</span></a>
    <a class="dc" href="#d2" style="--c:#13a7bd"><span class="dd">1/25<small>一</small></span><b>美麗海一日遊</b><span>08:20 縣廳前集合</span></a>
@@ -190,6 +202,7 @@ dd{margin:0}
 <section class="pane" id="flights">
  <div class="w body">
   <h2 class="sec">航班 · 樂桃 A320</h2>
+  <div class="buddy"><img src="img/cat-box.jpg" alt="抱抱坐在收納箱裡"><div class="say">我已經把自己裝箱了，記得帶我上飛機！<small>— 抱抱</small></div></div>
   <div class="passes">
    <article class="pass">
     <div class="m">
@@ -214,6 +227,7 @@ dd{margin:0}
   </div>
 
   <h2 class="sec" id="hotel" style="margin-top:30px">住宿 · 4 晚</h2>
+    <div class="buddy"><img src="img/cat-bed.jpg" alt="抱抱窩在毯子上撒嬌"><div class="say">飯店的床我先幫你們試睡，很軟喔！<small>— 抱抱</small></div></div>
   <div class="hotel">
    <div class="ph">
     <img src="img/hotel.jpg" alt="HOTEL STRATA NAHA 夜間外觀，旁邊就是單軌電車站">
@@ -257,6 +271,7 @@ dd{margin:0}
   </svg>
  </div></div>
  <div class="w body">
+  <div class="buddy"><img src="img/cat-go.jpg" alt="抱抱張嘴喵喵叫"><div class="say">出發囉！窗邊的位子是我的！<small>— 抱抱</small></div></div>
   <ol class="tl">
    <li><span class="tm">16:20</span><div class="bx"><span class="ti">抵達桃園機場第 1 航廈報到</span><p>樂桃櫃台托運、出境。</p></div></li>
    <li class="k"><span class="tm">18:20</span><div class="bx"><span class="ti">MM930 起飛</span><p>飛行約 1.5 小時（沖繩比台灣快 1 小時）。</p></div></li>
@@ -284,6 +299,7 @@ dd{margin:0}
   </svg>
  </div></div>
  <div class="w body">
+  <div class="buddy"><img src="img/cat-blue.jpg" alt="抱抱眼睛映著藍色的光"><div class="say">看鯨鯊看到眼睛都變成海的顏色了！<small>— 抱抱</small></div></div>
   <ol class="tl">
    <li><span class="tm">07:55</span><div class="bx"><span class="ti">從飯店出發</span><p>步行到縣廳前約 10–15 分鐘，或單軌美栄橋 → 縣廳前 1 站。</p></div></li>
    <li class="k"><span class="tm">08:20</span><div class="bx"><span class="ti">集合：縣廳前 RYUBO 百貨 BLUE SEAL 店鋪前</span><p>認明穿藍色 Amphibians 背心的導遊，左胸和背後有綠色小鱷魚標誌。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=RYUBO+BLUE+SEAL+那覇">集合點地圖 →</a></div></li>
@@ -323,6 +339,7 @@ dd{margin:0}
   </svg>
  </div></div>
  <div class="w body">
+  <div class="buddy"><img src="img/cat-tilt.jpg" alt="抱抱歪著頭"><div class="say">達摩跟我一樣圓圓的嗎？厚切牛舌要分我一片喔。<small>— 抱抱</small></div></div>
   <ol class="tl">
    <li><span class="tm">上午</span><div class="bx"><span class="ti">達摩寺（西來院）</span><p>位在首里。單軌美栄橋 → 儀保站，再步行約 10 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=達磨寺+西来院+首里">地圖 →</a></div></li>
    <li><span class="tm">中午</span><div class="bx"><span class="ti">回市區午餐</span><p>單軌儀保 → 縣廳前或旭橋。</p></div></li>
@@ -349,6 +366,7 @@ dd{margin:0}
   </svg>
  </div></div>
  <div class="w body">
+  <div class="buddy"><img src="img/cat-lazy.jpg" alt="抱抱在洗衣籃裡翻肚"><div class="say">自由日就是要耍廢，跟我一樣躺著也很好。<small>— 抱抱</small></div></div>
   <ol class="tl">
    <li><span class="tm">全天</span><div class="bx"><span class="ti">尚未安排</span><p>飯店附近步行可到的地方：</p><div class="ideas"><span>國際通</span><span>第一牧志公設市場</span><span>壺屋陶器街</span><span>首里城（儀保／首里站）</span></div></div></li>
    <li class="k"><span class="tm">晚上</span><div class="bx"><span class="ti">收行李、確認明早交通</span><p>明天 06:00 就要出門。</p></div></li>
@@ -373,6 +391,7 @@ dd{margin:0}
   </svg>
  </div></div>
  <div class="w body">
+  <div class="buddy"><img src="img/cat-dora.jpg" alt="抱抱戴著竹蜻蜓帽子"><div class="say">戴上竹蜻蜓，一起飛回家囉！<small>— 抱抱</small></div></div>
   <ol class="tl">
    <li><span class="tm">06:00</span><div class="bx"><span class="ti">退房出發</span><p>單軌首班車時間很緊，建議搭計程車到機場（約 15 分鐘），或前一晚查好美栄橋的首班車。</p></div></li>
    <li><span class="tm">06:45</span><div class="bx"><span class="ti">抵達那霸機場報到</span><p>樂桃報到截止約為起飛前 50 分鐘（07:25）。</p></div></li>
@@ -385,9 +404,11 @@ dd{margin:0}
 <section class="pane" id="todo">
  <div class="w body">
   <h2 class="sec">出發前清單</h2>
-  <p class="pc" id="pc">0 / 12</p>
+  <div class="buddy"><img src="img/cat-box.jpg" alt="抱抱坐在收納箱裡"><div class="say">出門前要先安排好我的保母喔！<small>— 抱抱</small></div></div>
+  <p class="pc" id="pc">0 / 13</p>
   <div class="prog"><i id="bar"></i></div>
   <ul class="cl" id="cl"></ul>
+  <div class="cats"><img src="img/cat-go.jpg" alt="抱抱"><img src="img/cat-hi.jpg" alt="抱抱"><img src="img/cat-tilt.jpg" alt="抱抱"><img src="img/cat-bed.jpg" alt="抱抱"><img src="img/cat-blue.jpg" alt="抱抱"><img src="img/cat-dora.jpg" alt="抱抱"><img src="img/cat-lazy.jpg" alt="抱抱"><img src="img/cat-box.jpg" alt="抱抱"></div>
   <p class="tips">1 月的那霸白天約 20°C，早晚和海邊風大，帶件外套。航班與集合時間以樂桃、KKday 的正式通知為準；交通時間為約略估計。</p>
  </div>
 </section>
@@ -408,7 +429,8 @@ dd{margin:0}
   ['ins','旅遊保險'],
   ['jk','薄外套、好走的鞋'],
   ['pw','行動電源（隨身帶上飛機）'],
-  ['adp','充電線（日本插座與台灣相同）']
+  ['adp','充電線（日本插座與台灣相同）'],
+  ['cat','安排好抱抱的照顧（飼料、水、貓砂）']
  ];
  const K='oka2027-check';
  let done={};
