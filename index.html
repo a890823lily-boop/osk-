@@ -4,130 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩五日行程</title>
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單，不必一直往下捲。總覽有沖繩海與跨海大橋插畫和五天摘要卡，航班是登機證卡片，清單可勾選。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。插畫風的度假手冊，海水藍配扶桑花紅，每天有自己的主色和插畫：飛機、鯨鯊、鳥居與達摩、海灘、日出。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#071d29);
---ink:light-dark(#0c2b38,#e8f4f6);
---mute:light-dark(#4c6873,#9fbcc4);
---sea:#0b6f86;--deep:#063e52;
---zone:light-dark(#e3f5f4,#0c2d3b);
---line:light-dark(#c9e6e6,#1c4352);
---hib:#e8384f;--sand:light-dark(#fff6e4,#1d2a2c)}
+--bg:light-dark(#fff8ec,#08222c);
+--card:light-dark(#ffffff,#0f3240);
+--ink:light-dark(#123542,#eaf6f7);
+--mute:light-dark(#587480,#a3c2ca);
+--sea:#13a7bd;--deep:#073b4c;--hib:#ff5a5f;--sun:#ffc94d;
+--c:#13a7bd;
+--shadow:0 6px 20px light-dark(rgba(7,59,76,.10),rgba(0,0,0,.35));
+--disp:"Huninn","Noto Sans TC",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{line-height:1.1;margin:0;font-weight:900}
-h2{font-size:clamp(28px,4.5vw,42px)}
-.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.w{max-width:1240px;margin-inline:auto}
-.scroll{overflow-x:auto}
-
-/* header + tabs */
 html,body{height:100%}
-body{display:flex;flex-direction:column}
-.hdr{background:var(--deep);color:#fff;flex:none}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px) 6px}
-.hdr h1{font-size:clamp(24px,4vw,34px)}
-.dates{font-weight:700;color:#9ff0e6;margin-top:4px}
-.cd{display:inline-flex;align-items:baseline;gap:6px;background:var(--hib);color:#fff;border-radius:12px;padding:6px 14px;font-weight:700}
-.cd b{font-size:26px;line-height:1}
-@media(max-width:600px){.hd{flex-wrap:nowrap;padding-top:12px}.hdr h1{font-size:22px}.dates{font-size:14px}.cd{flex-direction:column;align-items:center;gap:0;padding:6px 10px;font-size:13px}.cd span:last-child{display:none}}
-nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px) 10px}
-nav a{flex:none;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;color:#cfe9ee}
-nav a:hover{background:rgba(255,255,255,.12)}
-nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-nav a[aria-selected=true]{background:#fff;color:var(--deep)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0}
+.w{max-width:1100px;margin-inline:auto;padding-inline:max(5vw,16px)}
+
+.hdr{flex:none;background:var(--deep);color:#fff;position:relative;z-index:2}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px}
+.hdr h1{font-size:clamp(26px,4vw,34px);letter-spacing:.04em}
+.dates{color:#9ff0e6;font-size:15px;margin-top:2px}
+.cd{text-align:center;background:var(--hib);border-radius:16px;padding:6px 12px;font-size:13px;line-height:1.2;flex:none;box-shadow:0 4px 0 #c8383d}
+.cd b{display:block;font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.05}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:12px 14px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs a{flex:none;text-decoration:none;font-family:var(--disp);font-size:17px;padding:8px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center;color:#cfe9ee;background:rgba(255,255,255,.08)}
+#tabs a:hover{background:rgba(255,255,255,.16)}
+#tabs a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+#tabs a[aria-selected=true]{background:var(--sun);color:var(--deep)}
+
 main{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 main::-webkit-scrollbar{display:none}
-.pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always}
-.pane.check{background:var(--sea)}
-footer{display:none}
-/* overview */
-.ov{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
-.ov svg{width:100%;height:auto;border-radius:22px}
-.cards{display:grid;gap:10px}
-.dc{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 12px;text-decoration:none;background:var(--zone);border-radius:16px;padding:12px 16px;min-height:44px}
-.dc:hover,.dc:focus-visible{outline:2px solid var(--sea)}
-.dc .dd{grid-row:span 2;font-weight:900;font-size:20px;color:var(--hib);align-self:center}
+.pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:40px}
+
+.scene{background:var(--c);color:#fff;position:relative;overflow:hidden}
+.scene .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:end;gap:16px;padding-top:22px}
+.scene .txt{padding-bottom:34px}
+.scene .n{font-size:15px;opacity:.92}
+.scene h2{font-size:clamp(38px,6vw,52px)}
+.scene .sub{font-family:var(--disp);font-size:clamp(19px,3vw,24px);margin-top:8px}
+.scene svg.art{width:100%;max-height:210px;justify-self:end}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:var(--bg);-webkit-mask:radial-gradient(22px 14px at 50% 0,#0000 98%,#000) 0 0/44px 22px;mask:radial-gradient(22px 14px at 50% 0,#0000 98%,#000) 0 0/44px 22px}
+@media(max-width:600px){.scene .w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.scene .txt{padding-bottom:30px}.scene svg.art{max-height:150px}}
+
+.hero{position:relative;background:#2fb8d6}
+.hero svg{width:100%;height:clamp(220px,42vw,420px)}
+.hero h2{position:absolute;left:max(5vw,16px);top:clamp(16px,4vw,40px);color:#fff;font-size:clamp(30px,6vw,56px);text-shadow:0 2px 0 rgba(7,59,76,.35)}
+.hero p{position:absolute;left:max(5vw,16px);top:calc(clamp(16px,4vw,40px) + clamp(38px,7vw,66px));margin:0;color:#073b4c;font-family:var(--disp);font-size:clamp(16px,2.4vw,22px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:22px}
+.dc{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);border-top:8px solid var(--c);min-height:44px}
+.dc:hover,.dc:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.dc .dd{font-family:var(--disp);font-size:26px;color:var(--c);line-height:1}
+.dc .dd small{font-size:15px;margin-left:4px;color:var(--mute)}
 .dc b{font-size:17px}
 .dc span:last-child{color:var(--mute);font-size:15px}
-@media(max-width:760px){.ov{grid-template-columns:1fr}.ov svg{max-height:30vh;object-fit:cover}}
-/* flights */
-.passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:26px}
-.pass{background:var(--zone);border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,22vw,120px);overflow:hidden}
-.pass .m{padding:22px 24px}
-.pass .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-weight:700}
-.pass .route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:16px 0 10px}
-.pass .code{font-size:clamp(30px,5vw,42px);font-weight:900;line-height:1}
-.pass .t{font-size:20px;font-weight:700;color:var(--sea)}
-:root[data-theme=dark] .pass .t{color:#7fe0e6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pass .t{color:#7fe0e6}}
-.pass .plane{border-top:2px dashed var(--line);position:relative;height:0}
-.pass .plane::after{content:"✈";position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:20px;color:var(--hib)}
-.pass .city{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
-.pass .stub{background:var(--hib);color:#fff;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;border-left:2px dashed rgba(255,255,255,.6)}
-.pass .stub b{font-size:clamp(20px,5vw,26px);line-height:1.1}
-@media(max-width:600px){.pass .m{padding:18px 16px}.pass .stub{padding:18px 12px}.pass .city{font-size:14px;gap:8px}.pass .city span:last-child{text-align:right}}
-.pass .note{margin:14px 0 0;font-size:15px}
 
-/* hotel */
-.hotel{background:var(--sand)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,3vw,36px);margin-top:26px;align-items:stretch}
-.hgrid .ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.hgrid .ph img{min-height:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
-.hgrid .ph img:first-child{grid-row:span 2}
-.facts{display:grid;gap:14px;align-content:start}
-.facts dl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 14px}
-.facts dt{color:var(--mute);font-weight:700}
-.facts dd{margin:0}
-@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hgrid .ph{height:300px}}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none}
-.btn:focus-visible{outline:3px solid var(--hib);outline-offset:2px}
-.btn.o{background:transparent;color:inherit;border:2px solid var(--sea)}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-
-/* days */
-.dayw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
-.dh .n{font-size:15px;font-weight:700;color:var(--hib)}
-.dh .d{font-size:clamp(36px,5vw,48px);font-weight:900;line-height:1}
-.dh .wk{font-weight:700;color:var(--mute)}
-.dh h3{font-size:22px;margin-top:10px}
-@media(max-width:760px){.dayw{grid-template-columns:1fr;gap:14px}.dh>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.dh h3{margin:0;width:100%}}
-.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:6px}
-.tl li{position:relative;padding:0 0 22px 24px}
-.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--sea)}
-.tl li.k::before{background:var(--hib);border-color:var(--hib)}
-.tl .tm{font-weight:900;font-size:18px;margin-right:10px}
-.tl .ti{font-weight:700;font-size:18px}
-.tl .du{display:inline-block;font-size:13px;font-weight:700;color:var(--sea);background:var(--zone);border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:2px}
-.tl p{margin:4px 0 0;color:var(--mute)}
-.tl a.map{font-size:15px;font-weight:700;color:var(--sea)}
-.tag{display:inline-block;background:var(--hib);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:3px}
-.alert{background:var(--zone);border-radius:16px;padding:14px 18px;margin-top:6px;font-size:15px}
-.alert b{color:var(--hib)}
+.tl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px;position:relative}
+.tl::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;border-left:3px dotted var(--c);opacity:.5}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;position:relative}
+.tl .tm{font-family:var(--disp);background:var(--card);color:var(--c);border:3px solid var(--c);border-radius:16px;text-align:center;padding:6px 2px;font-size:17px;line-height:1.1;box-shadow:var(--shadow)}
+.tl li.k .tm{background:var(--c);color:#fff}
+.tl .bx{background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow)}
+.tl .ti{font-weight:700;font-size:17px}
+.tl p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.du{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:2px solid var(--c);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.map{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;font-size:15px;font-weight:700;color:var(--c);text-decoration:none}
+.tag{display:inline-block;background:var(--hib);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:3px}
+.note{background:var(--card);border:2px dashed var(--c);border-radius:18px;padding:12px 16px;margin-top:14px;font-size:15px}
+.note b{color:var(--hib)}
 .ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.ideas span{background:var(--zone);border-radius:999px;padding:6px 14px;font-size:15px}
+.ideas span{border:2px solid var(--c);border-radius:999px;padding:3px 12px;font-size:15px}
 
-/* checklist */
-.check{background:var(--sea);color:#fff}
-.check h2{color:#fff}
-.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:24px;list-style:none;padding:0}
-.cl label{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;min-height:44px;cursor:pointer}
-.cl input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--hib)}
-.cl input:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.cl input:checked+span{text-decoration:line-through;opacity:.65}
-.prog{margin-top:18px;height:10px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--hib);transition:width .3s}
-footer{background:var(--deep);color:#cfe9ee;font-size:14px}
-footer p{margin:0 0 6px}
+.sec{font-size:clamp(26px,4vw,34px);margin:8px 0 14px}
+.passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.pass{background:var(--card);border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,22vw,116px);overflow:hidden;box-shadow:var(--shadow)}
+.pass .m{padding:18px 20px}
+.hd2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:15px;font-weight:700}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:10px}
+.code{font-family:var(--disp);font-size:clamp(32px,6vw,44px);line-height:1}
+.t{font-family:var(--disp);font-size:20px;color:var(--sea)}
+.fly{border-top:3px dotted var(--sea);position:relative}
+.fly svg{position:absolute;left:50%;top:-13px;width:24px;transform:translateX(-50%)}
+.city{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px}
+.city span:last-child{text-align:right}
+.pass .m p{margin:10px 0 0;font-size:15px}
+.stub{background:var(--hib);color:#fff;padding:18px 12px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.stub::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;border-left:3px dotted rgba(255,255,255,.7)}
+.stub b{font-family:var(--disp);font-weight:400;font-size:clamp(20px,5vw,26px);line-height:1.1}
+.stub.r{background:var(--sea)}
+.hotel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;background:var(--card);border-radius:24px;padding:14px;box-shadow:var(--shadow)}
+.ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px;min-height:300px}
+.ph img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:16px}
+.ph img:first-child{grid-row:span 2}
+.facts{padding:6px 6px 6px 0}
+.facts h3{font-size:24px}
+.jp{color:var(--mute);margin:4px 0 12px}
+dl{margin:0;display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:8px 12px;font-size:15px}
+dt{color:var(--sea);font-weight:700}
+dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #0b7d8f}
+.btn.o{background:var(--sun);color:var(--deep);box-shadow:0 3px 0 #d9a52c}
+.btn:focus-visible{outline:3px solid var(--hib);outline-offset:2px}
+@media(max-width:760px){.hotel{grid-template-columns:1fr}.facts{padding:4px}}
+
+.prog{height:14px;background:var(--card);border-radius:999px;overflow:hidden;box-shadow:var(--shadow)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sea),#4fd6c8);border-radius:999px;transition:width .3s}
+.pc{font-family:var(--disp);color:var(--sea);margin:0 0 8px;font-size:18px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:16px 0 0;list-style:none;padding:0}
+.cl label{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 16px;min-height:52px;cursor:pointer;box-shadow:var(--shadow)}
+.cl input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--sea)}
+.cl input:focus-visible{outline:3px solid var(--hib);outline-offset:2px}
+.cl input:checked+span{text-decoration:line-through;color:var(--mute)}
+.tips{color:var(--mute);font-size:15px;margin-top:18px}
+.body{margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -135,105 +133,102 @@ footer p{margin:0 0 6px}
 <header class="hdr">
  <div class="w hd">
   <div><h1>沖繩五日行程</h1><div class="dates">2027/1/24（日）– 1/28（四）</div></div>
-  <div class="cd" id="cd"><span>距離出發</span><b id="cdn">—</b><span>天</span></div>
+  <div class="cd" id="cd">距離出發<b id="cdn">—</b>天</div>
  </div>
- <nav aria-label="分頁"><div class="scroll w" id="tabs" role="tablist">
+ <nav class="w" aria-label="分頁"><div id="tabs">
   <a href="#home">總覽</a><a href="#flights">航班住宿</a><a href="#d1">1/24</a><a href="#d2">1/25</a><a href="#d3">1/26</a><a href="#d4">1/27</a><a href="#d5">1/28</a><a href="#todo">清單</a>
  </div></nav>
 </header>
+
 <main id="main">
-<section class="band pane" id="home">
- <div class="w ov">
-  <svg viewBox="0 0 640 400" role="img" aria-label="沖繩的海、古宇利大橋與夕陽插畫">
+
+<section class="pane" id="home">
+ <div class="hero">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="沖繩的海、古宇利大橋、椰子樹與扶桑花插畫">
    <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb8d6"/><stop offset="1" stop-color="#bff1ee"/></linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16b8bf"/><stop offset="1" stop-color="#0a6f8a"/></linearGradient>
-    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee3d6"/><stop offset="1" stop-color="#22c2c4"/></linearGradient>
-    <clipPath id="c"><rect width="640" height="400" rx="22"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36b9d8"/><stop offset="1" stop-color="#c7f3ee"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1cc3c6"/><stop offset="1" stop-color="#0a7d96"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cecdc"/><stop offset="1" stop-color="#2ccfcb"/></linearGradient>
    </defs>
-   <g clip-path="url(#c)">
-    <rect width="640" height="400" fill="url(#sky)"/>
-    <circle cx="500" cy="96" r="44" fill="#fff6c9"/>
-    <circle cx="500" cy="96" r="62" fill="#fff6c9" opacity=".25"/>
-    <path d="M60 90q24-20 52-6q20-22 52-4q22 2 24 18H60z" fill="#fff" opacity=".9"/>
-    <path d="M300 60q18-14 40-4q16-14 38 0q14 2 16 12H300z" fill="#fff" opacity=".75"/>
-    <path d="M0 196q80-34 170-20q60-30 140 4l-2 16H0z" fill="#6aa6a0" opacity=".55"/>
-    <path d="M410 200q60-40 130-18q50-14 100 8v14H410z" fill="#5c9792" opacity=".6"/>
-    <rect y="196" width="640" height="204" fill="url(#sea)"/>
-    <path d="M0 300q160-40 340-6q180 30 300-10v116H0z" fill="url(#sh)" opacity=".55"/>
-    <path d="M-10 214L640 256" stroke="#e9f6f6" stroke-width="9" stroke-linecap="round"/>
-    <path d="M-10 222L640 264" stroke="#0a5b6f" stroke-width="3" opacity=".35"/>
-    <g fill="#d7ecec">
-     <rect x="40" y="219" width="6" height="22"/><rect x="120" y="224" width="6" height="22"/><rect x="200" y="229" width="6" height="22"/><rect x="280" y="234" width="6" height="23"/><rect x="360" y="239" width="7" height="24"/><rect x="440" y="244" width="7" height="25"/><rect x="520" y="249" width="7" height="26"/><rect x="600" y="254" width="7" height="27"/>
-    </g>
-    <path d="M0 400V352q70-34 170-26q90 6 130 74z" fill="#fbeed2"/>
-    <path d="M0 400V372q80-24 160-16q70 8 110 44z" fill="#f4dfb6"/>
-    <g transform="translate(80 300)">
-     <path d="M8 70q6-40 0-80" stroke="#7a5534" stroke-width="7" fill="none" stroke-linecap="round"/>
-     <path d="M8-12q-40-6-60 14q30-6 60-8zM8-12q40-8 64 10q-34-6-64-4zM8-12q-14-30-44-36q22 16 40 38zM8-12q20-30 52-32q-26 14-46 34zM8-12q2-34 18-50q-6 22-14 50z" fill="#1f8a5a"/>
-    </g>
-    <g transform="translate(560 330)">
-     <circle r="20" fill="#e8384f"/>
-     <circle cx="-14" cy="-10" r="12" fill="#ff5d70"/><circle cx="14" cy="-10" r="12" fill="#ff5d70"/><circle cx="-12" cy="12" r="12" fill="#ff5d70"/><circle cx="12" cy="12" r="12" fill="#ff5d70"/><circle cx="0" cy="-16" r="11" fill="#ff5d70"/>
-     <circle r="5" fill="#ffd34d"/>
-    </g>
-    <text x="320" y="384" text-anchor="middle" font-size="15" font-weight="700" fill="#063e52" font-family="Noto Sans TC,sans-serif">古宇利大橋</text>
+   <rect width="1200" height="460" fill="url(#sky)"/>
+   <circle cx="980" cy="110" r="58" fill="#fff4c2"/><circle cx="980" cy="110" r="84" fill="#fff4c2" opacity=".25"/>
+   <path d="M700 120q26-22 56-6q22-24 56-4q24 2 26 20H700z" fill="#fff" opacity=".9"/>
+   <path d="M560 70q18-14 40-4q16-14 38 0q14 2 16 12H560z" fill="#fff" opacity=".7"/>
+   <path d="M0 236q140-52 300-30q110-44 240 6l-4 20H0z" fill="#6aa9a2" opacity=".5"/>
+   <path d="M760 240q110-60 240-28q100-20 200 10v20H760z" fill="#5d9893" opacity=".55"/>
+   <rect y="234" width="1200" height="226" fill="url(#sea)"/>
+   <path d="M0 340q300-60 640-10q330 46 560-14v144H0z" fill="url(#sh)" opacity=".55"/>
+   <path d="M-10 254L1210 304" stroke="#effafa" stroke-width="12" stroke-linecap="round"/>
+   <path d="M-10 264L1210 314" stroke="#0a5b6f" stroke-width="4" opacity=".3"/>
+   <g fill="#d6ecec"><rect x="60" y="260" width="8" height="26"/><rect x="200" y="266" width="8" height="26"/><rect x="340" y="272" width="8" height="27"/><rect x="480" y="277" width="9" height="28"/><rect x="620" y="283" width="9" height="29"/><rect x="760" y="289" width="9" height="30"/><rect x="900" y="295" width="10" height="31"/><rect x="1040" y="300" width="10" height="32"/></g>
+   <path d="M0 460V392q120-46 280-36q150 10 230 104z" fill="#fbeed2"/>
+   <path d="M0 460V420q130-30 260-20q110 10 180 60z" fill="#f4dcae"/>
+   <g transform="translate(150 360)">
+    <path d="M10 90q8-56 0-112" stroke="#7a5534" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M10-22q-56-8-84 20q42-8 84-12zM10-22q56-12 90 14q-48-8-90-6zM10-22q-20-42-62-50q30 22 56 54zM10-22q28-42 72-44q-36 20-64 48zM10-22q2-48 26-70q-8 30-20 70z" fill="#1f8a5a"/>
    </g>
+   <g transform="translate(1080 400)">
+    <circle cx="-20" cy="-14" r="17" fill="#ff6b70"/><circle cx="20" cy="-14" r="17" fill="#ff6b70"/><circle cx="-16" cy="16" r="17" fill="#ff6b70"/><circle cx="16" cy="16" r="17" fill="#ff6b70"/><circle cx="0" cy="-22" r="16" fill="#ff6b70"/>
+    <circle r="14" fill="#ff5a5f"/><circle r="6" fill="#ffd34d"/>
+   </g>
+   <text x="640" y="440" text-anchor="middle" font-size="20" fill="#073b4c" font-family="Huninn,sans-serif">古宇利大橋</text>
   </svg>
+  <h2>めんそーれ 沖繩！</h2>
+  <p>5 天 4 夜 · 那霸出發</p>
+ </div>
+ <div class="w">
   <div class="cards">
-   <a class="dc" href="#d1"><span class="dd">1/24 日</span><b>飛往那霸</b><span>18:20 起飛 · 20:50 抵達</span></a>
-   <a class="dc" href="#d2"><span class="dd">1/25 一</span><b>KKday 美麗海一日遊</b><span>08:20 縣廳前集合</span></a>
-   <a class="dc" href="#d3"><span class="dd">1/26 二</span><b>達摩寺 · 波上宮</b><span>17:00 ぶち燒肉</span></a>
-   <a class="dc" href="#d4"><span class="dd">1/27 三</span><b>自由安排</b><span>尚未安排</span></a>
-   <a class="dc" href="#d5"><span class="dd">1/28 四</span><b>回台北</b><span>08:15 起飛 · 06:00 出門</span></a>
+   <a class="dc" href="#d1" style="--c:#ff8a4c"><span class="dd">1/24<small>日</small></span><b>飛往那霸</b><span>18:20 起飛 · 20:50 抵達</span></a>
+   <a class="dc" href="#d2" style="--c:#13a7bd"><span class="dd">1/25<small>一</small></span><b>美麗海一日遊</b><span>08:20 縣廳前集合</span></a>
+   <a class="dc" href="#d3" style="--c:#e5484d"><span class="dd">1/26<small>二</small></span><b>達摩寺 · 波上宮</b><span>17:00 ぶち燒肉</span></a>
+   <a class="dc" href="#d4" style="--c:#e9a21a"><span class="dd">1/27<small>三</small></span><b>自由安排</b><span>尚未安排</span></a>
+   <a class="dc" href="#d5" style="--c:#5b7cfa"><span class="dd">1/28<small>四</small></span><b>回台北</b><span>06:00 出門 · 08:15 起飛</span></a>
   </div>
  </div>
 </section>
 
-<section class="pane" id="flights"><div class="band">
- <div class="w">
-  <h2>航班：樂桃 A320</h2>
+<section class="pane" id="flights">
+ <div class="w body">
+  <h2 class="sec">航班 · 樂桃 A320</h2>
   <div class="passes">
    <article class="pass">
     <div class="m">
-     <div class="top"><span>去程 · 2027/01/24（日）</span><span>MM930</span></div>
-     <div class="route"><span class="code">TPE</span><span class="plane"></span><span class="code">OKA</span></div>
-     <div class="route" style="margin:0"><span class="t">18:20</span><span></span><span class="t">20:50</span></div>
-     <div class="city"><span>台北（桃園）第 1 航廈</span><span>沖繩（那霸）</span></div>
-     <p class="note">建議 16:20 前到桃園 T1 報到；樂桃國際線報到截止一般是起飛前 50 分鐘，以訂位確認信為準。</p>
+     <div class="hd2"><span>去程 · 1/24（日）</span><span>MM930</span></div>
+     <div class="route"><span class="code">TPE</span><span class="fly"><svg viewBox="0 0 24 24"><path fill="#ff5a5f" transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span class="code">OKA</span></div>
+     <div class="route" style="margin-top:4px"><span class="t">18:20</span><span></span><span class="t">20:50</span></div>
+     <div class="city"><span>桃園 第 1 航廈</span><span>那霸</span></div>
+     <p>建議 16:20 前到桃園 T1 報到；樂桃國際線報到截止一般是起飛前 50 分鐘，以訂位確認信為準。</p>
     </div>
     <div class="stub"><span>出發</span><b>1/24<br>18:20</b><span>T1</span></div>
    </article>
    <article class="pass">
     <div class="m">
-     <div class="top"><span>回程 · 2027/01/28（四）</span><span>MM921</span></div>
-     <div class="route"><span class="code">OKA</span><span class="plane"></span><span class="code">TPE</span></div>
-     <div class="route" style="margin:0"><span class="t">08:15</span><span></span><span class="t">08:55</span></div>
-     <div class="city"><span>沖繩（那霸）</span><span>台北（桃園）</span></div>
-     <p class="note">一大早的班機，06:45 前要到那霸機場，前一晚先收好行李。</p>
+     <div class="hd2"><span>回程 · 1/28（四）</span><span>MM921</span></div>
+     <div class="route"><span class="code">OKA</span><span class="fly"><svg viewBox="0 0 24 24"><path fill="#13a7bd" transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span class="code">TPE</span></div>
+     <div class="route" style="margin-top:4px"><span class="t">08:15</span><span></span><span class="t">08:55</span></div>
+     <div class="city"><span>那霸</span><span>桃園</span></div>
+     <p>一大早的班機，06:45 前要到那霸機場，前一晚先收好行李。</p>
     </div>
-    <div class="stub"><span>回程</span><b>1/28<br>08:15</b><span>OKA</span></div>
+    <div class="stub r"><span>回程</span><b>1/28<br>08:15</b><span>OKA</span></div>
    </article>
   </div>
- </div>
-</div>
-<div class="band hotel" id="hotel">
- <div class="w">
-  <h2>住宿：HOTEL STRATA NAHA</h2>
-  <div class="hgrid">
+
+  <h2 class="sec" id="hotel" style="margin-top:30px">住宿 · 4 晚</h2>
+  <div class="hotel">
    <div class="ph">
     <img src="img/hotel.jpg" alt="HOTEL STRATA NAHA 夜間外觀，旁邊就是單軌電車站">
     <img src="img/room.jpg" alt="客房：雙人床與小圓桌">
     <img src="img/pool.jpg" alt="飯店庭院泳池">
    </div>
    <div class="facts">
-    <p style="margin:0;font-size:18px">ホテル ストレータ 那覇 · 1/24 入住，1/28 退房，共 4 晚</p>
+    <h3>HOTEL STRATA NAHA</h3>
+    <div class="jp">ホテル ストレータ 那覇 · 1/24 入住 → 1/28 退房</div>
     <dl>
      <dt>地址</dt><dd>沖繩縣那霸市牧志 1-19-8</dd>
      <dt>電話</dt><dd>098-860-7400</dd>
-     <dt>最近車站</dt><dd>單軌電車 Yui Rail「美栄橋」站，步行約 1 分鐘</dd>
-     <dt>到機場</dt><dd>美栄橋 ⇄ 那霸空港，單軌約 14 分鐘直達</dd>
-     <dt>周邊</dt><dd>國際通、縣廳前、久茂地都在步行範圍內</dd>
+     <dt>車站</dt><dd>單軌「美栄橋」站，步行約 1 分鐘</dd>
+     <dt>機場</dt><dd>美栄橋 ⇄ 那霸空港，單軌約 14 分鐘</dd>
+     <dt>周邊</dt><dd>國際通、縣廳前、久茂地都走得到</dd>
     </dl>
     <div class="btns">
      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=HOTEL+STRATA+NAHA">Google 地圖</a>
@@ -242,91 +237,162 @@ footer p{margin:0 0 6px}
    </div>
   </div>
  </div>
-</div></section>
+</section>
 
+<section class="pane" id="d1" style="--c:#ff8a4c">
+ <div class="scene"><div class="w">
+  <div class="txt"><div class="n">第 1 天 · 星期日</div><h2>1/24</h2><div class="sub">飛往那霸</div></div>
+  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
+   <circle cx="170" cy="70" r="38" fill="#ffd36b"/>
+   <path d="M20 120q20-16 44-6q16-18 40-4q18 0 20 14H20z" fill="#ffe1c7"/>
+   <path d="M130 140q14-10 30-4q12-12 28-2q12 0 14 10h-72z" fill="#ffe1c7" opacity=".8"/>
+   <g transform="rotate(-12 120 80)">
+    <path d="M40 80q0-12 20-12h120q24 0 30 12q-6 12-30 12H60q-20 0-20-12z" fill="#fff"/>
+    <path d="M40 80q0 12 20 12h120q24 0 30-12z" fill="#ffd9c4"/>
+    <path d="M110 72l-34-38h16l46 38zM110 88l-26 30h14l38-30z" fill="#ff5a5f"/>
+    <path d="M52 70l-10-22h12l16 22z" fill="#ff5a5f"/>
+    <g fill="#5fb7d4"><circle cx="150" cy="78" r="3.5"/><circle cx="138" cy="78" r="3.5"/><circle cx="126" cy="78" r="3.5"/><circle cx="96" cy="78" r="3.5"/><circle cx="84" cy="78" r="3.5"/><circle cx="72" cy="78" r="3.5"/></g>
+    <path d="M190 72q12 2 18 8h-16z" fill="#5fb7d4"/>
+   </g>
+  </svg>
+ </div></div>
+ <div class="w body">
+  <ol class="tl">
+   <li><span class="tm">16:20</span><div class="bx"><span class="ti">抵達桃園機場第 1 航廈報到</span><p>樂桃櫃台托運、出境。</p></div></li>
+   <li class="k"><span class="tm">18:20</span><div class="bx"><span class="ti">MM930 起飛</span><p>飛行約 1.5 小時（沖繩比台灣快 1 小時）。</p></div></li>
+   <li class="k"><span class="tm">20:50</span><div class="bx"><span class="ti">抵達那霸機場</span><p>入境、領行李，用 Visit Japan Web 的 QR code 會快很多。</p></div></li>
+   <li><span class="tm">約<br>21:40</span><div class="bx"><span class="ti">單軌：那霸空港 → 美栄橋</span><span class="du">14 分鐘</span><p>出站步行 1 分鐘到飯店，用 Suica 等交通 IC 卡或買單程票。</p></div></li>
+   <li><span class="tm">約<br>22:00</span><div class="bx"><span class="ti">入住 HOTEL STRATA NAHA</span><p>附近便利商店補給，早點休息，明天 08:20 集合。</p></div></li>
+  </ol>
+ </div>
+</section>
 
+<section class="pane" id="d2" style="--c:#13a7bd">
+ <div class="scene"><div class="w">
+  <div class="txt"><div class="n">第 2 天 · 星期一</div><h2>1/25</h2><div class="sub">KKday 美麗海一日遊</div></div>
+  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
+   <g fill="#fff" opacity=".4"><circle cx="40" cy="40" r="5"/><circle cx="52" cy="22" r="3"/><circle cx="210" cy="30" r="4"/><circle cx="220" cy="14" r="2.5"/></g>
+   <path d="M0 150q30-14 60 0t60 0t60 0t60 0v10H0z" fill="#0b7d96"/>
+   <g transform="translate(10 18)">
+    <path d="M20 70q30-40 110-38q50 2 70 26l22-24q4 22-8 44q12 18 8 40l-22-22q-24 22-74 22q-76 0-106-48z" fill="#1f4f7a"/>
+    <path d="M20 70q40 30 106 30q50 0 74-20q-18 30-74 32q-74 0-106-42z" fill="#d9eef5"/>
+    <path d="M100 34l14-26 14 28z" fill="#1f4f7a"/>
+    <path d="M20 70q10-4 22-2" stroke="#d9eef5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="62" r="3" fill="#fff"/>
+    <g fill="#cfe9ff"><circle cx="62" cy="54" r="3"/><circle cx="78" cy="48" r="3"/><circle cx="94" cy="44" r="3"/><circle cx="110" cy="44" r="3"/><circle cx="126" cy="46" r="3"/><circle cx="142" cy="50" r="3"/><circle cx="158" cy="56" r="3"/><circle cx="70" cy="66" r="2.5"/><circle cx="88" cy="62" r="2.5"/><circle cx="106" cy="60" r="2.5"/><circle cx="124" cy="60" r="2.5"/><circle cx="142" cy="64" r="2.5"/><circle cx="174" cy="62" r="2.5"/></g>
+   </g>
+  </svg>
+ </div></div>
+ <div class="w body">
+  <ol class="tl">
+   <li><span class="tm">07:55</span><div class="bx"><span class="ti">從飯店出發</span><p>步行到縣廳前約 10–15 分鐘，或單軌美栄橋 → 縣廳前 1 站。</p></div></li>
+   <li class="k"><span class="tm">08:20</span><div class="bx"><span class="ti">集合：縣廳前 RYUBO 百貨 BLUE SEAL 店鋪前</span><p>認明穿藍色 Amphibians 背心的導遊，左胸和背後有綠色小鱷魚標誌。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=RYUBO+BLUE+SEAL+那覇">集合點地圖 →</a></div></li>
+   <li><span class="tm">09:00</span><div class="bx"><span class="ti">美國村（北谷觀光協會前）</span><p>另一個集合點，我們從縣廳前上車即可。</p></div></li>
+   <li><span class="tm">09:40</span><div class="bx"><span class="ti">萬座毛</span><span class="du">30 分鐘</span><p>象鼻岩斷崖。</p></div></li>
+   <li><span class="tm">11:15</span><div class="bx"><span class="ti">古宇利島</span><span class="du">50 分鐘</span><p>午餐：古宇利島蝦蝦飯。</p></div></li>
+   <li class="k"><span class="tm">12:30</span><div class="bx"><span class="ti">沖繩美麗海水族館</span><span class="du">3.5 小時</span><p>海豚表演 13:00 / 15:00（在水族館外的海洋博公園）。</p></div></li>
+   <li><span class="tm">17:20</span><div class="bx"><span class="ti">美國村解散</span><p>此站不下車。</p></div></li>
+   <li class="k"><span class="tm">18:10</span><div class="bx"><span class="ti">縣廳前解散</span><p>行程可能因交通或天候調整，依導遊指示。晚餐可直接逛國際通。</p></div></li>
+  </ol>
+  <div class="note">行程共約 11 小時 · <a href="https://www.kkday.com/zh-tw/product/576694">KKday 商品頁</a>可看憑證與集合詳情。</div>
+ </div>
+</section>
 
-   <section class="band pane day" id="d1"><div class="w dayw">
-    <div class="dh"><div><div class="n">第 1 天</div><div class="d">1/24</div><div class="wk">星期日</div><h3>飛往那霸</h3></div></div>
-    <ol class="tl">
-     <li><span class="tm">16:20</span><span class="ti">抵達桃園機場第 1 航廈報到</span><p>樂桃櫃台托運、出境。</p></li>
-     <li class="k"><span class="tm">18:20</span><span class="ti">MM930 起飛</span><p>飛行約 1.5 小時（沖繩比台灣快 1 小時）。</p></li>
-     <li class="k"><span class="tm">20:50</span><span class="ti">抵達那霸機場</span><p>入境、領行李，用 Visit Japan Web 的 QR code 會快很多。</p></li>
-     <li><span class="tm">約 21:40</span><span class="ti">單軌：那霸空港 → 美栄橋</span><span class="du">14 分鐘</span><p>出站步行 1 分鐘到飯店，用 Suica 等交通 IC 卡或買單程票。</p></li>
-     <li><span class="tm">約 22:00</span><span class="ti">入住 HOTEL STRATA NAHA</span><p>附近便利商店補給，早點休息，明天 08:20 集合。</p></li>
-    </ol>
-   </div></section>
+<section class="pane" id="d3" style="--c:#e5484d">
+ <div class="scene"><div class="w">
+  <div class="txt"><div class="n">第 3 天 · 星期二</div><h2>1/26</h2><div class="sub">達摩寺 · 波上宮 · 燒肉</div></div>
+  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
+   <path d="M0 160V120q60-22 120-10q60-14 120 6v44z" fill="#b8353a"/>
+   <path d="M0 160V136q70-12 150-4q50 4 90 16v12z" fill="#ffd7cf" opacity=".5"/>
+   <g transform="translate(40 18)">
+    <path d="M0 22q60-14 128 0l-4 10q-60-10-120 0z" fill="#fff"/>
+    <rect x="10" y="40" width="108" height="8" rx="2" fill="#fff"/>
+    <rect x="22" y="28" width="11" height="92" fill="#fff"/><rect x="95" y="28" width="11" height="92" fill="#fff"/>
+    <rect x="58" y="32" width="12" height="16" fill="#fff"/>
+    <rect x="18" y="114" width="19" height="6" fill="#ffd7cf"/><rect x="91" y="114" width="19" height="6" fill="#ffd7cf"/>
+   </g>
+   <g transform="translate(180 98)">
+    <ellipse cx="0" cy="18" rx="30" ry="34" fill="#ffd34d"/>
+    <ellipse cx="0" cy="18" rx="26" ry="30" fill="#ff5a5f"/>
+    <ellipse cx="0" cy="8" rx="15" ry="13" fill="#fff3e0"/>
+    <circle cx="-6" cy="6" r="3.5" fill="#222"/><circle cx="6" cy="6" r="3.5" fill="#222"/>
+    <path d="M-12 -2q6-5 10 0M2 -2q6-5 10 0" stroke="#222" stroke-width="2.5" fill="none"/>
+    <path d="M-6 14q6 4 12 0" stroke="#222" stroke-width="2" fill="none"/>
+    <path d="M-12 32q12 8 24 0" stroke="#ffd34d" stroke-width="3" fill="none"/>
+   </g>
+  </svg>
+ </div></div>
+ <div class="w body">
+  <ol class="tl">
+   <li><span class="tm">上午</span><div class="bx"><span class="ti">達摩寺（西來院）</span><p>位在首里。單軌美栄橋 → 儀保站，再步行約 10 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=達磨寺+西来院+首里">地圖 →</a></div></li>
+   <li><span class="tm">中午</span><div class="bx"><span class="ti">回市區午餐</span><p>單軌儀保 → 縣廳前或旭橋。</p></div></li>
+   <li><span class="tm">下午</span><div class="bx"><span class="ti">波上宮</span><p>蓋在海邊斷崖上的神社，旁邊就是波之上海灘。從縣廳前步行約 15–20 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=波上宮">地圖 →</a></div></li>
+   <li><span class="tm">16:30</span><div class="bx"><span class="ti">往久茂地走</span><p>波上宮到久茂地步行約 15 分鐘，也可以先回飯店放東西。</p></div></li>
+   <li class="k"><span class="tm">17:00</span><div class="bx"><span class="ti">ぶち 久茂地店</span><span class="tag">已訂位</span><p>炭火燒肉，Google 4.6 分，每人約 ¥3,000–7,000。必點厚切牛舌。地址：那霸市久茂地 3-12-1。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=ぶち+久茂地店">地圖 →</a></div></li>
+  </ol>
+  <div class="note">訂位寫的是「5:00」，餐廳 17:00 才開門，這裡當作 <b>下午 5 點</b>，請再看一次訂位確認。</div>
+ </div>
+</section>
 
-   <section class="band pane day" id="d2"><div class="w dayw">
-    <div class="dh"><div><div class="n">第 2 天</div><div class="d">1/25</div><div class="wk">星期一</div><h3>KKday 美麗海一日遊</h3></div></div>
-    <div>
-    <ol class="tl">
-     <li><span class="tm">07:55</span><span class="ti">從飯店出發</span><p>步行到縣廳前約 10–15 分鐘，或單軌美栄橋 → 縣廳前 1 站。</p></li>
-     <li class="k"><span class="tm">08:20</span><span class="ti">集合：那霸縣廳前 RYUBO 百貨 BLUE SEAL 店鋪前</span><p>認明穿藍色 Amphibians 背心的導遊，左胸和背後有綠色小鱷魚標誌。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=RYUBO+BLUE+SEAL+那覇">集合點地圖 →</a></li>
-     <li><span class="tm">09:00</span><span class="ti">美國村（北谷觀光協會前）</span><p>另一個集合點，我們從縣廳前上車即可。</p></li>
-     <li><span class="tm">09:40</span><span class="ti">萬座毛</span><span class="du">30 分鐘</span><p>象鼻岩斷崖。</p></li>
-     <li><span class="tm">11:15</span><span class="ti">古宇利島</span><span class="du">50 分鐘</span><p>午餐：古宇利島蝦蝦飯。</p></li>
-     <li class="k"><span class="tm">12:30</span><span class="ti">沖繩美麗海水族館</span><span class="du">3 小時 30 分</span><p>海豚表演 13:00 / 15:00（在水族館外的沖繩海洋博公園）。</p></li>
-     <li><span class="tm">17:20</span><span class="ti">美國村（北谷觀光協會前）解散</span><p>此站不下車。</p></li>
-     <li class="k"><span class="tm">18:10</span><span class="ti">縣廳前解散</span><p>行程可能因交通或天候調整，依導遊指示。晚餐可直接逛國際通。</p></li>
-    </ol>
-    <div class="alert">行程共約 11 小時，<a href="https://www.kkday.com/zh-tw/product/576694">KKday 商品頁</a>可看憑證與集合詳情。</div>
-    </div>
-   </div></section>
+<section class="pane" id="d4" style="--c:#e9a21a">
+ <div class="scene"><div class="w">
+  <div class="txt"><div class="n">第 4 天 · 星期三</div><h2>1/27</h2><div class="sub">自由安排</div></div>
+  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
+   <circle cx="190" cy="44" r="26" fill="#fff3c4"/>
+   <path d="M0 160V118q50-16 110-8t130-2v52z" fill="#2fc4c4"/>
+   <path d="M0 160v-22q80-18 160-6q50 8 80 18v10z" fill="#fff1d6"/>
+   <path d="M86 46q34-34 76 0z" fill="#ff5a5f"/>
+   <path d="M100 46q10-20 24-28q14 8 24 28z" fill="#fff" opacity=".9"/>
+   <path d="M124 46v96" stroke="#7a5534" stroke-width="4"/>
+   <rect x="138" y="128" width="54" height="8" rx="4" fill="#13a7bd"/>
+   <path d="M144 136l-6 14M186 136l6 14" stroke="#7a5534" stroke-width="3"/>
+  </svg>
+ </div></div>
+ <div class="w body">
+  <ol class="tl">
+   <li><span class="tm">全天</span><div class="bx"><span class="ti">尚未安排</span><p>飯店附近步行可到的地方：</p><div class="ideas"><span>國際通</span><span>第一牧志公設市場</span><span>壺屋陶器街</span><span>首里城（儀保／首里站）</span></div></div></li>
+   <li class="k"><span class="tm">晚上</span><div class="bx"><span class="ti">收行李、確認明早交通</span><p>明天 06:00 就要出門。</p></div></li>
+  </ol>
+ </div>
+</section>
 
-   <section class="band pane day" id="d3"><div class="w dayw">
-    <div class="dh"><div><div class="n">第 3 天</div><div class="d">1/26</div><div class="wk">星期二</div><h3>達摩寺 · 波上宮 · 燒肉</h3></div></div>
-    <div>
-    <ol class="tl">
-     <li><span class="tm">上午</span><span class="ti">達摩寺（西來院）</span><p>位在首里。單軌美栄橋 → 儀保站，再步行約 10 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=達磨寺+西来院+首里">地圖 →</a></li>
-     <li><span class="tm">中午</span><span class="ti">回市區午餐</span><p>單軌儀保 → 縣廳前或旭橋。</p></li>
-     <li><span class="tm">下午</span><span class="ti">波上宮</span><p>蓋在海邊斷崖上的神社，旁邊就是波之上海灘。從縣廳前步行約 15–20 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=波上宮">地圖 →</a></li>
-     <li><span class="tm">16:30</span><span class="ti">回飯店放東西，往久茂地走</span><p>波上宮到久茂地步行約 15 分鐘。</p></li>
-     <li class="k"><span class="tm">17:00</span><span class="ti">ぶち 久茂地店 Buchi Kumojiten</span><span class="tag">已訂位</span><p>炭火燒肉，Google 4.6 分，每人約 ¥3,000–7,000。必點厚切牛舌。地址：那霸市久茂地 3-12-1。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=ぶち+久茂地店">地圖 →</a></li>
-    </ol>
-    <div class="alert">訂位寫的是「5:00」，餐廳 17:00 才開門，這裡當作 <b>下午 5 點</b>，請再看一次訂位確認。</div>
-    </div>
-   </div></section>
+<section class="pane" id="d5" style="--c:#5b7cfa">
+ <div class="scene"><div class="w">
+  <div class="txt"><div class="n">第 5 天 · 星期四</div><h2>1/28</h2><div class="sub">早班機回台北</div></div>
+  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
+   <path d="M60 160a80 80 0 0 1 160 0z" fill="#ffc94d" opacity=".35"/>
+   <path d="M90 160a50 50 0 0 1 100 0z" fill="#ffd36b"/>
+   <path d="M0 160v-16q120-10 240 0v16z" fill="#3d5fd6"/>
+   <g transform="translate(30 30) rotate(-18)">
+    <path d="M0 30q0-9 15-9h90q18 0 22 9q-4 9-22 9H15q-15 0-15-9z" fill="#fff"/>
+    <path d="M58 24l-22-26h12l30 26zM58 36l-16 20h10l26-20z" fill="#ffd34d"/>
+    <path d="M8 22l-6-16h9l11 16z" fill="#ffd34d"/>
+    <g fill="#8aa6ff"><circle cx="90" cy="28" r="2.5"/><circle cx="80" cy="28" r="2.5"/><circle cx="70" cy="28" r="2.5"/><circle cx="44" cy="28" r="2.5"/><circle cx="34" cy="28" r="2.5"/></g>
+   </g>
+   <path d="M150 40q14-10 28-2q10-8 22 0q8 0 10 8h-60z" fill="#fff" opacity=".8"/>
+  </svg>
+ </div></div>
+ <div class="w body">
+  <ol class="tl">
+   <li><span class="tm">06:00</span><div class="bx"><span class="ti">退房出發</span><p>單軌首班車時間很緊，建議搭計程車到機場（約 15 分鐘），或前一晚查好美栄橋的首班車。</p></div></li>
+   <li><span class="tm">06:45</span><div class="bx"><span class="ti">抵達那霸機場報到</span><p>樂桃報到截止約為起飛前 50 分鐘（07:25）。</p></div></li>
+   <li class="k"><span class="tm">08:15</span><div class="bx"><span class="ti">MM921 起飛</span></div></li>
+   <li class="k"><span class="tm">08:55</span><div class="bx"><span class="ti">抵達桃園（台灣時間）</span><p>歡迎回家！</p></div></li>
+  </ol>
+ </div>
+</section>
 
-   <section class="band pane day" id="d4"><div class="w dayw">
-    <div class="dh"><div><div class="n">第 4 天</div><div class="d">1/27</div><div class="wk">星期三</div><h3>自由安排</h3></div></div>
-    <div>
-    <ol class="tl">
-     <li><span class="tm">全天</span><span class="ti">尚未安排</span><p>飯店附近步行可到的地方：</p>
-      <div class="ideas"><span>國際通</span><span>第一牧志公設市場</span><span>壺屋陶器街</span><span>首里城（儀保／首里站）</span></div></li>
-     <li class="k"><span class="tm">晚上</span><span class="ti">收行李、確認明早交通</span><p>明天 06:00 就要出門。</p></li>
-    </ol>
-    </div>
-   </div></section>
-
-   <section class="band pane day" id="d5"><div class="w dayw">
-    <div class="dh"><div><div class="n">第 5 天</div><div class="d">1/28</div><div class="wk">星期四</div><h3>早班機回台北</h3></div></div>
-    <div>
-    <ol class="tl">
-     <li><span class="tm">06:00</span><span class="ti">退房出發</span><p>單軌首班車時間很緊，建議搭計程車到機場（約 15 分鐘），或前一晚查好美栄橋的首班車。</p></li>
-     <li><span class="tm">06:45</span><span class="ti">抵達那霸機場報到</span><p>樂桃報到截止約為起飛前 50 分鐘（07:25）。</p></li>
-     <li class="k"><span class="tm">08:15</span><span class="ti">MM921 起飛</span></li>
-     <li class="k"><span class="tm">08:55</span><span class="ti">抵達桃園（台灣時間）</span></li>
-    </ol>
-    </div>
-   </div></section>
-
-<section class="band pane check" id="todo">
- <div class="w">
-  <p style="margin:0 0 14px">1 月的那霸白天約 20°C，早晚和海邊風大，帶件外套。航班與集合時間以樂桃、KKday 的正式通知為準；交通時間為約略估計。</p>
-  <h2>出發前清單</h2>
+<section class="pane" id="todo">
+ <div class="w body">
+  <h2 class="sec">出發前清單</h2>
+  <p class="pc" id="pc">0 / 12</p>
   <div class="prog"><i id="bar"></i></div>
   <ul class="cl" id="cl"></ul>
+  <p class="tips">1 月的那霸白天約 20°C，早晚和海邊風大，帶件外套。航班與集合時間以樂桃、KKday 的正式通知為準；交通時間為約略估計。</p>
  </div>
 </section>
 
 </main>
-<footer class="band">
- <div class="w">
-  <p>1 月的那霸白天約 20°C，早晚和海邊風大，帶件外套。</p>
-  <p>航班與集合時間以樂桃、KKday 的正式通知為準；交通時間為約略估計。</p>
- </div>
-</footer>
 
 <script>
 {
@@ -347,9 +413,9 @@ footer p{margin:0 0 6px}
  const K='oka2027-check';
  let done={};
  try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
- const cl=document.getElementById('cl'),bar=document.getElementById('bar');
+ const cl=document.getElementById('cl'),bar=document.getElementById('bar'),pc=document.getElementById('pc');
  cl.innerHTML=items.map(([id,t])=>`<li><label><input type="checkbox" id="c-${id}"${done[id]?' checked':''}><span>${t}</span></label></li>`).join('');
- const upd=()=>{bar.style.width=(items.filter(([id])=>done[id]).length/items.length*100)+'%'};
+ const upd=()=>{const n=items.filter(([id])=>done[id]).length;bar.style.width=(n/items.length*100)+'%';pc.textContent=`${n} / ${items.length}`+(n===items.length?' 全部準備好了！':'')};
  cl.addEventListener('change',e=>{done[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}upd()});
  upd();
 
@@ -359,19 +425,20 @@ footer p{margin:0 0 6px}
  const mark=i=>{if(i===cur)return;cur=i;for(const t of tabs){const on=t.getAttribute('href')==='#'+ids[i];t.setAttribute('aria-selected',on);if(on)t.scrollIntoView({block:'nearest',inline:'nearest'})}history.replaceState(null,'','#'+ids[i])};
  const go=(i,smooth=true)=>{if(i<0||i>=ids.length)return;main.scrollTo({left:panes[i].offsetLeft,behavior:smooth&&!calm?'smooth':'auto'});mark(i)};
  const idx=id=>{if(id==='hotel')return ids.indexOf('flights');const i=ids.indexOf(id);return i<0?0:i};
- const show=(id,smooth)=>{const i=idx(id);go(i,smooth);if(id==='hotel')document.getElementById('hotel').scrollIntoView()};
+ const show=(id,smooth)=>{go(idx(id),smooth);if(id==='hotel')document.getElementById('hotel').scrollIntoView()};
  for(const t of tabs)t.addEventListener('click',e=>{e.preventDefault();show(t.getAttribute('href').slice(1))});
  for(const a of document.querySelectorAll('.dc'))a.addEventListener('click',e=>{e.preventDefault();show(a.getAttribute('href').slice(1))});
  let st;main.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>mark(Math.round(main.scrollLeft/main.clientWidth)),60)},{passive:true});
  const ro=new ResizeObserver(()=>{if(cur>=0)main.scrollLeft=panes[cur].offsetLeft});ro.observe(main);
  addEventListener('hashchange',()=>{const i=idx(location.hash.slice(1));if(i!==cur)go(i)});
  addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+
  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  const dep=new Date(2027,0,24),ret=new Date(2027,0,28);
  const n=Math.round((dep-today)/864e5),cd=document.getElementById('cd');
  if(n>0)document.getElementById('cdn').textContent=n;
  else if(today<=ret)cd.innerHTML='<b>旅途中</b>';
- else cd.innerHTML='<b>旅程結束，歡迎回家</b>';
+ else cd.innerHTML='<b>歡迎回家</b>';
  const tripDay=n<=0&&today<=ret?'d'+(1-n):'';
  show(location.hash.slice(1)||tripDay||'home',false);
 }
