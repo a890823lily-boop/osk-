@@ -225,7 +225,7 @@ dd{margin:0}
 .gbar button:focus-visible{outline:3px solid var(--sun)}
 .gstage{flex:1;min-height:0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
 .gstage canvas{display:block;width:100%;height:100%}
-.gtoast{position:absolute;left:50%;top:78px;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#14384a;font-family:var(--disp);font-size:20px;padding:8px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.gtoast{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;background:rgba(255,255,255,.95);color:#14384a;font-family:var(--disp);font-size:18px;line-height:1.35;padding:8px 18px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transition:opacity .25s;pointer-events:none}
 .gtoast.on{opacity:1}
 .ginfo{position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom,0px));margin:auto;max-width:460px;background:#fff;color:#14384a;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .ginfo h3{font-size:22px}
@@ -241,6 +241,22 @@ dd{margin:0}
 .gbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .gbtns button.o{background:transparent;color:#14384a;border:2px solid #9fc3cd}
 .ginfo button:focus-visible,.gbtns button:focus-visible{outline:3px solid #ff7b6b;outline-offset:2px}
+.dui{position:absolute;inset:0;pointer-events:none}
+.dflash{position:absolute;inset:0;background:#fff;opacity:0}
+.dflash.on{animation:dfl .5s ease-out}
+@keyframes dfl{0%{opacity:.85}100%{opacity:0}}
+.dphoto{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,30px) rotate(-2deg);width:min(86%,340px);background:#fff;color:#14384a;border-radius:10px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:.35s}
+.dphoto.on{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
+.dphoto b{display:block;font-family:var(--disp);font-weight:400;font-size:22px}
+.dphoto span{font-size:15px}
+.dpop{position:absolute;left:50%;top:40%;transform:translate(-50%,0);font-family:var(--disp);font-size:30px;color:#ffd56b;text-shadow:0 2px 0 #14384a,0 0 12px rgba(0,0,0,.4);white-space:nowrap;opacity:0}
+.dpop.bad{color:#ff9ee0}
+.dpop.on{animation:dpp .9s ease-out}
+@keyframes dpp{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
+.dboost{pointer-events:auto;position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:max(110px,calc(env(safe-area-inset-bottom,0px) + 110px));width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:#ff7b6b;color:#fff;font-family:var(--disp);font-size:20px;box-shadow:0 6px 16px rgba(0,0,0,.3);cursor:pointer}
+.dboost:disabled{background:#5b7a88;opacity:.85}
+.dboost:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.dflash.on,.dpop.on{animation-duration:.01s}}
 /* converter */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:6px;font:inherit;font-family:var(--disp);font-size:18px;min-height:56px;padding:6px 18px 6px 8px;border:0;border-radius:999px;background:var(--hib);color:#fff;box-shadow:0 4px 0 #e0584a,0 10px 24px rgba(0,0,0,.2);cursor:pointer}
 .fab img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff}
@@ -486,7 +502,7 @@ dd{margin:0}
   <div class="buddy"><img src="img/cat-go.jpg" alt="抱抱張嘴喵喵叫"><div class="say">出發前先陪我玩一下嘛！分數最高的人請吃 Blue Seal。<small>— 抱抱</small></div></div>
   <div class="gl">
    <article class="gc" style="--c:#2bb5d6"><img src="img/kk-kouri.jpg" alt="古宇利大橋"><div><h3>抱抱跳跳古宇利大橋</h3><p>左右滑動換車道、往上滑或點一下跳起來，閃開海鷗和浪花，撿小魚乾，跑完 800 公尺到古宇利島。</p><p class="gs" id="gs-run">還沒玩過</p><button type="button" class="gbtn" data-g="run">開始玩</button></div></article>
-   <article class="gc" style="--c:#1d6fa8"><img src="img/ira-jinbe.png" alt="鯨鯊插圖" class="il"><div><h3>美麗海潛水找鯨鯊</h3><p>按住畫面拖曳來游泳，80 秒內找到鯨鯊、魔鬼魟、小丑魚、海龜和藍倒吊，收進抱抱的圖鑑。</p><p class="gs" id="gs-dive">圖鑑 0 / 5</p><div class="dex" id="dex"></div><button type="button" class="gbtn" data-g="dive">開始玩</button></div></article>
+   <article class="gc" style="--c:#1d6fa8"><img src="img/ira-jinbe.png" alt="鯨鯊插圖" class="il"><div><h3>美麗海潛水找鯨鯊</h3><p>按住畫面拖曳來游泳，找到鯨鯊、魔鬼魟、小丑魚、海龜和藍倒吊拍照。穿金色圈圈加時間、撿珍珠、閃開水母，還能衝刺。</p><p class="gs" id="gs-dive">圖鑑 0 / 5</p><div class="dex" id="dex"></div><button type="button" class="gbtn" data-g="dive">開始玩</button></div></article>
    <article class="gc" style="--c:#f0b429"><img src="img/ira-shisa.png" alt="風獅爺插圖" class="il"><div><h3>3D 沖繩地圖小旅行</h3><p>轉動、縮放沖繩本島，點地點讓抱抱跳過去，看看那天要做什麼。</p><p class="gs">示意地圖，不是實際比例</p><button type="button" class="gbtn" data-g="map">打開地圖</button></div></article>
    <article class="gc" style="--c:#ff7b6b"><img src="img/ira-chinsuko.png" alt="金楚糕插圖" class="il"><div><h3>抱抱的扭蛋機</h3><p>每天可以轉一次，打開扭蛋收集沖繩小物，還有超稀有的竹蜻蜓抱抱。</p><p class="gs" id="gs-gacha">收藏 0 / 12</p><div class="dex" id="gdex"></div><button type="button" class="gbtn" data-g="gacha">去轉扭蛋</button></div></article>
    <article class="gc" style="--c:#f2665e"><img src="img/ira-suitcase.png" alt="行李箱插圖" class="il"><div><h3>風獅爺疊疊樂</h3><p>東西會左右擺動，點一下放下去。放歪了整座塔會倒，看你能疊多高。</p><p class="gs" id="gs-stack">還沒玩過</p><button type="button" class="gbtn" data-g="stack">開始玩</button></div></article>
@@ -547,8 +563,8 @@ dd{margin:0}
 
 <div class="gm" id="gm" hidden role="dialog" aria-modal="true" aria-labelledby="gmt">
  <div class="gbar"><h2 id="gmt">遊戲</h2><div class="ghud" id="ghud" aria-live="off"></div><button type="button" id="gx" aria-label="關閉遊戲">×</button></div>
- <div class="gstage" id="gstage"></div>
- <div class="gtoast" id="gtoast" role="status"></div>
+ <div class="gstage" id="gstage"><div class="gtoast" id="gtoast" role="status"></div></div>
+ 
  <div class="ginfo" id="ginfo" hidden><h3 id="gih"></h3><p id="gip"></p><button type="button" id="gib">看這天的行程</button></div>
  <div class="gpanel" id="gpanel"><div class="gcard"><img id="gpi" alt=""><h3 id="gph">載入中</h3><p id="gpp">正在載入 3D 引擎…</p><div class="gbtns"><button type="button" id="gpa" hidden>開始</button><button type="button" id="gpb" class="o" hidden>離開</button></div></div></div>
 </div>

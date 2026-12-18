@@ -41,7 +41,8 @@ function refreshCards() {
   const run = store.get('run', null);
   $('gs-run').textContent = run ? `最遠 ${run.dist} 公尺 · 最高 ${run.score} 分${run.done ? ' · 已解鎖蝦蝦飯' : ''}` : '還沒玩過';
   const dex = store.get('dex', []);
-  $('gs-dive').textContent = `圖鑑 ${dex.length} / ${SPECIES.length}`;
+  const db = store.get('divebest', 0);
+  $('gs-dive').textContent = `圖鑑 ${dex.length} / ${SPECIES.length}${db ? ' · 最高 ★' + db : ''}`;
   $('dex').innerHTML = SPECIES.map(s => `<span title="${s.name}" style="${dex.includes(s.id) ? 'background:#2bb5d6;color:#fff;border-color:#2bb5d6' : ''}">${dex.includes(s.id) ? s.name.slice(0, 2) : '？'}</span>`).join('');
   const got = store.get('gacha', []);
   $('gs-gacha').textContent = `收藏 ${got.length} / ${PRIZES.length}` + (store.get('gday', '') === today() ? ' · 今天轉過了' : ' · 今天可以轉');
@@ -442,10 +443,10 @@ GAMES.run = {
 GAMES.dive = {
   title: '美麗海潛水找鯨鯊',
   async make() {
-    const TIME = 80, R = 55;
+    const TIME = 60, R = 55;
     const scene = new THREE.Scene();
     const water = new THREE.Color(0x0e6c96);
-    scene.background = water; scene.fog = new THREE.FogExp2(0x0e6c96, 0.03);
+    scene.background = water; scene.fog = new THREE.FogExp2(0x0e6c96, 0.024);
     const cam = new THREE.PerspectiveCamera(65, 1, 0.1, 200);
     lights(scene, 0xaee8ff, 0x0b3a52, 0.6);
 
@@ -474,7 +475,7 @@ GAMES.dive = {
     /* 小魚群 */
     const school = [], smallGeo = new THREE.ConeGeometry(0.12, 0.45, 5);
     const schoolM = [mat(0xfff27a), mat(0xbfe8ff), mat(0xffc06e)];
-    for (let s = 0; s < 6; s++) {
+    for (let s = 0; s < 10; s++) {
       const grp = new THREE.Group(); const cx = (Math.random() - 0.5) * R, cz = (Math.random() - 0.5) * R, cy = 3 + Math.random() * 10;
       for (let i = 0; i < 14; i++) { const f = new THREE.Mesh(smallGeo, schoolM[s % 3]); f.rotation.x = Math.PI / 2; f.position.set((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 3); grp.add(f); }
       grp.position.set(cx, cy, cz); scene.add(grp); school.push({ g: grp, c: new THREE.Vector3(cx, cy, cz), r: 4 + Math.random() * 6, p: Math.random() * 6 });
@@ -538,14 +539,58 @@ GAMES.dive = {
       return g;
     }
     const builders = { shark, manta, clown, turtle, tang };
+    const qTex = canvasTex(128, 128, g => { g.fillStyle = '#ffd56b'; g.beginPath(); g.arc(64, 64, 56, 0, 7); g.fill(); g.lineWidth = 8; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#14384a'; g.font = 'bold 76px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 64, 70); });
     const ranges = { shark: 9, manta: 6, clown: 4.5, turtle: 5, tang: 4.5 };
     const creatures = SPECIES.map((sp, i) => {
       const m = builders[sp.id]();
-      const a = i / SPECIES.length * Math.PI * 2 + Math.random() * 0.8, r = 18 + Math.random() * 22;
-      const c = new THREE.Vector3(Math.cos(a) * r, m.userData.floor ? 0 : 4 + Math.random() * 8, Math.sin(a) * r);
+      const a = i / SPECIES.length * Math.PI * 2 + Math.random() * 0.8, r = 20 + Math.random() * 24;
+      const c = new THREE.Vector3(Math.cos(a) * r, m.userData.floor ? 0 : 4 + Math.random() * 9, Math.sin(a) * r);
       m.position.copy(c); scene.add(m);
-      return { sp, m, c, orbit: m.userData.floor ? 0 : 5 + Math.random() * 6, speed: (0.08 + Math.random() * 0.1) * (Math.random() < 0.5 ? -1 : 1), p: Math.random() * 6, found: false };
+      const mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: qTex, depthTest: false, fog: false, transparent: true, sizeAttenuation: false }));
+      mark.scale.set(0.07, 0.07, 1); mark.renderOrder = 5; scene.add(mark);
+      return { sp, m, c, mark, orbit: m.userData.floor ? 0 : 5 + Math.random() * 6, speed: (0.08 + Math.random() * 0.1) * (Math.random() < 0.5 ? -1 : 1), p: Math.random() * 6, found: false };
     });
+
+    /* 金色圈圈：穿過去 +3 秒 */
+    const ringGeo = new THREE.TorusGeometry(1.5, 0.2, 8, 28), ringM = new THREE.MeshBasicMaterial({ color: 0xffd56b });
+    const rings = [];
+    function placeRing(o) {
+      const a = Math.random() * Math.PI * 2, r = 6 + Math.random() * (R - 10);
+      o.m.position.set(Math.cos(a) * r, 3 + Math.random() * 13, Math.sin(a) * r);
+      o.m.rotation.y = Math.random() * Math.PI; o.m.scale.setScalar(1); o.m.visible = true; o.wait = 0;
+    }
+    for (let i = 0; i < 18; i++) { const o = { m: new THREE.Mesh(ringGeo, ringM), wait: 0 }; scene.add(o.m); placeRing(o); rings.push(o); }
+    /* 第一個圈圈放在正前方，教學用 */
+    rings[0].m.position.set(0, 6, 9); rings[0].m.rotation.y = 0;
+
+    /* 水母：碰到 -5 秒 */
+    const jellyM = new THREE.MeshBasicMaterial({ color: 0xff9ee0, transparent: true, opacity: 0.7 }), tentM = new THREE.MeshBasicMaterial({ color: 0xffc8ef, transparent: true, opacity: 0.6 });
+    const domeGeo = new THREE.SphereGeometry(0.8, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), tentGeo = new THREE.CylinderGeometry(0.03, 0.03, 1.6, 4);
+    const jellies = [];
+    for (let i = 0; i < 12; i++) {
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(domeGeo, jellyM));
+      for (let k = 0; k < 6; k++) { const t = new THREE.Mesh(tentGeo, tentM); const a = k / 6 * Math.PI * 2; t.position.set(Math.cos(a) * 0.45, -0.8, Math.sin(a) * 0.45); g.add(t); }
+      const a = Math.random() * Math.PI * 2, r = 10 + Math.random() * (R - 14);
+      g.position.set(Math.cos(a) * r, 4 + Math.random() * 12, Math.sin(a) * r); scene.add(g);
+      jellies.push({ g, y: g.position.y, p: Math.random() * 6, dx: (Math.random() - 0.5) * 0.8, dz: (Math.random() - 0.5) * 0.8 });
+    }
+
+    /* 海底的貝殼與珍珠：+100 分 */
+    const shellM = mat(0xf7c6b5), pearlM = new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 120, emissive: 0x334455 });
+    const halfGeo = new THREE.SphereGeometry(0.7, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2), pearlGeo = new THREE.SphereGeometry(0.22, 12, 8);
+    const clams = [];
+    for (let i = 0; i < 10; i++) {
+      const g = new THREE.Group();
+      const bot = new THREE.Mesh(halfGeo, shellM); bot.rotation.x = Math.PI; bot.scale.y = 0.4; g.add(bot);
+      const lid = new THREE.Group(); lid.position.z = -0.6; g.add(lid);
+      const top = new THREE.Mesh(halfGeo, shellM); top.scale.y = 0.4; top.position.z = 0.6; lid.add(top);
+      lid.rotation.x = -0.9;
+      const pearl = new THREE.Mesh(pearlGeo, pearlM); pearl.position.y = 0.15; g.add(pearl);
+      const a = Math.random() * Math.PI * 2, r = 8 + Math.random() * (R - 12);
+      g.position.set(Math.cos(a) * r, 0.3, Math.sin(a) * r); g.rotation.y = Math.random() * 6; scene.add(g);
+      clams.push({ g, lid, pearl, got: false });
+    }
 
     /* 潛水的抱抱 */
     const diver = await makeCat(0.8);
@@ -555,18 +600,38 @@ GAMES.dive = {
     scene.add(diver);
     const bubbles = [], bubGeo = new THREE.SphereGeometry(0.07, 6, 4), bubM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 });
 
+    /* 畫面上的衝刺鈕、閃光、拍照卡 */
+    const ui = document.createElement('div'); ui.className = 'dui';
+    ui.innerHTML = '<div class="dflash"></div><div class="dphoto" aria-live="polite"><b></b><span></span></div><div class="dpop"></div><button type="button" class="dboost">衝刺</button>';
+    stage.appendChild(ui);
+    const flash = ui.querySelector('.dflash'), photo = ui.querySelector('.dphoto'), pop = ui.querySelector('.dpop'), boostBtn = ui.querySelector('.dboost');
+    let photoT = 0, popT = 0;
+    function showPhoto(sp) {
+      photo.querySelector('b').textContent = `📸 拍到${sp.name}了！`; photo.querySelector('span').textContent = sp.note;
+      photo.classList.add('on'); clearTimeout(photoT); photoT = setTimeout(() => photo.classList.remove('on'), 2600);
+      flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+    }
+    function popText(t, bad) {
+      pop.textContent = t; pop.classList.toggle('bad', !!bad);
+      pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on');
+      clearTimeout(popT); popT = setTimeout(() => pop.classList.remove('on'), 900);
+    }
+
     const pos = new THREE.Vector3(0, 6, 0);
-    let yaw = 0, pitch = 0, steerX = 0, steerY = 0, holding = false, keys = {}, time = TIME, state = 'ready', found = [];
+    let yaw = 0, pitch = 0, steerX = 0, steerY = 0, holding = false, keys = {}, time = TIME, state = 'ready', found = [], score = 0, boost = 0, boostCd = 0, sting = 0, ringsGot = 0;
     let pid = null;
     function steerFrom(e) {
       const r = stage.getBoundingClientRect();
       steerX = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * 0.35)));
       steerY = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height * 0.35)));
     }
-    on('pointerdown', e => { if (state !== 'play') return; pid = e.pointerId; holding = true; steerFrom(e); try { stage.setPointerCapture(pid); } catch {} });
+    on('pointerdown', e => { if (state !== 'play' || e.target.closest('button')) return; pid = e.pointerId; holding = true; steerFrom(e); try { stage.setPointerCapture(pid); } catch {} });
     on('pointermove', e => { if (e.pointerId === pid) steerFrom(e); });
     const up = e => { if (e.pointerId === pid) { holding = false; pid = null; steerX = steerY = 0; } };
     on('pointerup', up); on('pointercancel', up);
+    function doBoost() { if (state !== 'play' || boostCd > 0) return; boost = 1.6; boostCd = 4; }
+    boostBtn.addEventListener('click', doBoost);
+    boostBtn.hidden = true;
 
     function drawHud() {
       const left = creatures.filter(c => !c.found);
@@ -574,35 +639,48 @@ GAMES.dive = {
       if (left.length) {
         let best = null, bd = 1e9;
         left.forEach(c => { const d = c.m.position.distanceTo(pos); if (d < bd) { bd = d; best = c; } });
-        const dx = best.m.position.x - pos.x, dz = best.m.position.z - pos.z;
-        const ang = Math.atan2(dx, dz) - yaw; // 0 = 正前方
+        const ang = Math.atan2(best.m.position.x - pos.x, best.m.position.z - pos.z) - yaw;
         const vert = best.m.position.y - pos.y;
-        arrow = `<span class="ar" style="transform:rotate(${-ang}rad)" aria-hidden="true">↑</span><span>${Math.round(bd)} 公尺${vert < -4 ? ' ↓' : vert > 4 ? ' ↑' : ''}</span>`;
+        arrow = `<span class="ar" style="transform:rotate(${-ang}rad)" aria-hidden="true">↑</span><span>${Math.round(bd)}m${vert < -4 ? '↓' : vert > 4 ? '↑' : ''}</span>`;
       }
-      hud.innerHTML = `${arrow}<span>圖鑑 ${found.length}/5</span><span>⏱ ${Math.ceil(time)}</span>`;
+      hud.innerHTML = `${arrow}<span>🐠${found.length}/5</span><span${time < 10 ? ' style="color:#ff9e8f"' : ''}>⏱${Math.ceil(time)}</span><span>★${score}</span>`;
+      boostBtn.hidden = state !== 'play';
+      boostBtn.disabled = boostCd > 0; boostBtn.textContent = boostCd > 0 ? Math.ceil(boostCd) + '' : '衝刺';
     }
     function start() {
-      hidePanel(); state = 'play'; time = TIME; found = []; pos.set(0, 6, 0); yaw = 0; pitch = 0;
+      hidePanel(); boostBtn.hidden = false; state = 'play'; time = TIME; found = []; score = 0; ringsGot = 0; boost = boostCd = sting = 0;
+      pos.set(0, 6, 0); yaw = 0; pitch = 0;
       creatures.forEach(c => { c.found = false; });
-      toast('按住畫面往想去的方向拖，抱抱就會游過去', 2600);
+      rings.forEach(placeRing); rings[0].m.position.set(0, 6, 9); rings[0].m.rotation.y = 0;
+      clams.forEach(c => { c.got = false; c.pearl.visible = true; c.lid.rotation.x = -0.9; });
+      popText('穿過金色圈圈 +3 秒！');
     }
-    function finish() {
-      state = 'over';
+    function finish(all) {
+      state = 'over'; holding = false; boostBtn.hidden = true;
+      const bonus = all ? Math.ceil(time) * 20 : 0; score += bonus;
       const dex = store.get('dex', []);
       const fresh = found.filter(id => !dex.includes(id));
-      const all = [...new Set([...dex, ...found])]; store.set('dex', all);
+      const allDex = [...new Set([...dex, ...found])]; store.set('dex', allDex);
+      const best = store.get('divebest', 0); if (score > best) store.set('divebest', score);
       const names = found.map(id => SPECIES.find(s => s.id === id).name).join('、') || '沒有';
-      showPanel({ img: all.length === 5 ? 'img/kk-aqua.jpg' : 'img/ira-jinbe.png', h: found.length === 5 ? '全部找到了！' : '時間到！浮上水面',
-        p: `這次找到：${names}\n${fresh.length ? '新收進圖鑑 ' + fresh.length + ' 種！\n' : ''}抱抱的圖鑑：${all.length} / 5${all.length === 5 ? '\n圖鑑完成，1/25 去水族館看真的！' : ''}`, a: '再潛一次', onA: start });
+      drawHud();
+      showPanel({ img: all ? 'img/kk-aqua.jpg' : 'img/ira-jinbe.png', h: all ? '五種都拍到了！' : '氧氣用完，浮上水面',
+        p: `得分 ★${score}${bonus ? `（剩餘時間加分 ${bonus}）` : ''}${score > best ? '・新紀錄！' : `・最高 ${best}`}\n拍到：${names}\n圈圈 ${ringsGot} 個・珍珠 ${clams.filter(c => c.got).length} 顆\n${fresh.length ? '新收進圖鑑 ' + fresh.length + ' 種！' : ''}抱抱的圖鑑 ${allDex.length} / 5`, a: '再潛一次', onA: start });
     }
     const dex0 = store.get('dex', []);
-    showPanel({ img: 'img/ira-jinbe.png', h: '美麗海潛水找鯨鯊', p: `按住畫面往左右上下拖曳來游泳\n（電腦可用方向鍵和 W／S）\n跟著上方的箭頭，${TIME} 秒內找到五種海洋生物！\n目前圖鑑：${dex0.length} / 5`, a: '下水', onA: start });
+    showPanel({ img: 'img/ira-jinbe.png', h: '美麗海潛水找鯨鯊', p: `按住畫面往想去的方向拖曳來游泳\n跟著箭頭找到五種海洋生物拍照\n穿過金色圈圈 +3 秒・撿珍珠 +100 分\n小心粉紅色水母，碰到 -5 秒！\n電腦：方向鍵游、W／S 上下、空白鍵衝刺\n目前圖鑑 ${dex0.length} / 5`, a: '下水', onA: start });
 
-    const fwd = new THREE.Vector3();
+    const fwd = new THREE.Vector3(), camGoal = new THREE.Vector3();
     let hudT = 0;
     return {
       scene, cam,
-      key(k) { return ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 's', 'a', 'd'].includes(k) ? undefined : false; },
+      key(k) {
+        if (k === ' ') { doBoost(); return; }
+        return ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 's', 'a', 'd'].includes(k) ? undefined : false;
+      },
+      keydown(e) { keys[e.key] = true; },
+      keyup(e) { keys[e.key] = false; },
+      end() { clearTimeout(photoT); clearTimeout(popT); ui.remove(); },
       tick(dt, t) {
         const play = state === 'play';
         let sx = steerX, sy = steerY, go = holding;
@@ -613,23 +691,25 @@ GAMES.dive = {
           if (keys.w) { sy = -0.8; go = true; }
           if (keys.ArrowDown || keys.s) { sy = 0.8; go = true; }
         }
+        boost = Math.max(0, boost - dt); boostCd = Math.max(0, boostCd - dt); sting = Math.max(0, sting - dt);
         yaw -= sx * dt * 1.8;
         pitch += ((-sy * 0.7) - pitch) * Math.min(1, dt * 3);
-        const spd = play && go ? 7 : (play ? 0.8 : 0);
+        const spd = !play ? 0 : (boost > 0 ? 15 : go ? 7.5 : 1);
         fwd.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
         pos.addScaledVector(fwd, spd * dt);
         pos.y = Math.max(1.2, Math.min(22, pos.y));
         const flat = Math.hypot(pos.x, pos.z); if (flat > R) { pos.x *= R / flat; pos.z *= R / flat; }
-        diver.position.copy(pos); diver.rotation.set(-pitch, yaw, -sx * 0.3);
-        diver.userData.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 10 + i) * (go ? 0.8 : 0.2); });
-        // 攝影機在後方
-        const cx = pos.x - Math.sin(yaw) * 6, cz = pos.z - Math.cos(yaw) * 6, cy = pos.y + 2.4 - pitch * 2;
-        cam.position.lerp(new THREE.Vector3(cx, Math.max(1, cy), cz), Math.min(1, dt * 5));
+        diver.position.copy(pos); diver.rotation.set(-pitch, yaw, -sx * 0.3 + (sting > 0 ? Math.sin(t * 40) * 0.3 : 0));
+        diver.userData.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * (boost > 0 ? 22 : 10) + i) * (go || boost > 0 ? 0.8 : 0.2); });
+        const back = boost > 0 ? 7.5 : 6;
+        camGoal.set(pos.x - Math.sin(yaw) * back, Math.max(1, pos.y + 2.4 - pitch * 2), pos.z - Math.cos(yaw) * back);
+        cam.position.lerp(camGoal, Math.min(1, dt * 5));
+        cam.fov += ((boost > 0 ? 78 : 65) - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix();
         cam.lookAt(pos.x + fwd.x * 3, pos.y + 0.8 + fwd.y * 3, pos.z + fwd.z * 3);
         // 氣泡
-        if (Math.random() < dt * 6) { const b = new THREE.Mesh(bubGeo, bubM); b.position.copy(pos).add(new THREE.Vector3(0, 1.6, 0)); scene.add(b); bubbles.push(b); }
+        if (Math.random() < dt * (boost > 0 ? 20 : 6)) { const b = new THREE.Mesh(bubGeo, bubM); b.position.copy(pos).add(new THREE.Vector3(0, 1.6, 0)); scene.add(b); bubbles.push(b); }
         for (let i = bubbles.length - 1; i >= 0; i--) { const b = bubbles[i]; b.position.y += dt * 2; b.position.x += Math.sin(t * 5 + i) * dt * 0.3; if (b.position.y > pos.y + 6) { scene.remove(b); bubbles.splice(i, 1); } }
-        // 生物游動
+        // 生物
         creatures.forEach(c => {
           if (c.orbit) {
             c.p += c.speed * dt;
@@ -642,22 +722,49 @@ GAMES.dive = {
           if (u.wings) { u.wings[0].rotation.z = Math.sin(t * 1.6) * 0.45; u.wings[1].rotation.z = -Math.sin(t * 1.6) * 0.45; }
           if (u.flip) u.flip.forEach((f, i) => { f.rotation.x = Math.sin(t * 2 + i) * 0.5; });
           if (u.fish) u.fish.forEach((f, i) => { f.position.x = Math.sin(t * 1.3 + i * 3) * 0.7; f.rotation.y = Math.cos(t * 1.3 + i * 3) > 0 ? Math.PI / 2 : -Math.PI / 2; });
-          if (play && !c.found && c.m.position.distanceTo(pos) < ranges[c.sp.id] + (c.sp.id === 'shark' ? 2 : 0)) {
-            c.found = true; found.push(c.sp.id); toast(`找到${c.sp.name}了！${c.sp.note}`, 2600);
-            if (found.length === 5) { drawHud(); finish(); }
+          const d = c.m.position.distanceTo(pos);
+          c.mark.visible = play && !c.found && d < 32;
+          c.mark.position.copy(c.m.position).add(new THREE.Vector3(0, c.sp.id === 'shark' ? 3 : 2.2, 0));
+          if (play && !c.found && d < ranges[c.sp.id] + (c.sp.id === 'shark' ? 2 : 0)) {
+            c.found = true; found.push(c.sp.id); score += 300; showPhoto(c.sp);
+            if (found.length === 5) { finish(true); }
           }
+        });
+        // 圈圈
+        rings.forEach(o => {
+          if (!o.m.visible) { o.wait -= dt; if (o.wait <= 0) placeRing(o); return; }
+          if (o.pop) { o.pop += dt; o.m.scale.setScalar(1 + o.pop * 3); if (o.pop > 0.3) { o.pop = 0; o.m.visible = false; o.wait = 6; } return; }
+          o.m.rotation.z += dt * 0.6;
+          if (play && o.m.position.distanceTo(pos) < 1.9) { o.pop = 0.001; time += 3; score += 50; ringsGot++; popText('+3 秒'); }
+        });
+        // 水母
+        jellies.forEach(j => {
+          j.p += dt; const s = 1 + Math.sin(j.p * 3) * 0.12;
+          j.g.children[0].scale.set(s, 1 / s, s);
+          j.g.position.y = j.y + Math.sin(j.p * 0.8) * 1.5;
+          j.g.position.x += j.dx * dt; j.g.position.z += j.dz * dt;
+          if (Math.hypot(j.g.position.x, j.g.position.z) > R) { j.dx = -j.dx; j.dz = -j.dz; }
+          if (play && sting <= 0 && j.g.position.distanceTo(pos.clone().setY(pos.y + 0.9)) < 1.6) {
+            sting = 1.2; time = Math.max(0, time - 5); popText('被水母螫到 -5 秒', true);
+            pos.addScaledVector(fwd, -3);
+          }
+        });
+        // 珍珠
+        clams.forEach(c => {
+          if (c.got) { c.lid.rotation.x = Math.min(0, c.lid.rotation.x + dt * 2); return; }
+          c.pearl.position.y = 0.15 + Math.sin(t * 3) * 0.05;
+          if (play && c.g.position.distanceTo(pos) < 2.4) { c.got = true; c.pearl.visible = false; score += 100; popText('珍珠 +100'); }
         });
         school.forEach(s => { s.p += dt * 0.4; s.g.position.set(s.c.x + Math.cos(s.p) * s.r, s.c.y + Math.sin(s.p * 2), s.c.z + Math.sin(s.p) * s.r); s.g.rotation.y = -s.p; });
         if (!play) return;
         time -= dt;
         hudT -= dt; if (hudT <= 0) { hudT = 0.12; drawHud(); }
-        if (time <= 0) { time = 0; drawHud(); finish(); }
-      },
-      keydown(e) { keys[e.key] = true; },
-      keyup(e) { keys[e.key] = false; }
+        if (time <= 0) { time = 0; finish(false); }
+      }
     };
   }
 };
+
 /* =====================================================
    3. 3D 沖繩地圖小旅行
    ===================================================== */
