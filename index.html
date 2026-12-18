@@ -201,6 +201,7 @@ dd{margin:0}
 .credit{font-size:13px;color:var(--mute);margin-top:22px}
 @media(max-width:600px){.scene .art{width:100%;margin-bottom:24px}}
 
+[hidden]{display:none!important}
 /* converter */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:6px;font:inherit;font-family:var(--disp);font-size:18px;min-height:56px;padding:6px 18px 6px 8px;border:0;border-radius:999px;background:var(--hib);color:#fff;box-shadow:0 4px 0 #c8383d,0 10px 24px rgba(0,0,0,.2);cursor:pointer}
 .fab img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff}
@@ -476,7 +477,7 @@ dd{margin:0}
    </div>
    <ul id="sout"></ul>
   </div>
-  <p class="tips" id="xmode">記帳資料存在雲端，手機和電腦看到的是同一份。</p>
+  <p class="tips" id="xmode">記帳資料存在雲端，只有你和受邀的旅伴看得到，手機和電腦看到的是同一份。</p>
  </div>
 </section>
 
@@ -592,6 +593,13 @@ dd{margin:0}
   load(){try{return JSON.parse(localStorage.getItem('oka2027-pay'))||{rows:[],set:null}}catch(e){return{rows:[],set:null}}},
   save(d){try{localStorage.setItem('oka2027-pay',JSON.stringify(d))}catch(e){}}
  };
+ const lock=()=>{
+  loaded=true;store=null;rows=[];
+  $('xf').hidden=true;$('xcats').innerHTML='';msg('');
+  for(const el of document.querySelectorAll('#pay .sum, #pay .st, #pay h3.sec'))el.hidden=true;
+  $('xlist').innerHTML='<p class="empty">這本記帳只有行程的主人和受邀的旅伴看得到。<br>如果你是同行的旅伴，請主人在分享設定裡把你加為可以編輯的人。</p>';
+  $('xmode').textContent='';
+ };
  const useLocal=()=>{
   const d=local.load();rows=d.rows;if(d.set){people=d.set.people||people;rate=d.set.rate||rate}
   store={
@@ -675,7 +683,7 @@ dd{margin:0}
    got=true;loaded=true;clearTimeout(timer);
    rows=snap.docs.map(d=>{const v=d.data();return{id:String(v.id||d.id),amt:+v.amt||0,cur:v.cur==='TWD'?'TWD':'JPY',what:String(v.what||''),cat:String(v.cat||'etc'),day:String(v.day||'pre'),who:String(v.who||''),ts:+v.ts||0}});
    render();
-  },()=>{clearTimeout(timer);msg('讀取雲端記帳失敗');});
+  },()=>{clearTimeout(timer);lock();});
   db.doc('settings/trip').onSnapshot(sn=>{if(!sn.exists)return;const v=sn.data();if(Array.isArray(v.people)&&v.people.length)people=v.people.map(String).slice(0,12);if(+v.rate>0)rate=+v.rate;fillSet();render()},()=>{});
  })();
  fillSet();
