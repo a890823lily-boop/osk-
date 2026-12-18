@@ -14,7 +14,7 @@
 --card:light-dark(#f1f9fb,#0d3140);
 --ink:light-dark(#14384a,#e8f6f9);
 --mute:light-dark(#5b7a88,#9fc3cd);
---sea:#1a9fb8;--deep:light-dark(#1a9fb8,#0e5f72);--hib:#ff7b6b;--sun:#ffd56b;
+--sea:#1a9fb8;--deep:light-dark(#1a9fb8,#0e5f72);--hib:#ff7b6b;--sun:#ffd56b;--hd:light-dark(#e2f6fa,#0b3442);--hdink:light-dark(#14384a,#e8f6f9);
 --c:#2bb5d6;
 --shadow:0 4px 16px light-dark(rgba(26,159,184,.12),rgba(0,0,0,.35));--edge:light-dark(#dcf0f5,#174456);
 --disp:"Huninn","Noto Sans TC",sans-serif}
@@ -27,18 +27,18 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0}
 .w{max-width:1100px;margin-inline:auto;padding-inline:max(5vw,16px)}
 
-.hdr{flex:none;background:var(--deep);color:#fff;position:relative;z-index:2;box-shadow:0 3px 12px rgba(10,80,100,.22)}
+.hdr{flex:none;background:var(--hd);color:var(--hdink);position:relative;z-index:2;box-shadow:0 2px 10px rgba(10,80,100,.10);border-bottom:1px solid var(--edge)}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px}
 .hdr h1{font-size:clamp(26px,4vw,34px);letter-spacing:.04em}
-.dates{color:#e6fbff;font-size:15px;margin-top:2px}
+.dates{color:var(--sea);font-size:15px;margin-top:2px}
 .cd{text-align:center;background:var(--hib);border-radius:16px;padding:6px 12px;font-size:13px;line-height:1.2;flex:none;box-shadow:0 4px 0 #e0584a}
 .cd b{display:block;font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.05}
 #tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:12px 14px}
 #tabs::-webkit-scrollbar{display:none}
-#tabs a{flex:none;text-decoration:none;font-family:var(--disp);font-size:17px;padding:8px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center;color:#fff;background:rgba(255,255,255,.16)}
-#tabs a:hover{background:rgba(255,255,255,.28)}
-#tabs a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-#tabs a[aria-selected=true]{background:#fff;color:#13849a}
+#tabs a{flex:none;text-decoration:none;font-family:var(--disp);font-size:17px;padding:8px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center;color:var(--hdink);background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.08))}
+#tabs a:hover{background:light-dark(#fff,rgba(255,255,255,.16))}
+#tabs a:focus-visible{outline:3px solid var(--sea);outline-offset:-3px}
+#tabs a[aria-selected=true]{background:var(--sea);color:#fff}
 
 main{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 main::-webkit-scrollbar{display:none}
