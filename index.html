@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩五日行程</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。清爽的白底度假手冊，天藍、海藍配珊瑚橘，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖並自動分帳。右下角有日圓換算台幣的計算機，附單軌電車時刻、天氣與入境網站的連結。一日遊那天附上導遊背心、萬座毛、古宇利大橋、蝦蝦飯和美麗海水族館的照片。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。清爽的白底度假手冊，天藍、海藍配珊瑚橘，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖並自動分帳。右下角有日圓換算台幣的計算機，附單軌電車時刻、天氣與入境網站的連結。一日遊那天附上導遊背心、萬座毛、古宇利大橋、蝦蝦飯和美麗海水族館的照片。還有五個 3D 小遊戲：古宇利大橋跑酷、美麗海潛水圖鑑、3D 沖繩地圖、扭蛋機和風獅爺疊疊樂。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -204,6 +204,47 @@ dd{margin:0}
 
 [hidden]{display:none!important}
 .pic{width:100%;aspect-ratio:2.3;object-fit:cover;border-radius:14px;margin-top:10px}
+
+/* games */
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.gc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--edge);border-top:6px solid var(--c);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.gc>img{width:110px;height:110px;object-fit:cover;border-radius:16px}
+.gc>img.il{object-fit:contain;background:light-dark(#fff,#123f4f)}
+.gc h3{font-size:21px}
+.gc p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.gc .gs{color:var(--c);font-weight:700}
+.gbtn{margin-top:10px;font:inherit;font-weight:700;min-height:44px;padding:6px 20px;border-radius:999px;border:0;background:var(--c);color:#fff;cursor:pointer}
+.gbtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.dex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dex span{width:40px;height:40px;border-radius:10px;background:light-dark(#fff,#123f4f);border:2px solid var(--edge);display:grid;place-items:center;font-size:13px;color:var(--mute);overflow:hidden}
+.dex img{width:100%;height:100%;object-fit:contain}
+.gm{position:fixed;inset:0;z-index:40;background:#0b3442;display:flex;flex-direction:column;color:#fff}
+.gbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px 16px;background:rgba(0,0,0,.25)}
+.gbar h2{font-size:20px;flex:none}
+@media(max-width:560px){.gbar h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.ghud span{white-space:nowrap}
+.ghud{flex:1;text-align:right;font-family:var(--disp);font-size:18px;display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.ghud .ar{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--sun);color:#14384a;font-size:20px}
+.gbar button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;cursor:pointer}
+.gbar button:focus-visible{outline:3px solid var(--sun)}
+.gstage{flex:1;min-height:0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.gstage canvas{display:block;width:100%;height:100%}
+.gtoast{position:absolute;left:50%;top:78px;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#14384a;font-family:var(--disp);font-size:20px;padding:8px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.gtoast.on{opacity:1}
+.ginfo{position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom,0px));margin:auto;max-width:460px;background:#fff;color:#14384a;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ginfo h3{font-size:22px}
+.ginfo p{margin:6px 0 10px;font-size:15px;white-space:pre-line}
+.ginfo button,.gbtns button{font:inherit;font-weight:700;min-height:46px;padding:6px 22px;border-radius:999px;border:0;background:#1a9fb8;color:#fff;cursor:pointer}
+.gpanel{position:absolute;inset:0;top:64px;display:grid;place-items:center;background:rgba(6,32,43,.55);padding:16px}
+.gpanel[hidden]{display:none}
+.gcard{width:min(100%,400px);background:#fff;color:#14384a;border-radius:24px;padding:20px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.gcard img{width:140px;height:140px;object-fit:contain;margin:0 auto 8px;border-radius:18px}
+.gcard img[src=""]{display:none}
+.gcard h3{font-size:26px}
+.gcard p{margin:8px 0 14px;font-size:16px;white-space:pre-line;color:#3c5c6a}
+.gbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gbtns button.o{background:transparent;color:#14384a;border:2px solid #9fc3cd}
+.ginfo button:focus-visible,.gbtns button:focus-visible{outline:3px solid #ff7b6b;outline-offset:2px}
 /* converter */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:6px;font:inherit;font-family:var(--disp);font-size:18px;min-height:56px;padding:6px 18px 6px 8px;border:0;border-radius:999px;background:var(--hib);color:#fff;box-shadow:0 4px 0 #e0584a,0 10px 24px rgba(0,0,0,.2);cursor:pointer}
 .fab img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff}
@@ -243,7 +284,7 @@ dd{margin:0}
   <div class="cd" id="cd">距離出發<b id="cdn">—</b>天</div>
  </div>
  <nav class="w" aria-label="分頁"><div id="tabs">
-  <a href="#home">總覽</a><a href="#flights">航班住宿</a><a href="#d1">1/24</a><a href="#d2">1/25</a><a href="#d3">1/26</a><a href="#d4">1/27</a><a href="#d5">1/28</a><a href="#pay">記帳</a><a href="#todo">清單</a>
+  <a href="#home">總覽</a><a href="#flights">航班住宿</a><a href="#d1">1/24</a><a href="#d2">1/25</a><a href="#d3">1/26</a><a href="#d4">1/27</a><a href="#d5">1/28</a><a href="#games">遊戲</a><a href="#pay">記帳</a><a href="#todo">清單</a>
  </div></nav>
 </header>
 
@@ -443,6 +484,21 @@ dd{margin:0}
  </div>
 </section>
 
+<section class="pane" id="games" style="--c:#1a9fb8">
+ <div class="w body">
+  <h2 class="sec">抱抱的遊戲場</h2>
+  <div class="buddy"><img src="img/cat-go.jpg" alt="抱抱張嘴喵喵叫"><div class="say">出發前先陪我玩一下嘛！分數最高的人請吃 Blue Seal。<small>— 抱抱</small></div></div>
+  <div class="gl">
+   <article class="gc" style="--c:#2bb5d6"><img src="img/kk-kouri.jpg" alt="古宇利大橋"><div><h3>抱抱跳跳古宇利大橋</h3><p>左右滑動換車道、往上滑或點一下跳起來，閃開海鷗和浪花，撿小魚乾，跑完 800 公尺到古宇利島。</p><p class="gs" id="gs-run">還沒玩過</p><button type="button" class="gbtn" data-g="run">開始玩</button></div></article>
+   <article class="gc" style="--c:#1d6fa8"><img src="img/ira-jinbe.png" alt="鯨鯊插圖" class="il"><div><h3>美麗海潛水找鯨鯊</h3><p>按住畫面拖曳來游泳，80 秒內找到鯨鯊、魔鬼魟、小丑魚、海龜和藍倒吊，收進抱抱的圖鑑。</p><p class="gs" id="gs-dive">圖鑑 0 / 5</p><div class="dex" id="dex"></div><button type="button" class="gbtn" data-g="dive">開始玩</button></div></article>
+   <article class="gc" style="--c:#f0b429"><img src="img/ira-shisa.png" alt="風獅爺插圖" class="il"><div><h3>3D 沖繩地圖小旅行</h3><p>轉動、縮放沖繩本島，點地點讓抱抱跳過去，看看那天要做什麼。</p><p class="gs">示意地圖，不是實際比例</p><button type="button" class="gbtn" data-g="map">打開地圖</button></div></article>
+   <article class="gc" style="--c:#ff7b6b"><img src="img/ira-chinsuko.png" alt="金楚糕插圖" class="il"><div><h3>抱抱的扭蛋機</h3><p>每天可以轉一次，打開扭蛋收集沖繩小物，還有超稀有的竹蜻蜓抱抱。</p><p class="gs" id="gs-gacha">收藏 0 / 12</p><div class="dex" id="gdex"></div><button type="button" class="gbtn" data-g="gacha">去轉扭蛋</button></div></article>
+   <article class="gc" style="--c:#f2665e"><img src="img/ira-suitcase.png" alt="行李箱插圖" class="il"><div><h3>風獅爺疊疊樂</h3><p>東西會左右擺動，點一下放下去。放歪了整座塔會倒，看你能疊多高。</p><p class="gs" id="gs-stack">還沒玩過</p><button type="button" class="gbtn" data-g="stack">開始玩</button></div></article>
+  </div>
+  <p class="tips">分數和收藏存在這支手機的瀏覽器裡。遊戲需要載入 3D 引擎，第一次打開會慢一點。</p>
+ </div>
+</section>
+
 <section class="pane" id="pay" style="--c:#2bb5d6">
  <div class="w body">
   <h2 class="sec">旅費記帳</h2>
@@ -501,6 +557,14 @@ dd{margin:0}
 
 </main>
 
+
+<div class="gm" id="gm" hidden role="dialog" aria-modal="true" aria-labelledby="gmt">
+ <div class="gbar"><h2 id="gmt">遊戲</h2><div class="ghud" id="ghud" aria-live="off"></div><button type="button" id="gx" aria-label="關閉遊戲">×</button></div>
+ <div class="gstage" id="gstage"></div>
+ <div class="gtoast" id="gtoast" role="status"></div>
+ <div class="ginfo" id="ginfo" hidden><h3 id="gih"></h3><p id="gip"></p><button type="button" id="gib">看這天的行程</button></div>
+ <div class="gpanel" id="gpanel"><div class="gcard"><img id="gpi" alt=""><h3 id="gph">載入中</h3><p id="gpp">正在載入 3D 引擎…</p><div class="gbtns"><button type="button" id="gpa" hidden>開始</button><button type="button" id="gpb" class="o" hidden>離開</button></div></div></div>
+</div>
 <button class="fab" id="fab" type="button" aria-haspopup="dialog"><img src="img/cat-go.jpg" alt="">¥ 換算</button>
 <div class="sheet" id="sheet">
  <div class="calc" role="dialog" aria-modal="true" aria-labelledby="ctitle">
@@ -732,6 +796,7 @@ dd{margin:0}
  draw();
 }
 </script>
+<script src="games.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#xf input,#xf select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
