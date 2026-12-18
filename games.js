@@ -12,6 +12,8 @@ const store = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem('oka2027-g-' + k)); return v ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('oka2027-g-' + k, JSON.stringify(v)); } catch {} }
 };
+const COST = 10;
+const coins = { get: () => store.get('coins', 0), add(n) { n = Math.max(0, Math.floor(n)); if (n) store.set('coins', coins.get() + n); return n; } };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 
 /* ---------- 圖鑑與獎品資料 ---------- */
@@ -47,6 +49,7 @@ function refreshCards() {
   const got = store.get('gacha', []);
   $('gs-gacha').textContent = `收藏 ${got.length} / ${PRIZES.length}` + (store.get('gday', '') === today() ? ' · 今天轉過了' : ' · 今天可以轉');
   $('gdex').innerHTML = PRIZES.map(p => got.includes(p.id) ? `<span title="${p.name}"><img src="${p.img}" alt="${p.name}"></span>` : '<span>？</span>').join('');
+  $('gcoin').textContent = `抱抱的撲滿：🐟 ${coins.get()} 條小魚乾（玩遊戲會存進來，扭蛋機 ${COST} 條可以多轉一次）`;
   const st = store.get('stack', 0);
   $('gs-stack').textContent = st ? `最高疊到 ${st} 層` : '還沒玩過';
 }
@@ -146,6 +149,13 @@ function toast(msg, ms = 1600) {
   toastEl.textContent = msg; toastEl.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), ms);
 }
+const popEl = document.createElement('div'); popEl.className = 'dpop'; stage.appendChild(popEl);
+let popT2 = 0;
+function pop(t, bad) {
+  popEl.textContent = t; popEl.classList.toggle('bad', !!bad);
+  popEl.classList.remove('on'); void popEl.offsetWidth; popEl.classList.add('on');
+  clearTimeout(popT2); popT2 = setTimeout(() => popEl.classList.remove('on'), 900);
+}
 function showPanel({ img = '', h, p = '', a, b = '離開', onA, onB }) {
   info.hidden = true;
   pImg.src = img; pImg.alt = img ? h : ''; pH.textContent = h; pP.textContent = p;
@@ -190,7 +200,7 @@ function stopGame() {
   cancelAnimationFrame(raf); raf = 0;
   listeners.forEach(([t, f, o]) => stage.removeEventListener(t, f, o)); listeners = [];
   if (game) { game.end && game.end(); disposeScene(game.scene); game = null; }
-  hud.innerHTML = ''; info.hidden = true; toastEl.classList.remove('on');
+  hud.innerHTML = ''; info.hidden = true; toastEl.classList.remove('on'); popEl.classList.remove('on');
 }
 function close() {
   stopGame(); hidePanel();
@@ -268,7 +278,8 @@ GAMES.run = {
   async make() {
     const GOAL = 800;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xbfeaf5);
+    const sky = new THREE.Color(0xbfeaf5);
+    scene.background = sky;
     scene.fog = new THREE.Fog(0xbfeaf5, 40, 130);
     const cam = new THREE.PerspectiveCamera(60, 1, 0.1, 300);
     cam.position.set(0, 4.2, 7.5); cam.lookAt(0, 1, -6);
@@ -278,10 +289,12 @@ GAMES.run = {
     sea.rotation.x = -Math.PI / 2; sea.position.y = -3; scene.add(sea);
     const shallow = new THREE.Mesh(new THREE.PlaneGeometry(30, 400), mat(0x6fd6e4));
     shallow.rotation.x = -Math.PI / 2; shallow.position.y = -2.95; scene.add(shallow);
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(9, 32), new THREE.MeshBasicMaterial({ color: 0xfff1b0, fog: false }));
+    sun.position.set(30, 30, -160); scene.add(sun);
 
-    /* 橋面：重複的段落 */
+    /* 橋面 */
     const segs = [], SEG = 20;
-    const roadM = mat(0xeee6d6), railM = mat(0xffffff), lineM = mat(0xffd56b), pierM = mat(0xd8d0c0);
+    const roadM = mat(0xd9d2c4), railM = mat(0xffffff), lineM = mat(0xffd56b), pierM = mat(0xd8d0c0);
     for (let i = 0; i < 8; i++) {
       const s = new THREE.Group();
       const road = new THREE.Mesh(new THREE.BoxGeometry(7, 0.5, SEG), roadM); road.position.y = -0.25; s.add(road);
@@ -290,24 +303,52 @@ GAMES.run = {
       const pier = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.9, 3, 10), pierM); pier.position.set(0, -2, 0); s.add(pier);
       s.position.z = -i * SEG; scene.add(s); segs.push(s);
     }
+    /* 兩旁的小島和椰子樹、帆船 */
+    const sandM = mat(0xf6e7c1), trunkM = mat(0x9c7a4e), leafM = mat(0x3fae5a), sailM = mat(0xffffff), hullM = mat(0xff7b6b);
+    const props = [];
+    function palmIsle() {
+      const g = new THREE.Group();
+      const isle = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.6, 1, 16), sandM); g.add(isle);
+      for (let k = 0; k < 2; k++) {
+        const p = new THREE.Group(); p.position.set(k ? 1.2 : -0.8, 0.5, k ? 0.6 : -0.5);
+        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 3.2, 6), trunkM); tr.position.y = 1.6; tr.rotation.z = k ? -0.2 : 0.15; p.add(tr);
+        for (let l = 0; l < 5; l++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(0.3, 2, 4), leafM); lf.position.y = 3.2; lf.rotation.set(1.2, l * 1.26, 0); lf.translateY(0.8); p.add(lf); }
+        g.add(p);
+      }
+      return g;
+    }
+    function boat() {
+      const g = new THREE.Group();
+      const h = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.5, 3), hullM); g.add(h);
+      const s = new THREE.Mesh(new THREE.ConeGeometry(1.1, 3, 3), sailM); s.position.y = 1.8; s.scale.z = 0.15; g.add(s);
+      return g;
+    }
+    for (let i = 0; i < 10; i++) {
+      const m = i % 3 === 2 ? boat() : palmIsle();
+      const side = i % 2 ? 1 : -1;
+      m.position.set(side * (14 + Math.random() * 18), -2.6, -i * 16 - Math.random() * 8);
+      scene.add(m); props.push(m);
+    }
     /* 遠方的古宇利島 */
     const island = new THREE.Group();
     const hill = new THREE.Mesh(new THREE.SphereGeometry(30, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x5cbf6a));
     hill.scale.y = 0.35; island.add(hill);
-    const beach = new THREE.Mesh(new THREE.CylinderGeometry(33, 34, 1, 24), mat(0xf6e7c1)); beach.position.y = -0.4; island.add(beach);
+    const beach = new THREE.Mesh(new THREE.CylinderGeometry(33, 34, 1, 24), sandM); beach.position.y = -0.4; island.add(beach);
     island.position.set(0, -3, -200); scene.add(island);
 
     const cat = await makeCat(0.9); scene.add(cat); cat.rotation.y = Math.PI;
     const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.55, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; scene.add(shadow);
+    const bubble = new THREE.Mesh(new THREE.SphereGeometry(1.1, 20, 14), new THREE.MeshBasicMaterial({ color: 0x8fe3ff, transparent: true, opacity: 0.3, depthWrite: false }));
+    bubble.position.y = 0.9; cat.add(bubble); bubble.visible = false;
 
-    /* 物件模板 */
+    /* 物件 */
     const waveGeo = new THREE.CylinderGeometry(0.75, 0.75, 1.7, 16, 1, false, 0, Math.PI);
-    const waveM = mat(0x7fd3ea, { transparent: true, opacity: 0.92 }), foamM = mat(0xffffff);
+    const waveM = mat(0x7fd3ea, { transparent: true, opacity: 0.92 }), foamM = mat(0xffffff), foamGeo = new THREE.TorusGeometry(0.75, 0.12, 6, 16, Math.PI);
     function makeWave() {
       const g = new THREE.Group();
       const w = new THREE.Mesh(waveGeo, waveM); w.rotation.z = Math.PI / 2; w.rotation.y = Math.PI / 2; g.add(w);
-      const f = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.12, 6, 16, Math.PI), foamM); f.rotation.y = Math.PI / 2; g.add(f);
+      const f = new THREE.Mesh(foamGeo, foamM); f.rotation.y = Math.PI / 2; g.add(f);
       return g;
     }
     const gullBody = new THREE.SphereGeometry(0.35, 12, 8), wingGeo = new THREE.BoxGeometry(1.1, 0.05, 0.35), beakGeo = new THREE.ConeGeometry(0.08, 0.25, 6);
@@ -318,8 +359,15 @@ GAMES.run = {
       const wl = new THREE.Mesh(wingGeo, greyM); wl.position.set(-0.6, 0.1, 0); g.add(wl);
       const wr = new THREE.Mesh(wingGeo, greyM); wr.position.set(0.6, 0.1, 0); g.add(wr);
       const k = new THREE.Mesh(beakGeo, orangeM); k.rotation.x = Math.PI / 2; k.position.set(0, 0.05, 0.6); g.add(k);
-      g.userData.wings = [wl, wr];
-      g.position.y = 1.1;
+      g.userData.wings = [wl, wr]; g.position.y = 1.1;
+      return g;
+    }
+    /* 螃蟹：在車道間橫著走 */
+    const crabM = mat(0xf2665e), crabGeo = new THREE.SphereGeometry(0.45, 12, 8), clawGeo = new THREE.SphereGeometry(0.2, 8, 6), eyeGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.3, 5);
+    function makeCrab() {
+      const g = new THREE.Group();
+      const b = new THREE.Mesh(crabGeo, crabM); b.scale.set(1.3, 0.6, 1); b.position.y = 0.35; g.add(b);
+      [-1, 1].forEach(s => { const c = new THREE.Mesh(clawGeo, crabM); c.position.set(s * 0.75, 0.45, 0.25); g.add(c); const e = new THREE.Mesh(eyeGeo, foamM); e.position.set(s * 0.18, 0.7, 0.25); g.add(e); });
       return g;
     }
     const fishGeo = new THREE.SphereGeometry(0.22, 10, 8), finGeo = new THREE.ConeGeometry(0.16, 0.25, 4), fishM = mat(0xff9466);
@@ -330,57 +378,73 @@ GAMES.run = {
       g.position.y = 0.6; return g;
     }
     const hibTex = await cardTex('img/ira-hibiscus.png', 'rgba(0,0,0,0)');
-    function makeFlower() {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: hibTex, transparent: true }));
-      s.scale.set(1, 1, 1); s.position.y = 0.8; return s;
+    function makeFlower() { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: hibTex, transparent: true })); s.position.y = 0.8; return s; }
+    const iconTex = {};
+    function icon(ch, bg) {
+      return iconTex[ch] || (iconTex[ch] = canvasTex(128, 128, g => { g.fillStyle = bg; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); g.lineWidth = 8; g.strokeStyle = '#fff'; g.stroke(); g.font = '64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, 64, 70); }));
+    }
+    function makePower(kind) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: kind === 'magnet' ? icon('🧲', '#ff7b6b') : kind === 'shield' ? icon('🫧', '#4a8fe8') : icon('❤️', '#ffd56b'), transparent: true }));
+      s.scale.set(1.1, 1.1, 1); s.position.y = 1; return s;
     }
 
-    let objs = [], lane = 0, x = 0, y = 0, vy = 0, dist = 0, score = 0, speed = 12, hearts = 3, inv = 0, spawnAt = 30, state = 'ready', t0 = 0;
+    let objs = [], lane = 1, x = 0, y = 0, vy = 0, dist = 0, score = 0, fishN = 0, speed = 12, hearts = 3, inv = 0, spawnAt = 30, state = 'ready';
+    let combo = 0, magnet = 0, shield = false, slide = 0;
     const LANES = [-2, 0, 2];
+    const mult = () => 1 + Math.min(4, Math.floor(combo / 8));
     function reset() {
       objs.forEach(o => scene.remove(o.m)); objs = [];
-      lane = 1; x = 0; y = 0; vy = 0; dist = 0; score = 0; speed = 12; hearts = 3; inv = 0; spawnAt = 25;
+      lane = 1; x = 0; y = 0; vy = 0; dist = 0; score = 0; fishN = 0; speed = 12; hearts = 3; inv = 0; spawnAt = 25;
+      combo = 0; magnet = 0; shield = false; bubble.visible = false;
       island.position.z = -200;
     }
+    function add(m, li, kind, z = -110) { m.position.x = LANES[li]; m.position.z = z; scene.add(m); const o = { m, lane: li, kind }; objs.push(o); return o; }
     function spawn() {
       const free = [0, 1, 2];
-      const nObs = dist > 250 && Math.random() < 0.35 ? 2 : 1;
+      const nObs = dist > 250 && Math.random() < 0.4 ? 2 : 1;
       for (let i = 0; i < nObs; i++) {
         const li = free.splice(Math.floor(Math.random() * free.length), 1)[0];
-        const gull = dist > 80 && Math.random() < 0.4;
-        const m = gull ? makeGull() : makeWave();
-        m.position.x = LANES[li]; m.position.z = -110; scene.add(m);
-        objs.push({ m, lane: li, kind: gull ? 'gull' : 'wave' });
+        const r = Math.random();
+        if (dist > 150 && r < 0.2) { const o = add(makeCrab(), li, 'crab'); o.dir = li === 2 ? -1 : 1; }
+        else if (dist > 60 && r < 0.55) add(makeGull(), li, 'gull');
+        else add(makeWave(), li, 'wave');
       }
-      if (free.length && Math.random() < 0.75) {
-        const li = free[Math.floor(Math.random() * free.length)];
-        const fl = Math.random() < 0.2;
-        for (let k = 0; k < (fl ? 1 : 3); k++) {
-          const m = fl ? makeFlower() : makeFish();
-          m.position.x = LANES[li]; m.position.z = -110 - k * 2.2; scene.add(m);
-          objs.push({ m, lane: li, kind: fl ? 'flower' : 'fish' });
-        }
+      if (!free.length) return;
+      const li = free[Math.floor(Math.random() * free.length)];
+      const r = Math.random();
+      if (r < 0.06) add(makePower('magnet'), li, 'magnet');
+      else if (r < 0.11) add(makePower('shield'), li, 'shield');
+      else if (r < 0.14 && hearts < 3) add(makePower('heart'), li, 'heart');
+      else if (r < 0.3) add(makeFlower(), li, 'flower');
+      else if (r < 0.9) {
+        const arc = Math.random() < 0.3; // 跳起來才吃得到的弧形魚
+        for (let k = 0; k < 5; k++) { const o = add(makeFish(), li, 'fish', -110 - k * 1.8); if (arc) o.m.position.y = 0.6 + Math.sin(k / 4 * Math.PI) * 1.8; }
       }
     }
     function drawHud() {
-      hud.innerHTML = `<span>${'❤️'.repeat(hearts)}${'🤍'.repeat(3 - hearts)}</span><span>${Math.floor(dist)} / ${GOAL} 公尺</span><span>🐟 ${score}</span>`;
+      hud.innerHTML = `<span>${'❤️'.repeat(hearts)}${'🤍'.repeat(3 - hearts)}</span><span>${Math.floor(dist)}/${GOAL}m</span><span>★${score}</span>${mult() > 1 ? `<span style="color:#ffd56b">×${mult()}</span>` : ''}${magnet > 0 ? '<span>🧲</span>' : ''}${shield ? '<span>🫧</span>' : ''}`;
     }
-    function jump() { if (y <= 0.001 && state === 'play') vy = 9; }
+    function jump() { if (y <= 0.001 && state === 'play') vy = 9.5; }
     function move(d) { if (state === 'play') lane = Math.max(0, Math.min(2, lane + d)); }
+    function duck() { if (state === 'play') { if (y > 0) vy = -14; slide = 0.6; } }
     swipe(dir => {
       if (dir === 'left') move(-1); else if (dir === 'right') move(1);
-      else if (dir === 'up' || dir === 'tap') jump();
+      else if (dir === 'down') duck();
+      else jump();
     });
-    function start() { reset(); hidePanel(); state = 'play'; drawHud(); toast('左右滑換車道，往上滑跳起來！', 2200); }
+    function start() { reset(); hidePanel(); state = 'play'; drawHud(); toast('左右滑換車道・往上滑跳・往下滑趴低', 2400); }
     function finish(win) {
       state = 'over';
+      if (win) score += hearts * 200;
       const best = store.get('run', { dist: 0, score: 0, done: false });
-      const d = Math.floor(dist), rec = d > best.dist || score > best.score;
+      const d = Math.floor(dist), rec = score > best.score;
       store.set('run', { dist: Math.max(best.dist, d), score: Math.max(best.score, score), done: best.done || win });
-      if (win) showPanel({ img: 'img/kk-shrimp.jpg', h: '抵達古宇利島！', p: `蝦蝦飯解鎖！\n撿到 ${score} 分的小魚乾和扶桑花。${rec ? '\n新紀錄！' : ''}\n1/25 中午就吃這個。`, a: '再跑一次', onA: start });
-      else showPanel({ img: 'img/cat-lazy.jpg', h: '抱抱累倒了', p: `跑了 ${d} 公尺，還差 ${GOAL - d} 公尺到古宇利島。\n分數 ${score}${rec ? '・新紀錄！' : ''}`, a: '再跑一次', onA: start });
+      const got = coins.add(score / 25 + (win ? 15 : 0));
+      const tail = `\n★${score}${rec ? '・新紀錄！' : '・最高 ' + best.score}\n小魚乾 ${fishN} 條${got ? `・存進撲滿 🐟${got}` : ''}`;
+      if (win) showPanel({ img: 'img/kk-shrimp.jpg', h: '抵達古宇利島！', p: `蝦蝦飯解鎖！剩下的愛心每顆加 200 分。${tail}\n1/25 中午就吃這個。`, a: '再跑一次', onA: start });
+      else showPanel({ img: 'img/cat-lazy.jpg', h: '抱抱累倒了', p: `跑了 ${d} 公尺，還差 ${GOAL - d} 公尺到古宇利島。${tail}`, a: '再跑一次', onA: start });
     }
-    showPanel({ img: 'img/kk-kouri.jpg', h: '抱抱跳跳古宇利大橋', p: '左右滑動（或方向鍵）換車道\n往上滑、點一下（或空白鍵）跳起來\n浪花可以跳過去，海鷗要閃開\n跑完 800 公尺就到古宇利島！', a: '開始跑', onA: start });
+    showPanel({ img: 'img/kk-kouri.jpg', h: '抱抱跳跳古宇利大橋', p: '左右滑換車道・往上滑或點一下跳・往下滑趴低\n浪花跳過去、海鷗趴低躲、螃蟹會橫著走\n連續吃小魚乾分數會翻倍\n🧲 吸魚磁鐵・🫧 泡泡護盾・❤️ 補血\n跑完 800 公尺就到古宇利島！', a: '開始跑', onA: start });
 
     return {
       scene, cam,
@@ -388,43 +452,65 @@ GAMES.run = {
         if (k === 'ArrowLeft' || k === 'a') move(-1);
         else if (k === 'ArrowRight' || k === 'd') move(1);
         else if (k === 'ArrowUp' || k === ' ' || k === 'w') jump();
+        else if (k === 'ArrowDown' || k === 's') duck();
         else return false;
       },
       tick(dt, t) {
         const run = state === 'play';
         const sp = run ? speed : 0;
-        // 貓咪
         x += (LANES[lane] - x) * Math.min(1, dt * 14);
         if (run) { vy -= 26 * dt; y = Math.max(0, y + vy * dt); if (y === 0) vy = 0; }
+        slide = Math.max(0, slide - dt);
         cat.position.set(x, y, 0);
+        cat.scale.set(0.9, slide > 0 ? 0.5 : 0.9, 0.9);
         const ph = t * 16;
         cat.userData.legs.forEach((l, i) => { l.rotation.x = run && y === 0 ? Math.sin(ph + (i % 2 ? Math.PI : 0)) * 0.7 : 0; });
         cat.userData.tail.rotation.x = -1.1 + Math.sin(t * 6) * 0.2;
         cat.visible = !(inv > 0 && Math.floor(t * 12) % 2);
+        bubble.visible = shield; bubble.scale.setScalar(1 + Math.sin(t * 6) * 0.04);
         shadow.position.x = x; shadow.scale.setScalar(1 - Math.min(0.5, y * 0.2));
         cam.position.x += (x * 0.4 - cam.position.x) * Math.min(1, dt * 4);
-        // 橋面
+        cam.fov += ((60 + (speed - 12) * 1.2) - cam.fov) * Math.min(1, dt * 2); cam.updateProjectionMatrix();
         segs.forEach(s => { s.position.z += sp * dt; if (s.position.z > SEG) s.position.z -= SEG * segs.length; });
+        props.forEach(p => { p.position.z += sp * dt * 0.6; if (p.position.z > 20) p.position.z -= 170; p.position.y = -2.6 + Math.sin(t + p.position.x) * 0.1; });
         if (!run) return;
-        dist += sp * dt * 0.5; // 世界單位換算公尺
+        dist += sp * dt * 0.5;
         speed = 12 + Math.min(10, dist / 70);
         inv = Math.max(0, inv - dt);
+        if (magnet > 0) { magnet -= dt; if (magnet <= 0) drawHud(); }
+        // 天色：越接近古宇利島越黃昏
+        sky.setRGB(0.75 + dist / GOAL * 0.2, 0.92 - dist / GOAL * 0.12, 0.96 - dist / GOAL * 0.2); scene.fog.color.copy(sky);
         if (dist > GOAL - 90) island.position.z = Math.min(-40, -200 + (dist - (GOAL - 90)) * 1.8);
         if (dist >= spawnAt && dist < GOAL - 30) { spawn(); spawnAt = dist + Math.max(7, 13 - dist / 100); }
+        const low = slide > 0;
         for (let i = objs.length - 1; i >= 0; i--) {
-          const o = objs[i]; o.m.position.z += sp * dt;
-          if (o.kind === 'gull') { const a = Math.sin(t * 14) * 0.6; o.m.userData.wings[0].rotation.z = a; o.m.userData.wings[1].rotation.z = -a; o.m.position.y = 1.1 + Math.sin(t * 5) * 0.15; }
+          const o = objs[i], z0 = o.m.position.z; o.m.position.z += sp * dt;
+          if (o.kind === 'gull') { const a = Math.sin(t * 14) * 0.6; o.m.userData.wings[0].rotation.z = a; o.m.userData.wings[1].rotation.z = -a; o.m.position.y = 1.15 + Math.sin(t * 5) * 0.1; }
           if (o.kind === 'fish') o.m.rotation.y += dt * 3;
-          const near = Math.abs(o.m.position.z) < 0.7 && Math.abs(o.m.position.x - x) < 0.9;
-          if (near) {
+          if (o.kind === 'crab') { o.m.position.x += o.dir * dt * 1.6; if (Math.abs(o.m.position.x) > 2.2) { o.dir = -o.dir; o.m.position.x = Math.sign(o.m.position.x) * 2.2; } o.m.rotation.z = Math.sin(t * 12) * 0.1; }
+          if (magnet > 0 && (o.kind === 'fish' || o.kind === 'flower') && o.m.position.z > -14) {
+            o.m.position.x += (x - o.m.position.x) * Math.min(1, dt * 8); o.m.position.y += (y + 0.6 - o.m.position.y) * Math.min(1, dt * 8);
+          }
+          const dx = Math.abs(o.m.position.x - x);
+          if (z0 <= 0.7 && o.m.position.z >= -0.7 && dx < 0.9) {
             if (o.kind === 'fish' || o.kind === 'flower') {
-              score += o.kind === 'fish' ? 10 : 30; if (o.kind === 'flower') toast('扶桑花 +30');
+              if (Math.abs(o.m.position.y - (y + 0.6)) > 1.1) continue;
+              combo++; const pts = (o.kind === 'fish' ? 10 : 50) * mult(); score += pts; if (o.kind === 'fish') fishN++;
+              if (o.kind === 'flower') pop('扶桑花 +' + pts); else if (combo % 8 === 0 && mult() > 1) pop('連擊 ×' + mult());
               scene.remove(o.m); objs.splice(i, 1); drawHud(); continue;
             }
-            const hit = o.kind === 'wave' ? y < 0.9 : y < 2.0;
+            if (o.kind === 'magnet' || o.kind === 'shield' || o.kind === 'heart') {
+              if (o.kind === 'magnet') { magnet = 8; pop('🧲 吸魚磁鐵！'); }
+              if (o.kind === 'shield') { shield = true; pop('🫧 泡泡護盾！'); }
+              if (o.kind === 'heart') { hearts = Math.min(3, hearts + 1); pop('❤️ 補一顆愛心'); }
+              scene.remove(o.m); objs.splice(i, 1); drawHud(); continue;
+            }
+            const hit = o.kind === 'wave' ? y < 0.9 : o.kind === 'crab' ? y < 0.7 : !low;
             if (hit && inv <= 0 && !o.hit) {
-              o.hit = true; hearts--; inv = 1.4; drawHud();
-              toast(o.kind === 'gull' ? '被海鷗撞到了！' : '被浪打到了！', 1000);
+              o.hit = true; inv = 1.2; combo = 0;
+              if (shield) { shield = false; pop('護盾擋住了！'); drawHud(); continue; }
+              hearts--; drawHud();
+              pop(o.kind === 'gull' ? '被海鷗撞到了！' : o.kind === 'crab' ? '被螃蟹夾到了！' : '被浪打到了！', true);
               if (hearts <= 0) { finish(false); return; }
             }
           }
@@ -663,9 +749,10 @@ GAMES.dive = {
       const allDex = [...new Set([...dex, ...found])]; store.set('dex', allDex);
       const best = store.get('divebest', 0); if (score > best) store.set('divebest', score);
       const names = found.map(id => SPECIES.find(s => s.id === id).name).join('、') || '沒有';
+      const gotC = coins.add(score / 40);
       drawHud();
       showPanel({ img: all ? 'img/kk-aqua.jpg' : 'img/ira-jinbe.png', h: all ? '五種都拍到了！' : '氧氣用完，浮上水面',
-        p: `得分 ★${score}${bonus ? `（剩餘時間加分 ${bonus}）` : ''}${score > best ? '・新紀錄！' : `・最高 ${best}`}\n拍到：${names}\n圈圈 ${ringsGot} 個・珍珠 ${clams.filter(c => c.got).length} 顆\n${fresh.length ? '新收進圖鑑 ' + fresh.length + ' 種！' : ''}抱抱的圖鑑 ${allDex.length} / 5`, a: '再潛一次', onA: start });
+        p: `得分 ★${score}${bonus ? `（剩餘時間加分 ${bonus}）` : ''}${score > best ? '・新紀錄！' : `・最高 ${best}`}\n拍到：${names}\n圈圈 ${ringsGot} 個・珍珠 ${clams.filter(c => c.got).length} 顆\n${fresh.length ? '新收進圖鑑 ' + fresh.length + ' 種！' : ''}抱抱的圖鑑 ${allDex.length} / 5${gotC ? `\n存進撲滿 🐟${gotC}` : ''}`, a: '再潛一次', onA: start });
     }
     const dex0 = store.get('dex', []);
     showPanel({ img: 'img/ira-jinbe.png', h: '美麗海潛水找鯨鯊', p: `按住畫面往想去的方向拖曳來游泳\n跟著箭頭找到五種海洋生物拍照\n穿過金色圈圈 +3 秒・撿珍珠 +100 分\n小心粉紅色水母，碰到 -5 秒！\n電腦：方向鍵游、W／S 上下、空白鍵衝刺\n目前圖鑑 ${dex0.length} / 5`, a: '下水', onA: start });
@@ -839,7 +926,7 @@ GAMES.map = {
       cam.lookAt(target);
     }
     const pts = new Map(); let moved = 0, pinch0 = 0, dist0 = 0;
-    on('pointerdown', e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; try { stage.setPointerCapture(e.pointerId); } catch {} if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = dist; } });
+    on('pointerdown', e => { if (e.target.closest('button')) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; try { stage.setPointerCapture(e.pointerId); } catch {} if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = dist; } });
     on('pointermove', e => {
       const p = pts.get(e.pointerId); if (!p) return;
       const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
@@ -856,25 +943,65 @@ GAMES.map = {
       ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
       ray.setFromCamera(ndc, cam);
       const h = ray.intersectObjects(hit, false)[0];
+      stopTour();
       if (h) visit(h.object.userData.pin); else info.hidden = true;
     };
     on('pointerup', upH); on('pointercancel', upH);
     on('wheel', e => { e.preventDefault(); dist = Math.max(8, Math.min(60, dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
 
-    let sel = 0;
-    function visit(p) {
+    let sel = 0, tour = null;
+    const stampM = new THREE.MeshBasicMaterial({ color: 0xffd56b }), stampGeo = new THREE.TorusGeometry(0.55, 0.1, 6, 24);
+    const stamped = new Set(store.get('stamps', []));
+    function ringOn(p) { if (p.ring) return; p.ring = new THREE.Mesh(stampGeo, stampM); p.ring.rotation.x = Math.PI / 2; p.ring.position.y = 0.08; p.g.add(p.ring); }
+    PINS.forEach(p => { if (stamped.has(p.n)) ringOn(p); });
+    function mapHud() { hud.innerHTML = `<span>印章 ${stamped.size}/${PINS.length}</span><span>🐟${coins.get()}</span>`; }
+    function stamp(p) {
+      if (stamped.has(p.n)) return;
+      stamped.add(p.n); store.set('stamps', [...stamped]); ringOn(p);
+      coins.add(3);
+      if (stamped.size === PINS.length) { coins.add(20); setTimeout(() => toast('8 個印章集滿了！撲滿 +🐟20', 2600), 700); }
+      pop(`蓋章！${stamped.size}/${PINS.length}`);
+      mapHud();
+    }
+    const STEPS = [
+      [1, '1/24（日）20:50', '搭樂桃 MM930 降落那霸機場，坐單軌電車到美栄橋站。', '#d1'],
+      [0, '1/24（日）晚上', '入住 HOTEL STRATA NAHA，這 4 晚都住這裡。', '#hotel'],
+      [0, '1/25（一）08:20', '到縣廳前 RYUBO 百貨 BLUE SEAL 店前集合，一日遊出發！', '#d2'],
+      [4, '1/25（一）09:00', '美國村集合點，其他旅客也在這裡上車。', '#d2'],
+      [5, '1/25（一）09:40', '萬座毛：看像大象鼻子的懸崖，停留 30 分鐘。', '#d2'],
+      [7, '1/25（一）11:15', '走古宇利大橋過去，午餐吃蝦蝦飯。', '#d2'],
+      [6, '1/25（一）12:30', '美麗海水族館玩 3.5 小時，海豚秀 13:00、15:00。', '#d2'],
+      [4, '1/25（一）17:20', '在美國村解散（也可以坐到 18:10 回縣廳前）。', '#d2'],
+      [2, '1/26（二）', '參拜蓋在海邊懸崖上的波上宮。', '#d3'],
+      [3, '1/26（二）', '去首里的達摩寺，晚上 17:00 在ぶち 久茂地店吃燒肉。', '#d3'],
+      [0, '1/27（三）', '自由日！睡飽再出門，國際通就在飯店旁邊。', '#d4'],
+      [1, '1/28（四）08:15', '搭 MM921 回台北，下次見了沖繩！', '#d5']
+    ];
+    const tbtn = document.createElement('button'); tbtn.type = 'button'; tbtn.className = 'dboost mtour'; tbtn.textContent = '行程導覽';
+    stage.appendChild(tbtn);
+    function stopTour() { tour = null; tbtn.textContent = '行程導覽'; }
+    function step() {
+      if (!tour) return;
+      if (tour.i >= STEPS.length) { stopTour(); toast('導覽結束，一路順風！', 2200); return; }
+      const [pi, when, text, go] = STEPS[tour.i];
+      visit(PINS[pi], { h: `${tour.i + 1}. ${when}・${PINS[pi].n}`, p: text, btn: '看這天的行程', go });
+      tour.i++; tour.t = 3.2;
+    }
+    tbtn.addEventListener('click', () => { if (tour) { stopTour(); return; } tour = { i: 0, t: 0 }; tbtn.textContent = '停止'; step(); });
+    function visit(p, o) {
       sel = PINS.indexOf(p);
+      stamp(p);
       const from = cat.position.clone(), to = p.pos.clone().add(new THREE.Vector3(0.6, 0, 0.3));
       hop = { from, to, t: 0, dur: Math.min(1.6, 0.5 + from.distanceTo(to) * 0.06) };
       tgtGoal.set(p.pos.x, 0, p.pos.z);
       dist = Math.min(dist, near);
-      $('gih').textContent = p.n; $('gip').textContent = p.d; $('gib').textContent = p.btn;
-      $('gib').onclick = () => { close(); location.hash = p.go; };
+      $('gih').textContent = o ? o.h : p.n; $('gip').textContent = o ? o.p : p.d; $('gib').textContent = o ? o.btn : p.btn;
+      $('gib').onclick = () => { close(); location.hash = o ? o.go : p.go; };
       info.hidden = false;
     }
     hidePanel();
-    hud.innerHTML = '<span style="font-size:15px">拖曳旋轉・雙指或滾輪縮放・點地標</span>';
-    toast('點一個地標，抱抱會跳過去！', 2400);
+    mapHud();
+    toast('點地標讓抱抱跳過去蓋章，或按「行程導覽」', 2600);
     placeCam();
 
     return {
@@ -886,7 +1013,9 @@ GAMES.map = {
         else if (k === 'n' || k === 'Enter') visit(PINS[(sel + 1) % PINS.length]);
         else return false;
       },
+      end() { tbtn.remove(); },
       tick(dt, t) {
+        if (tour) { tour.t -= dt; if (tour.t <= 0) step(); }
         target.lerp(tgtGoal, Math.min(1, dt * 2.5));
         placeCam();
         PINS.forEach((p, i) => { p.head.position.y = 1.45 + (i === sel && !info.hidden ? Math.abs(Math.sin(t * 4)) * 0.3 : 0); });
@@ -956,24 +1085,27 @@ GAMES.gacha = {
       const pool = miss.length && Math.random() < 0.6 ? miss : common;
       return pool[Math.floor(Math.random() * pool.length)];
     }
+    const free = () => store.get('gday', '') !== today();
+    const canSpin = () => free() || coins.get() >= COST;
+    function drawHud() { hud.innerHTML = `<span>收藏 ${got().length}/${PRIZES.length}</span><span>🐟${coins.get()}</span>`; }
     function intro() {
-      const done = store.get('gday', '') === today();
-      const g = got();
-      if (done) {
-        const lastP = PRIZES.find(p => p.id === store.get('glast', ''));
-        showPanel({ img: lastP ? lastP.img : 'img/cat-lazy.jpg', h: '今天轉過了', p: `${lastP ? '今天抽到：' + lastP.name + '\n' : ''}明天再來轉下一顆！\n收藏 ${g.length} / ${PRIZES.length}`, b: '回到遊戲場' });
-      } else {
-        showPanel({ img: 'img/cat-go.jpg', h: '今天可以轉一次', p: `點把手或按下面的按鈕轉扭蛋，\n掉出來的扭蛋點一下就會打開。\n收藏 ${g.length} / ${PRIZES.length}`, a: '轉扭蛋！', onA: spin, b: '晚點再說' });
-      }
+      const g = got(), c = coins.get();
+      if (free()) showPanel({ img: 'img/cat-go.jpg', h: '今天可以免費轉一次', p: `點把手或下面的按鈕轉扭蛋，\n掉出來的扭蛋連點 3 下敲開。\n收藏 ${g.length} / ${PRIZES.length}・撲滿 🐟${c}`, a: '轉扭蛋！', onA: spin, b: '晚點再說' });
+      else if (c >= COST) showPanel({ img: 'img/cat-go.jpg', h: '用小魚乾再轉一次？', p: `今天的免費次數用完了。\n撲滿裡有 🐟${c} 條，轉一次要 ${COST} 條。\n收藏 ${g.length} / ${PRIZES.length}`, a: `轉！（🐟${COST}）`, onA: spin, b: '先不要' });
+      else showPanel({ img: 'img/cat-lazy.jpg', h: '小魚乾不夠了', p: `今天的免費次數用完了，撲滿只有 🐟${c} 條。\n去玩其他遊戲存小魚乾（${COST} 條轉一次），\n或明天再來免費轉。\n收藏 ${g.length} / ${PRIZES.length}`, b: '回到遊戲場' });
     }
     function spin() {
-      if (state !== 'idle' || store.get('gday', '') === today()) return;
-      hidePanel(); state = 'spin'; anim = 0;
+      if (state !== 'idle' && state !== 'done') return;
+      if (!canSpin()) return intro();
+      if (out) { scene.remove(out); out = null; }
+      confetti.forEach(c => scene.remove(c.m)); confetti.length = 0;
+      hidePanel(); state = 'spin'; anim = 0; taps = 0;
       prize = pick();
-      store.set('gday', today()); store.set('glast', prize.id);
+      if (free()) store.set('gday', today()); else store.set('coins', coins.get() - COST);
+      store.set('glast', prize.id);
       const g = got(); isNew = !g.includes(prize.id);
       if (isNew) { g.push(prize.id); store.set('gacha', g); }
-      hud.innerHTML = `<span>收藏 ${g.length} / ${PRIZES.length}</span>`;
+      drawHud();
     }
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
     let downAt = null;
@@ -984,21 +1116,36 @@ GAMES.gacha = {
         const r = stage.getBoundingClientRect();
         ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
         ray.setFromCamera(ndc, cam);
-        if (ray.intersectObjects(mach.children, true).length) { if (store.get('gday', '') === today()) intro(); else spin(); }
-      } else if (state === 'waiting') openIt();
+        if (ray.intersectObjects(mach.children, true).length) { if (free()) spin(); else intro(); }
+      } else if (state === 'waiting') crack();
     });
-    function openIt() { if (state !== 'waiting') return; state = 'open'; openT = 0; }
+    let taps = 0, shake = 0;
+    const confetti = [], confGeo = new THREE.PlaneGeometry(0.16, 0.24);
+    function crack() {
+      if (state !== 'waiting') return;
+      taps++; shake = 0.25;
+      if (taps < 3) { pop(taps === 1 ? '喀！' : '喀喀！'); return; }
+      state = 'open'; openT = 0;
+      const cols = prize.rare ? [0xffd56b, 0xffe9a0, 0xffffff] : [0xff7b6b, 0x2bb5d6, 0xffd56b, 0x7ccf7a, 0xb57edc];
+      for (let i = 0; i < (prize.rare ? 140 : 70); i++) {
+        const m = new THREE.Mesh(confGeo, new THREE.MeshBasicMaterial({ color: cols[i % cols.length], side: THREE.DoubleSide }));
+        m.position.copy(out.position); scene.add(m);
+        const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 3;
+        confetti.push({ m, v: new THREE.Vector3(Math.cos(a) * v * 0.6, 4 + Math.random() * 4, Math.sin(a) * v * 0.4), r: new THREE.Vector3(Math.random() * 8, Math.random() * 8, 0) });
+      }
+    }
     function reveal() {
       state = 'done';
-      showPanel({ img: prize.img, h: (prize.rare ? '超稀有！' : '') + prize.name, p: `${prize.note}\n${isNew ? '新收藏！' : '已經有了，再收一顆'}\n收藏 ${got().length} / ${PRIZES.length}\n明天還可以再轉一次`, b: '收進收藏' });
+      const more = canSpin();
+      showPanel({ img: prize.img, h: (prize.rare ? '超稀有！' : '') + prize.name, p: `${prize.note}\n${isNew ? '新收藏！' : '已經有了，再收一顆'}\n收藏 ${got().length} / ${PRIZES.length}・撲滿 🐟${coins.get()}`, a: more ? `再轉一次（🐟${COST}）` : '', onA: spin, b: '收進收藏' });
     }
-    hud.innerHTML = `<span>收藏 ${got().length} / ${PRIZES.length}</span>`;
+    drawHud();
     intro();
 
     return {
       scene, cam,
       fit(a) { const z = a < 1 ? 9 + (1 - a) * 10 : 9; cam.position.set(0, a < 1 ? 4 : 3.2, z); cam.lookAt(0, a < 1 ? 2.6 : 2.2, 0); },
-      key(k) { if (k === ' ' || k === 'Enter') { if (state === 'idle') { if (store.get('gday', '') === today()) intro(); else spin(); } else if (state === 'waiting') openIt(); } else return false; },
+      key(k) { if (k === ' ' || k === 'Enter') { if (state === 'idle') { if (free()) spin(); else intro(); } else if (state === 'waiting') crack(); } else return false; },
       tick(dt, t) {
         cat.userData.tail.rotation.x = -1.1 + Math.sin(t * 4) * 0.3;
         cat.position.y = state === 'open' ? Math.abs(Math.sin(t * 8)) * 0.3 : 0;
@@ -1013,10 +1160,13 @@ GAMES.gacha = {
           }
           if (out) {
             out.position.z += dt * 2.2; out.position.x -= dt * 0.9; out.rotation.x += dt * 7;
-            if (out.position.z > 3.2) { out.position.z = 3.2; out.rotation.set(0.4, 0, 0); state = 'waiting'; toast(prize.rare ? '金色的扭蛋！點一下打開' : '點一下扭蛋打開！', 2400); }
+            if (out.position.z > 3.2) { out.position.z = 3.2; out.rotation.set(0.4, 0, 0); state = 'waiting'; toast(prize.rare ? '金色的扭蛋！連點 3 下敲開' : '連點 3 下把扭蛋敲開！', 2400); }
           }
         }
-        if (state === 'waiting' && out) { out.position.y = 0.48 + Math.abs(Math.sin(t * 5)) * 0.15; out.rotation.z = Math.sin(t * 8) * 0.15; }
+        shake = Math.max(0, shake - dt);
+        if (state === 'waiting' && out) { out.position.y = 0.48 + Math.abs(Math.sin(t * 5)) * 0.15; out.rotation.z = Math.sin(t * 8) * 0.15 + Math.sin(t * 60) * shake * 1.5; out.scale.setScalar(1.5 + taps * 0.12 + shake); }
+        confetti.forEach(c => { c.v.y -= 9 * dt; c.m.position.addScaledVector(c.v, dt); c.m.rotation.x += c.r.x * dt; c.m.rotation.y += c.r.y * dt; if (c.m.position.y < 0.05) { c.m.position.y = 0.05; c.v.set(0, 0, 0); c.r.set(0, 0, 0); } });
+        if (prize && prize.rare && state !== 'idle') { inside.forEach((o, i) => { o.c.rotation.y += dt * (1 + i % 3); }); }
         if (state === 'open' && out) {
           openT += dt; const [a, b] = out.userData.halves;
           a.position.y = Math.min(1, openT * 2) * 0.6; a.rotation.z = Math.min(1, openT * 2) * 0.8;
@@ -1036,12 +1186,17 @@ GAMES.stack = {
   async make() {
     const W = 2.4, H = 1.1, D = 2.4;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xd7f2f8);
-    const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+    const sky = new THREE.Color(0xd7f2f8); scene.background = sky;
+    const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 300);
     lights(scene, 0xffffff, 0x9fd0dc, 0.8);
-    const sea = new THREE.Mesh(new THREE.CircleGeometry(60, 40), mat(0x58c7dc)); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
-    const ground = new THREE.Mesh(new THREE.CylinderGeometry(4, 4.6, 1, 32), mat(0xf3e2b3)); ground.position.y = -0.5; scene.add(ground);
+    const sea = new THREE.Mesh(new THREE.CircleGeometry(80, 40), mat(0x58c7dc)); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
+    const ground = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 5, 1, 32), mat(0xf3e2b3)); ground.position.y = -0.5; scene.add(ground);
     const roof = new THREE.Mesh(new THREE.BoxGeometry(W + 0.4, 0.4, D + 0.4), mat(0xd2553f)); roof.position.y = 0.2; scene.add(roof);
+    /* 星星（疊高了會變晚上） */
+    const sg = new THREE.BufferGeometry(), sp = [];
+    for (let i = 0; i < 300; i++) { const a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 30; sp.push(Math.cos(a) * r, 10 + Math.random() * 90, Math.sin(a) * r); }
+    sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+    const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.8, transparent: true, opacity: 0 })); scene.add(stars);
 
     const KINDS = [
       { img: 'img/ira-shisa.png', bg: '#ffe7a8', col: 0xf0b429 },
@@ -1054,89 +1209,109 @@ GAMES.stack = {
       { img: 'img/ira-sugarcane.png', bg: '#dff5d8', col: 0x5cb866 }
     ];
     const faceM = await Promise.all(KINDS.map(k => cardTex(k.img, k.bg, true).then(t => new THREE.MeshLambertMaterial({ map: t }))));
-    const sideM = KINDS.map(k => mat(k.col));
     const boxGeo = new THREE.BoxGeometry(W, H, D);
-    function block(i) {
-      const k = i % KINDS.length, s = sideM[k], f = faceM[k];
-      return new THREE.Mesh(boxGeo, [s, s, s, s, f, f]);
-    }
+    function block(i) { const f = faceM[i % KINDS.length]; return new THREE.Mesh(boxGeo, f); }
     const cat = await makeCat(0.8); scene.add(cat);
 
-    let camZ = 11, tower = [], cur = null, fall = null, state = 'ready', camY = 3, dir = 1, speed = 2.2, topple = null, x = 0;
+    const SKY = [[0, new THREE.Color(0xd7f2f8)], [12, new THREE.Color(0xffc49a)], [22, new THREE.Color(0x3a3f78)], [32, new THREE.Color(0x0c1638)]];
+    let camD = 11, tower = [], cur = null, fall = null, state = 'ready', camY = 3, dir = 1, speed = 2.2, topple = null, s = 0, axis = 'x';
+    let score = 0, streak = 0, perfects = 0, hop = 0;
     const topY = () => 0.4 + tower.length * H;
+    const topB = () => tower.length ? tower[tower.length - 1] : { x: 0, z: 0 };
     function next() {
-      cur = block(tower.length); x = (Math.random() < 0.5 ? -1 : 1) * 3.2; dir = -Math.sign(x);
-      cur.position.set(x, topY() + H / 2 + 1.6, 0); scene.add(cur);
-      speed = 2.2 + Math.min(3.2, tower.length * 0.18);
+      cur = block(tower.length); axis = tower.length % 2 ? 'z' : 'x';
+      s = (Math.random() < 0.5 ? -1 : 1) * 3.2; dir = -Math.sign(s);
+      const b = topB(); cur.userData.base = { x: b.x, z: b.z };
+      scene.add(cur);
+      speed = 2.2 + Math.min(3.6, tower.length * 0.17);
     }
     function reset() {
       tower.forEach(b => scene.remove(b.m)); tower = [];
       if (cur) scene.remove(cur); if (fall) scene.remove(fall.m); cur = fall = topple = null;
-      camY = 3; next(); hud.innerHTML = '<span>0 層</span>';
+      camY = 3; score = 0; streak = 0; perfects = 0; next(); drawHud();
     }
+    function drawHud() { hud.innerHTML = `<span>${tower.length} 層</span><span>★${score}</span>${streak >= 2 ? `<span style="color:#ffd56b">完美×${streak}</span>` : ''}`; }
     function drop() { if (state !== 'play' || !cur || fall) return; fall = { m: cur, v: 0 }; cur = null; }
-    function comOk() {
-      // 每一層以上的重心必須落在下面那一層的範圍內
-      for (let i = 0; i < tower.length; i++) {
-        const above = tower.slice(i + 1); if (!above.length) break;
-        const c = above.reduce((s, b) => s + b.x, 0) / above.length;
-        if (Math.abs(c - tower[i].x) > W / 2) return i;
+    function comBad() {
+      const out = (c, b, half) => Math.abs(c.x - b.x) > half || Math.abs(c.z - b.z) > half;
+      for (let i = 0; i < tower.length - 1; i++) {
+        const above = tower.slice(i + 1);
+        const c = { x: above.reduce((a, b) => a + b.x, 0) / above.length, z: above.reduce((a, b) => a + b.z, 0) / above.length };
+        if (out(c, tower[i], W / 2)) return { i, c };
       }
-      const c0 = tower.reduce((s, b) => s + b.x, 0) / tower.length;
-      return Math.abs(c0) > (W + 0.4) / 2 ? -1 : null;
+      const c = { x: tower.reduce((a, b) => a + b.x, 0) / tower.length, z: tower.reduce((a, b) => a + b.z, 0) / tower.length };
+      return out(c, { x: 0, z: 0 }, (W + 0.4) / 2) ? { i: -1, c } : null;
     }
     function land() {
-      const below = tower.length ? tower[tower.length - 1].x : 0;
-      let bx = fall.m.position.x, dx = bx - below;
-      if (Math.abs(dx) >= W * 0.95) { // 完全沒放到
-        fall.miss = true; fall.vx = Math.sign(dx) * 1.5; return;
+      const b = topB(); let px = fall.m.position.x, pz = fall.m.position.z;
+      const dx = px - b.x, dz = pz - b.z;
+      if (Math.abs(dx) >= W * 0.95 || Math.abs(dz) >= D * 0.95) { fall.miss = true; fall.vx = Math.sign(dx) * 1.5; fall.vz = Math.sign(dz) * 1.5; return; }
+      if (Math.abs(dx) < 0.16 && Math.abs(dz) < 0.16) {
+        px = b.x; pz = b.z; streak++; perfects++; hop = 0.5;
+        score += 10 + streak * 10; pop(streak >= 2 ? `完美 ×${streak}！` : '完美！');
+      } else { streak = 0; score += 10; }
+      fall.m.position.set(px, topY() + H / 2, pz);
+      tower.push({ m: fall.m, x: px, z: pz }); fall = null;
+      if (tower.length === 12) toast('太陽下山了…', 1600);
+      if (tower.length === 24) toast('星星出來了！', 1600);
+      drawHud();
+      const bad = comBad();
+      if (bad) {
+        const base = bad.i >= 0 ? tower[bad.i] : { x: 0, z: 0 };
+        const vx = bad.c.x - base.x, vz = bad.c.z - base.z, l = Math.hypot(vx, vz) || 1;
+        topple = { from: bad.i + 1, vx: vx / l, vz: vz / l, t: 0 }; pop('要倒了！', true); return;
       }
-      if (Math.abs(dx) < 0.14) { bx = below; toast('完美！', 800); }
-      fall.m.position.set(bx, topY() + H / 2, 0);
-      tower.push({ m: fall.m, x: bx }); fall = null;
-      hud.innerHTML = `<span>${tower.length} 層</span>`;
-      const bad = comOk();
-      if (bad !== null) { topple = { from: bad + 1, side: Math.sign(tower[tower.length - 1].x - (bad >= 0 ? tower[bad].x : 0)) || 1, t: 0 }; return; }
       next();
     }
     function over(reason, n) {
       state = 'over';
       const best = store.get('stack', 0); if (n > best) store.set('stack', n);
-      showPanel({ img: 'img/ira-shisa.png', h: `疊了 ${n} 層！`, p: `${reason}\n${n > best ? '新紀錄！' : '最高紀錄 ' + Math.max(best, n) + ' 層'}`, a: '再疊一次', onA: start });
+      const got = coins.add(n * 2 + perfects * 2);
+      showPanel({ img: 'img/ira-shisa.png', h: `疊了 ${n} 層！`, p: `${reason}\n★${score}・完美 ${perfects} 次\n${n > best ? '新紀錄！' : '最高紀錄 ' + Math.max(best, n) + ' 層'}${got ? `\n存進撲滿 🐟${got}` : ''}`, a: '再疊一次', onA: start });
     }
     function start() { hidePanel(); reset(); state = 'play'; toast('點一下畫面放下去', 1800); }
     swipe(() => drop());
-    showPanel({ img: 'img/ira-shisa.png', h: '風獅爺疊疊樂', p: '方塊會左右擺動，點一下（或空白鍵）放下去。\n放歪太多，上面的重心跑出去，整座塔就會倒！\n疊得越高，擺動越快。', a: '開始疊', onA: start });
+    showPanel({ img: 'img/ira-shisa.png', h: '風獅爺疊疊樂', p: '方塊會左右、前後輪流擺動，點一下（或空白鍵）放下去。\n放在正中間是「完美」，連續完美分數越來越多。\n放歪太多，上面的重心跑出去整座塔就會倒！\n疊到 12 層太陽下山，24 層星星出來。', a: '開始疊', onA: start });
 
+    const tmp = new THREE.Color();
     return {
       scene, cam,
-      fit(a) { camZ = a < 1 ? 11 + (1 - a) * 12 : 11; },
+      fit(a) { camD = a < 1 ? 11 + (1 - a) * 12 : 11; },
       key(k) { if (k === ' ' || k === 'Enter' || k === 'ArrowDown') drop(); else return false; },
       tick(dt, t) {
         const h = topY();
         camY += (h + 2.5 - camY) * Math.min(1, dt * 2);
-        cam.position.set(Math.sin(t * 0.15) * 2, camY + 3.5, camZ); cam.lookAt(0, camY - 0.6, 0);
-        cat.position.set(3.3, 0, 1.2); cat.rotation.y = -0.6 + Math.sin(t) * 0.1;
-        cat.userData.head.position.y = 1.22 + Math.sin(t * 3) * 0.03;
+        const ca = 0.62 + Math.sin(t * 0.15) * 0.08;
+        cam.position.set(Math.sin(ca) * camD, camY + 3.5, Math.cos(ca) * camD); cam.lookAt(0, camY - 0.6, 0);
+        // 天空
+        const n = tower.length; let k = 0; while (k < SKY.length - 2 && n >= SKY[k + 1][0]) k++;
+        const f = Math.min(1, (n - SKY[k][0]) / (SKY[k + 1][0] - SKY[k][0]));
+        tmp.copy(SKY[k][1]).lerp(SKY[k + 1][1], Math.max(0, f)); sky.lerp(tmp, Math.min(1, dt * 2));
+        stars.material.opacity += ((n >= 20 ? 1 : 0) - stars.material.opacity) * Math.min(1, dt);
+        hop = Math.max(0, hop - dt);
+        cat.position.set(3.6, Math.sin(hop / 0.5 * Math.PI) * 1.2, 1.6); cat.rotation.y = 0.3 + Math.sin(t) * 0.1;
+        cat.userData.tail.rotation.x = -1.1 + Math.sin(t * 4) * 0.3;
         if (state !== 'play') return;
         if (cur) {
-          x += dir * speed * dt; if (Math.abs(x) > 3.4) { x = Math.sign(x) * 3.4; dir = -dir; }
-          cur.position.x = x; cur.position.y = h + H / 2 + 1.6;
+          s += dir * speed * dt; if (Math.abs(s) > 3.4) { s = Math.sign(s) * 3.4; dir = -dir; }
+          const b = cur.userData.base;
+          cur.position.set(axis === 'x' ? b.x + s : b.x, h + H / 2 + 1.6, axis === 'z' ? b.z + s : b.z);
         }
         if (fall) {
           fall.v += 22 * dt; fall.m.position.y -= fall.v * dt;
-          if (fall.miss) { fall.m.position.x += fall.vx * dt; fall.m.rotation.z -= fall.vx * dt; if (fall.m.position.y < -6) { scene.remove(fall.m); fall = null; over('方塊掉進海裡了。', tower.length); } }
+          if (fall.miss) { fall.m.position.x += fall.vx * dt; fall.m.position.z += fall.vz * dt; fall.m.rotation.z -= fall.vx * dt; fall.m.rotation.x += fall.vz * dt; if (fall.m.position.y < -6) { scene.remove(fall.m); fall = null; streak = 0; over('方塊掉進海裡了。', tower.length); } }
           else if (fall.m.position.y <= h + H / 2) land();
         }
         if (topple) {
           topple.t += dt;
-          const k = Math.min(1, topple.t / 1.2), from = Math.max(0, topple.from);
+          const kk = Math.min(1, topple.t / 1.2), from = Math.max(0, topple.from);
           tower.slice(from).forEach((b, i) => {
-            b.m.rotation.z = -topple.side * k * (1.2 + i * 0.1);
-            b.m.position.x = b.x + topple.side * k * k * (2 + i * 0.6);
-            b.m.position.y = 0.4 + (from + i) * H + H / 2 - k * k * (from + i + 2) * 0.9;
+            b.m.rotation.z = -topple.vx * kk * (1.2 + i * 0.1); b.m.rotation.x = topple.vz * kk * (1.2 + i * 0.1);
+            b.m.position.x = b.x + topple.vx * kk * kk * (2 + i * 0.6);
+            b.m.position.z = b.z + topple.vz * kk * kk * (2 + i * 0.6);
+            b.m.position.y = 0.4 + (from + i) * H + H / 2 - kk * kk * (from + i + 2) * 0.9;
           });
-          if (topple.t > 1.4) { const n = tower.length - 1; topple = null; over('重心跑出去，塔倒了！', n); }
+          if (topple.t > 1.4) { const n2 = tower.length - 1; topple = null; over('重心跑出去，塔倒了！', n2); }
         }
       }
     };
