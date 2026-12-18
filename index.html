@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩五日行程</title>
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。插畫風的度假手冊，海水藍配扶桑花紅，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖並自動分帳。附單軌電車時刻、天氣與入境網站的連結。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。插畫風的度假手冊，海水藍配扶桑花紅，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖並自動分帳。右下角有日圓換算台幣的計算機，附單軌電車時刻、天氣與入境網站的連結。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0}
 
 main{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 main::-webkit-scrollbar{display:none}
-.pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:40px}
+.pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:100px}
 
 .scene{background:var(--c);color:#fff;position:relative;overflow:hidden}
 .scene .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:end;gap:16px;padding-top:22px}
@@ -200,6 +200,35 @@ dd{margin:0}
 .ib img{width:64px;height:auto;flex:none}
 .credit{font-size:13px;color:var(--mute);margin-top:22px}
 @media(max-width:600px){.scene .art{width:100%;margin-bottom:24px}}
+
+/* converter */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:6px;font:inherit;font-family:var(--disp);font-size:18px;min-height:56px;padding:6px 18px 6px 8px;border:0;border-radius:999px;background:var(--hib);color:#fff;box-shadow:0 4px 0 #c8383d,0 10px 24px rgba(0,0,0,.2);cursor:pointer}
+.fab img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.fab:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sheet{position:fixed;inset:0;z-index:30;display:none;background:rgba(4,30,40,.45)}
+.sheet.on{display:flex;align-items:flex-end;justify-content:center}
+.calc{width:min(100%,440px);background:var(--bg);border-radius:26px 26px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+@media(min-width:700px){.sheet.on{align-items:center}.calc{border-radius:26px}}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.ch h2{font-size:24px}
+.ch button{font:inherit;font-size:22px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.disp{background:var(--deep);color:#fff;border-radius:20px;padding:14px 18px;display:grid;gap:2px}
+.disp .in{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:#9ff0e6;font-size:16px}
+.disp .in b{font-family:var(--disp);font-weight:400;font-size:clamp(30px,9vw,40px);color:#fff;overflow-wrap:anywhere;text-align:right}
+.disp .out{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px dashed rgba(255,255,255,.3);padding-top:6px;margin-top:4px}
+.disp .out b{font-family:var(--disp);font-weight:400;font-size:clamp(32px,10vw,44px);color:var(--sun);overflow-wrap:anywhere;text-align:right}
+.disp small{color:#cfe9ee;font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.opts button{font:inherit;font-size:15px;min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--sea);background:transparent;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--sea);color:#fff}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.keys button{font:inherit;font-family:var(--disp);font-size:26px;min-height:58px;border-radius:16px;border:0;background:var(--card);color:var(--ink);box-shadow:0 3px 0 light-dark(#e6d9bf,#06161d);cursor:pointer}
+.keys button:active{transform:translateY(2px);box-shadow:none}
+.keys .fn{background:light-dark(#e3f5f4,#123f4f);font-size:20px}
+.keys .rec{grid-column:span 2;background:var(--hib);color:#fff;font-size:19px;box-shadow:0 3px 0 #c8383d}
+.opts button:focus-visible,.keys button:focus-visible,.ch button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.rnote{font-size:13px;color:var(--mute);margin:8px 2px 0}
+@media(prefers-reduced-motion:reduce){.keys button:active{transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -470,6 +499,31 @@ dd{margin:0}
 
 </main>
 
+<button class="fab" id="fab" type="button" aria-haspopup="dialog"><img src="img/cat-go.jpg" alt="">¥ 換算</button>
+<div class="sheet" id="sheet">
+ <div class="calc" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <div class="ch"><h2 id="ctitle">日圓換算</h2><button type="button" id="cclose" aria-label="關閉">×</button></div>
+  <div class="disp" aria-live="polite">
+   <div class="in"><span id="cfrom">日圓 ¥</span><b id="cin">0</b></div>
+   <div class="out"><span id="cto">台幣 NT$</span><b id="cout">0</b></div>
+   <small id="ctax"></small>
+  </div>
+  <div class="opts" id="copts">
+   <button type="button" data-t="0" aria-pressed="true">含稅價</button>
+   <button type="button" data-t="10" aria-pressed="false">未稅 +10%</button>
+   <button type="button" data-t="8" aria-pressed="false">未稅 +8%（外帶食品）</button>
+   <button type="button" id="cswap" aria-pressed="false">⇄ 台幣換日圓</button>
+  </div>
+  <div class="keys" id="ckeys">
+   <button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="fn" data-k="back" aria-label="刪除一位">⌫</button>
+   <button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button" class="fn" data-k="clear">C</button>
+   <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" class="fn" data-k=".">.</button>
+   <button type="button">0</button><button type="button">00</button><button type="button" class="rec" data-k="rec">記成一筆</button>
+  </div>
+  <p class="rnote" id="crate">匯率 1 日圓 = 0.21 台幣，可在記帳頁的分帳區修改。</p>
+ </div>
+</div>
+
 <script>
 {
  const items=[
@@ -582,6 +636,7 @@ dd{margin:0}
 
  /* render */
  const render=()=>{
+  if(window.okaRate!==rate){window.okaRate=rate;document.dispatchEvent(new Event('okarate'))}
   const tot=rows.reduce((a,r)=>a+yen(r),0);
   $('tJ').textContent=fmtJ(tot);$('tT').textContent='≈ '+fmtT(tot*rate);
   $('tP').textContent=fmtJ(tot/people.length);$('tN').textContent=people.length+' 人平分 · ≈ '+fmtT(tot*rate/people.length);
@@ -624,6 +679,48 @@ dd{margin:0}
   db.doc('settings/trip').onSnapshot(sn=>{if(!sn.exists)return;const v=sn.data();if(Array.isArray(v.people)&&v.people.length)people=v.people.map(String).slice(0,12);if(+v.rate>0)rate=+v.rate;fillSet();render()},()=>{});
  })();
  fillSet();
+}
+</script>
+<script>
+{
+ const $=i=>document.getElementById(i),sheet=$('sheet');
+ let v='',tax=0,rev=false,last=null;
+ const rate=()=>window.okaRate>0?window.okaRate:0.21;
+ const fmt=(n,d)=>n.toLocaleString('zh-TW',{maximumFractionDigits:d});
+ const base=()=>{const n=parseFloat(v)||0;return rev?n:n*(1+tax/100)};
+ const draw=()=>{
+  const n=parseFloat(v)||0,b=base();
+  $('cin').textContent=v?(rev?fmt(n,2):fmt(n,2)):'0';
+  $('cfrom').textContent=rev?'台幣 NT$':'日圓 ¥';$('cto').textContent=rev?'日圓 ¥':'台幣 NT$';
+  $('cout').textContent=rev?fmt(Math.round(n/rate()),0):fmt(Math.round(b*rate()),0);
+  $('ctax').textContent=!rev&&tax&&n?`加 ${tax}% 稅後 ¥${fmt(Math.round(b),0)}`:'';
+  $('crate').textContent=`匯率 1 日圓 = ${rate()} 台幣，可在記帳頁的分帳區修改。`;
+  for(const b2 of $('copts').querySelectorAll('[data-t]'))b2.disabled=rev;
+ };
+ const open=()=>{last=document.activeElement;sheet.classList.add('on');$('cclose').focus();draw()};
+ const close=()=>{sheet.classList.remove('on');(last||$('fab')).focus()};
+ $('fab').addEventListener('click',open);
+ $('cclose').addEventListener('click',close);
+ sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+ const press=k=>{
+  if(k==='back')v=v.slice(0,-1);
+  else if(k==='clear')v='';
+  else if(k==='.'){if(!v.includes('.'))v=(v||'0')+'.'}
+  else if(k==='rec'){const amt=rev?parseFloat(v)||0:Math.round(base());if(!amt)return;close();location.hash='#pay';setTimeout(()=>{const a=$('xamt'),c=$('xcur');if(c)c.value=rev?'TWD':'JPY';if(a){a.value=String(amt);a.dispatchEvent(new Event('input',{bubbles:true}));const w=$('xwhat');if(w)w.focus({preventScroll:true});a.scrollIntoView({block:'center'})}},450);return}
+  else{if(v.replace('.','').length>=9)return;v=(v==='0'?'':v)+k;}
+  draw();
+ };
+ $('ckeys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k||b.textContent)});
+ $('copts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='cswap'){rev=!rev;b.setAttribute('aria-pressed',rev)}else{tax=+b.dataset.t;for(const x of $('copts').querySelectorAll('[data-t]'))x.setAttribute('aria-pressed',x===b)}
+  draw()});
+ addEventListener('keydown',e=>{if(!sheet.classList.contains('on'))return;
+  if(e.key==='Escape'){close();return}
+  if(/^[0-9]$/.test(e.key)){press(e.key);e.preventDefault()}else if(e.key==='Backspace'){press('back');e.preventDefault()}else if(e.key==='.'){press('.');e.preventDefault()}
+  if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button:not([disabled])')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&i===f.length-1){f[0].focus();e.preventDefault()}}
+  e.stopPropagation()},true);
+ document.addEventListener('okarate',draw);
+ draw();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#xf input,#xf select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
