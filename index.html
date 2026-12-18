@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩五日行程</title>
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。插畫風的度假手冊，海水藍配扶桑花紅，每天有自己的主色和插畫：飛機、鯨鯊、鳥居與達摩、海灘、日出。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖並自動分帳。附單軌電車時刻、天氣與入境網站的連結。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。插畫風的度假手冊，海水藍配扶桑花紅，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖並自動分帳。附單軌電車時刻、天氣與入境網站的連結。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,6 @@ main::-webkit-scrollbar{display:none}
 .scene .n{font-size:15px;opacity:.92}
 .scene h2{font-size:clamp(38px,6vw,52px)}
 .scene .sub{font-family:var(--disp);font-size:clamp(19px,3vw,24px);margin-top:8px}
-.scene svg.art{width:100%;max-height:210px;justify-self:end}
 .scene::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:var(--bg);-webkit-mask:radial-gradient(22px 14px at 50% 0,#0000 98%,#000) 0 0/44px 22px;mask:radial-gradient(22px 14px at 50% 0,#0000 98%,#000) 0 0/44px 22px}
 @media(max-width:600px){.scene .w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.scene .txt{padding-bottom:30px}.scene svg.art{max-height:150px}}
 
@@ -190,6 +189,17 @@ dd{margin:0}
 .lk b{display:block;font-size:16px}
 .lk span span{display:block;font-size:13px;color:var(--mute)}
 .maps{display:flex;flex-wrap:wrap;gap:4px 16px}
+
+.scene .art{position:relative;justify-self:end;align-self:center;width:min(100%,240px);aspect-ratio:1.4;display:grid;place-items:center;margin-bottom:26px}
+.scene .art::before{content:"";position:absolute;inset:4% 6%;border-radius:50%;background:rgba(255,255,255,.88)}
+.scene .art img{position:relative;max-width:78%;max-height:88%;object-fit:contain}
+.scene .art img.sm{position:absolute;right:0;bottom:-4px;width:38%;max-width:none}
+.dc{position:relative;padding-right:84px}
+.dc .ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:64px;height:64px;object-fit:contain}
+.ib{display:flex;gap:12px;align-items:center}
+.ib img{width:64px;height:auto;flex:none}
+.credit{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:600px){.scene .art{width:100%;margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -240,15 +250,16 @@ dd{margin:0}
   </svg>
   <h2>めんそーれ 沖繩！</h2>
   <p>5 天 4 夜 · 那霸出發</p>
+  <img src="img/ira-shisa.png" alt="風獅爺插圖" style="position:absolute;right:max(4vw,12px);bottom:8%;width:clamp(110px,22vw,220px)">
  </div>
  <div class="w body">
   <div class="buddy"><img src="img/cat-hi.jpg" alt="抱抱睜大眼睛看鏡頭"><div class="say">我是抱抱！這趟沖繩我也要一起去喵～<small>— 抱抱</small></div></div>
   <div class="cards">
-   <a class="dc" href="#d1" style="--c:#ff8a4c"><span class="dd">1/24<small>日</small></span><b>飛往那霸</b><span>18:20 起飛 · 20:50 抵達</span></a>
-   <a class="dc" href="#d2" style="--c:#13a7bd"><span class="dd">1/25<small>一</small></span><b>美麗海一日遊</b><span>08:20 縣廳前集合</span></a>
-   <a class="dc" href="#d3" style="--c:#e5484d"><span class="dd">1/26<small>二</small></span><b>達摩寺 · 波上宮</b><span>17:00 ぶち燒肉</span></a>
-   <a class="dc" href="#d4" style="--c:#e9a21a"><span class="dd">1/27<small>三</small></span><b>自由安排</b><span>尚未安排</span></a>
-   <a class="dc" href="#d5" style="--c:#5b7cfa"><span class="dd">1/28<small>四</small></span><b>回台北</b><span>06:00 出門 · 08:15 起飛</span></a>
+   <a class="dc" href="#d1" style="--c:#ff8a4c"><img class="ico" src="img/ira-family.png" alt=""><span class="dd">1/24<small>日</small></span><b>飛往那霸</b><span>18:20 起飛 · 20:50 抵達</span></a>
+   <a class="dc" href="#d2" style="--c:#13a7bd"><img class="ico" src="img/ira-jinbe.png" alt=""><span class="dd">1/25<small>一</small></span><b>美麗海一日遊</b><span>08:20 縣廳前集合</span></a>
+   <a class="dc" href="#d3" style="--c:#e5484d"><img class="ico" src="img/ira-daruma.png" alt=""><span class="dd">1/26<small>二</small></span><b>達摩寺 · 波上宮</b><span>17:00 ぶち燒肉</span></a>
+   <a class="dc" href="#d4" style="--c:#e9a21a"><img class="ico" src="img/ira-shisa.png" alt=""><span class="dd">1/27<small>三</small></span><b>自由安排</b><span>尚未安排</span></a>
+   <a class="dc" href="#d5" style="--c:#5b7cfa"><img class="ico" src="img/ira-suitcase.png" alt=""><span class="dd">1/28<small>四</small></span><b>回台北</b><span>06:00 出門 · 08:15 起飛</span></a>
   </div>
  </div>
 </section>
@@ -306,7 +317,7 @@ dd{margin:0}
   </div>
   <h2 class="sec" style="margin-top:30px">實用連結</h2>
   <div class="links">
-   <a class="lk" href="https://www.yui-rail.co.jp/"><i style="background:#13a7bd">軌</i><span><b>Yui Rail 單軌電車</b><span>官網：時刻表、票價</span></span></a>
+   <a class="lk" href="https://www.yui-rail.co.jp/"><i style="background:#e3f5f4"><img src="img/ira-yui.png" alt="" style="width:36px"></i><span><b>Yui Rail 單軌電車</b><span>官網：時刻表、票價</span></span></a>
    <a class="lk" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85&amp;destination=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;travelmode=transit"><i style="background:#5b7cfa">機</i><span><b>美栄橋 → 那霸機場</b><span>Google 地圖查下一班車</span></span></a>
    <a class="lk" href="https://tenki.jp/forecast/10/50/9110/47201/"><i style="background:#e9a21a">晴</i><span><b>那霸天氣（tenki.jp）</b><span>今天、明天和一週預報</span></span></a>
    <a class="lk" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=471000"><i style="background:#ff8a4c">氣</i><span><b>日本氣象廳 沖繩本島</b><span>官方天氣預報與警報</span></span></a>
@@ -318,19 +329,7 @@ dd{margin:0}
 <section class="pane" id="d1" style="--c:#ff8a4c">
  <div class="scene"><div class="w">
   <div class="txt"><div class="n">第 1 天 · 星期日</div><h2>1/24</h2><div class="sub">飛往那霸</div></div>
-  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
-   <circle cx="170" cy="70" r="38" fill="#ffd36b"/>
-   <path d="M20 120q20-16 44-6q16-18 40-4q18 0 20 14H20z" fill="#ffe1c7"/>
-   <path d="M130 140q14-10 30-4q12-12 28-2q12 0 14 10h-72z" fill="#ffe1c7" opacity=".8"/>
-   <g transform="rotate(-12 120 80)">
-    <path d="M40 80q0-12 20-12h120q24 0 30 12q-6 12-30 12H60q-20 0-20-12z" fill="#fff"/>
-    <path d="M40 80q0 12 20 12h120q24 0 30-12z" fill="#ffd9c4"/>
-    <path d="M110 72l-34-38h16l46 38zM110 88l-26 30h14l38-30z" fill="#ff5a5f"/>
-    <path d="M52 70l-10-22h12l16 22z" fill="#ff5a5f"/>
-    <g fill="#5fb7d4"><circle cx="150" cy="78" r="3.5"/><circle cx="138" cy="78" r="3.5"/><circle cx="126" cy="78" r="3.5"/><circle cx="96" cy="78" r="3.5"/><circle cx="84" cy="78" r="3.5"/><circle cx="72" cy="78" r="3.5"/></g>
-    <path d="M190 72q12 2 18 8h-16z" fill="#5fb7d4"/>
-   </g>
-  </svg>
+  <div class="art"><img src="img/ira-family.png" alt="搭飛機出遊的一家人插圖"></div>
  </div></div>
  <div class="w body">
   <div class="buddy"><img src="img/cat-go.jpg" alt="抱抱張嘴喵喵叫"><div class="say">出發囉！窗邊的位子是我的！<small>— 抱抱</small></div></div>
@@ -338,7 +337,7 @@ dd{margin:0}
    <li><span class="tm">16:20</span><div class="bx"><span class="ti">抵達桃園機場第 1 航廈報到</span><p>樂桃櫃台托運、出境。</p></div></li>
    <li class="k"><span class="tm">18:20</span><div class="bx"><span class="ti">MM930 起飛</span><p>飛行約 1.5 小時（沖繩比台灣快 1 小時）。</p></div></li>
    <li class="k"><span class="tm">20:50</span><div class="bx"><span class="ti">抵達那霸機場</span><p>入境、領行李，用 Visit Japan Web 的 QR code 會快很多。</p><a class="map" href="https://www.vjw.digital.go.jp/">打開 Visit Japan Web →</a></div></li>
-   <li><span class="tm">約<br>21:40</span><div class="bx"><span class="ti">單軌：那霸空港 → 美栄橋</span><span class="du">14 分鐘</span><p>出站步行 1 分鐘到飯店，用 Suica 等交通 IC 卡或買單程票。</p><span class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;destination=%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85&amp;travelmode=transit">查班次 →</a><a class="map" href="https://www.yui-rail.co.jp/">Yui Rail 官網 →</a></span></div></li>
+   <li><span class="tm">約<br>21:40</span><div class="bx"><img src="img/ira-yui.png" alt="Yui Rail 單軌電車插圖" style="width:150px;margin-bottom:6px"><span class="ti">單軌：那霸空港 → 美栄橋</span><span class="du">14 分鐘</span><p>出站步行 1 分鐘到飯店，用 Suica 等交通 IC 卡或買單程票。</p><span class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;destination=%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85&amp;travelmode=transit">查班次 →</a><a class="map" href="https://www.yui-rail.co.jp/">Yui Rail 官網 →</a></span></div></li>
    <li><span class="tm">約<br>22:00</span><div class="bx"><span class="ti">入住 HOTEL STRATA NAHA</span><p>附近便利商店補給，早點休息，明天 08:20 集合。</p></div></li>
   </ol>
  </div>
@@ -347,18 +346,7 @@ dd{margin:0}
 <section class="pane" id="d2" style="--c:#13a7bd">
  <div class="scene"><div class="w">
   <div class="txt"><div class="n">第 2 天 · 星期一</div><h2>1/25</h2><div class="sub">KKday 美麗海一日遊</div></div>
-  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
-   <g fill="#fff" opacity=".4"><circle cx="40" cy="40" r="5"/><circle cx="52" cy="22" r="3"/><circle cx="210" cy="30" r="4"/><circle cx="220" cy="14" r="2.5"/></g>
-   <path d="M0 150q30-14 60 0t60 0t60 0t60 0v10H0z" fill="#0b7d96"/>
-   <g transform="translate(10 18)">
-    <path d="M20 70q30-40 110-38q50 2 70 26l22-24q4 22-8 44q12 18 8 40l-22-22q-24 22-74 22q-76 0-106-48z" fill="#1f4f7a"/>
-    <path d="M20 70q40 30 106 30q50 0 74-20q-18 30-74 32q-74 0-106-42z" fill="#d9eef5"/>
-    <path d="M100 34l14-26 14 28z" fill="#1f4f7a"/>
-    <path d="M20 70q10-4 22-2" stroke="#d9eef5" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle cx="40" cy="62" r="3" fill="#fff"/>
-    <g fill="#cfe9ff"><circle cx="62" cy="54" r="3"/><circle cx="78" cy="48" r="3"/><circle cx="94" cy="44" r="3"/><circle cx="110" cy="44" r="3"/><circle cx="126" cy="46" r="3"/><circle cx="142" cy="50" r="3"/><circle cx="158" cy="56" r="3"/><circle cx="70" cy="66" r="2.5"/><circle cx="88" cy="62" r="2.5"/><circle cx="106" cy="60" r="2.5"/><circle cx="124" cy="60" r="2.5"/><circle cx="142" cy="64" r="2.5"/><circle cx="174" cy="62" r="2.5"/></g>
-   </g>
-  </svg>
+  <div class="art"><img src="img/ira-jinbe.png" alt="鯨鯊插圖"></div>
  </div></div>
  <div class="w body">
   <div class="buddy"><img src="img/cat-blue.jpg" alt="抱抱眼睛映著藍色的光"><div class="say">看鯨鯊看到眼睛都變成海的顏色了！<small>— 抱抱</small></div></div>
@@ -379,26 +367,7 @@ dd{margin:0}
 <section class="pane" id="d3" style="--c:#e5484d">
  <div class="scene"><div class="w">
   <div class="txt"><div class="n">第 3 天 · 星期二</div><h2>1/26</h2><div class="sub">達摩寺 · 波上宮 · 燒肉</div></div>
-  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
-   <path d="M0 160V120q60-22 120-10q60-14 120 6v44z" fill="#b8353a"/>
-   <path d="M0 160V136q70-12 150-4q50 4 90 16v12z" fill="#ffd7cf" opacity=".5"/>
-   <g transform="translate(40 18)">
-    <path d="M0 22q60-14 128 0l-4 10q-60-10-120 0z" fill="#fff"/>
-    <rect x="10" y="40" width="108" height="8" rx="2" fill="#fff"/>
-    <rect x="22" y="28" width="11" height="92" fill="#fff"/><rect x="95" y="28" width="11" height="92" fill="#fff"/>
-    <rect x="58" y="32" width="12" height="16" fill="#fff"/>
-    <rect x="18" y="114" width="19" height="6" fill="#ffd7cf"/><rect x="91" y="114" width="19" height="6" fill="#ffd7cf"/>
-   </g>
-   <g transform="translate(180 98)">
-    <ellipse cx="0" cy="18" rx="30" ry="34" fill="#ffd34d"/>
-    <ellipse cx="0" cy="18" rx="26" ry="30" fill="#ff5a5f"/>
-    <ellipse cx="0" cy="8" rx="15" ry="13" fill="#fff3e0"/>
-    <circle cx="-6" cy="6" r="3.5" fill="#222"/><circle cx="6" cy="6" r="3.5" fill="#222"/>
-    <path d="M-12 -2q6-5 10 0M2 -2q6-5 10 0" stroke="#222" stroke-width="2.5" fill="none"/>
-    <path d="M-6 14q6 4 12 0" stroke="#222" stroke-width="2" fill="none"/>
-    <path d="M-12 32q12 8 24 0" stroke="#ffd34d" stroke-width="3" fill="none"/>
-   </g>
-  </svg>
+  <div class="art"><img src="img/ira-torii.png" alt="鳥居插圖"><img class="sm" src="img/ira-daruma.png" alt="達摩插圖"></div>
  </div></div>
  <div class="w body">
   <div class="buddy"><img src="img/cat-tilt.jpg" alt="抱抱歪著頭"><div class="say">達摩跟我一樣圓圓的嗎？厚切牛舌要分我一片喔。<small>— 抱抱</small></div></div>
@@ -407,7 +376,7 @@ dd{margin:0}
    <li><span class="tm">中午</span><div class="bx"><span class="ti">回市區午餐</span><p>單軌儀保 → 縣廳前或旭橋。</p></div></li>
    <li><span class="tm">下午</span><div class="bx"><span class="ti">波上宮</span><p>蓋在海邊斷崖上的神社，旁邊就是波之上海灘。從縣廳前步行約 15–20 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=波上宮">地圖 →</a></div></li>
    <li><span class="tm">16:30</span><div class="bx"><span class="ti">往久茂地走</span><p>波上宮到久茂地步行約 15 分鐘，也可以先回飯店放東西。</p></div></li>
-   <li class="k"><span class="tm">17:00</span><div class="bx"><span class="ti">ぶち 久茂地店</span><span class="tag">已訂位</span><p>炭火燒肉，Google 4.6 分，每人約 ¥3,000–7,000。必點厚切牛舌。地址：那霸市久茂地 3-12-1。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=ぶち+久茂地店">地圖 →</a></div></li>
+   <li class="k"><span class="tm">17:00</span><div class="bx ib"><img src="img/ira-yakiniku.png" alt="燒肉插圖"><div><span class="ti">ぶち 久茂地店</span><span class="tag">已訂位</span><p>炭火燒肉，Google 4.6 分，每人約 ¥3,000–7,000。必點厚切牛舌。地址：那霸市久茂地 3-12-1。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=ぶち+久茂地店">地圖 →</a></div></div></li>
   </ol>
   <div class="note">訂位寫的是「5:00」，餐廳 17:00 才開門，這裡當作 <b>下午 5 點</b>，請再看一次訂位確認。</div>
  </div>
@@ -416,21 +385,12 @@ dd{margin:0}
 <section class="pane" id="d4" style="--c:#e9a21a">
  <div class="scene"><div class="w">
   <div class="txt"><div class="n">第 4 天 · 星期三</div><h2>1/27</h2><div class="sub">自由安排</div></div>
-  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
-   <circle cx="190" cy="44" r="26" fill="#fff3c4"/>
-   <path d="M0 160V118q50-16 110-8t130-2v52z" fill="#2fc4c4"/>
-   <path d="M0 160v-22q80-18 160-6q50 8 80 18v10z" fill="#fff1d6"/>
-   <path d="M86 46q34-34 76 0z" fill="#ff5a5f"/>
-   <path d="M100 46q10-20 24-28q14 8 24 28z" fill="#fff" opacity=".9"/>
-   <path d="M124 46v96" stroke="#7a5534" stroke-width="4"/>
-   <rect x="138" y="128" width="54" height="8" rx="4" fill="#13a7bd"/>
-   <path d="M144 136l-6 14M186 136l6 14" stroke="#7a5534" stroke-width="3"/>
-  </svg>
+  <div class="art"><img src="img/ira-shisa.png" alt="一對風獅爺插圖"></div>
  </div></div>
  <div class="w body">
   <div class="buddy"><img src="img/cat-lazy.jpg" alt="抱抱在洗衣籃裡翻肚"><div class="say">自由日就是要耍廢，跟我一樣躺著也很好。<small>— 抱抱</small></div></div>
   <ol class="tl">
-   <li><span class="tm">全天</span><div class="bx"><span class="ti">尚未安排</span><p>飯店附近步行可到的地方：</p><div class="ideas"><span>國際通</span><span>第一牧志公設市場</span><span>壺屋陶器街</span><span>首里城（儀保／首里站）</span></div></div></li>
+   <li><span class="tm">全天</span><div class="bx"><span class="ti">尚未安排</span><p>飯店附近步行可到的地方：</p><div class="ideas"><span>國際通</span><span>第一牧志公設市場</span><span>壺屋陶器街</span><span>首里城（儀保／首里站）</span><span>吃一碗沖繩麵</span></div><img src="img/ira-soba.png" alt="沖繩麵插圖" style="width:90px;margin-top:8px"></div></li>
    <li class="k"><span class="tm">晚上</span><div class="bx"><span class="ti">收行李、確認明早交通</span><p>明天 06:00 就要出門。查好首班車，或請飯店櫃台幫忙叫計程車。</p><span class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85&amp;destination=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;travelmode=transit">美栄橋 → 機場班次 →</a><a class="map" href="https://www.yui-rail.co.jp/">Yui Rail 時刻表 →</a></span></div></li>
   </ol>
  </div>
@@ -439,18 +399,7 @@ dd{margin:0}
 <section class="pane" id="d5" style="--c:#5b7cfa">
  <div class="scene"><div class="w">
   <div class="txt"><div class="n">第 5 天 · 星期四</div><h2>1/28</h2><div class="sub">早班機回台北</div></div>
-  <svg class="art" viewBox="0 0 240 160" aria-hidden="true">
-   <path d="M60 160a80 80 0 0 1 160 0z" fill="#ffc94d" opacity=".35"/>
-   <path d="M90 160a50 50 0 0 1 100 0z" fill="#ffd36b"/>
-   <path d="M0 160v-16q120-10 240 0v16z" fill="#3d5fd6"/>
-   <g transform="translate(30 30) rotate(-18)">
-    <path d="M0 30q0-9 15-9h90q18 0 22 9q-4 9-22 9H15q-15 0-15-9z" fill="#fff"/>
-    <path d="M58 24l-22-26h12l30 26zM58 36l-16 20h10l26-20z" fill="#ffd34d"/>
-    <path d="M8 22l-6-16h9l11 16z" fill="#ffd34d"/>
-    <g fill="#8aa6ff"><circle cx="90" cy="28" r="2.5"/><circle cx="80" cy="28" r="2.5"/><circle cx="70" cy="28" r="2.5"/><circle cx="44" cy="28" r="2.5"/><circle cx="34" cy="28" r="2.5"/></g>
-   </g>
-   <path d="M150 40q14-10 28-2q10-8 22 0q8 0 10 8h-60z" fill="#fff" opacity=".8"/>
-  </svg>
+  <div class="art"><img src="img/ira-plane.png" alt="飛機插圖"><img class="sm" src="img/ira-suitcase.png" alt="貼滿貼紙的行李箱插圖"></div>
  </div></div>
  <div class="w body">
   <div class="buddy"><img src="img/cat-dora.jpg" alt="抱抱戴著竹蜻蜓帽子"><div class="say">戴上竹蜻蜓，一起飛回家囉！<small>— 抱抱</small></div></div>
@@ -515,6 +464,7 @@ dd{margin:0}
   </div>
   <div class="cats"><img src="img/cat-go.jpg" alt="抱抱"><img src="img/cat-hi.jpg" alt="抱抱"><img src="img/cat-tilt.jpg" alt="抱抱"><img src="img/cat-bed.jpg" alt="抱抱"><img src="img/cat-blue.jpg" alt="抱抱"><img src="img/cat-dora.jpg" alt="抱抱"><img src="img/cat-lazy.jpg" alt="抱抱"><img src="img/cat-box.jpg" alt="抱抱"></div>
   <p class="tips">1 月的那霸白天約 20°C，早晚和海邊風大，帶件外套。航班與集合時間以樂桃、KKday 的正式通知為準；交通時間為約略估計。</p>
+  <p class="credit">插圖：<a href="https://www.irasutoya.com/">いらすとや</a></p>
  </div>
 </section>
 
