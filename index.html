@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e2f6fa">
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。清爽的白底度假手冊，天藍、海藍配珊瑚橘，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖。右下角有日圓換算台幣的計算機，匯率每天自動更新，附單軌電車時刻、天氣與入境網站的連結。一日遊那天附上導遊背心、萬座毛、古宇利大橋、蝦蝦飯和美麗海水族館的照片。還有五個 3D 小遊戲：古宇利大橋跑酷、美麗海潛水拍照、可蓋印章和行程導覽的 3D 沖繩地圖、用小魚乾轉的扭蛋機和風獅爺疊疊樂。出發前清單裡有教學，說明怎麼把有貓咪圖示的桌面版加到手機主畫面。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。清爽的白底度假手冊，天藍、海藍配珊瑚橘，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖。右下角有日圓換算台幣的計算機，匯率每天自動更新，附單軌電車時刻、天氣與入境網站的連結。一日遊那天附上導遊背心、萬座毛、古宇利大橋、蝦蝦飯和美麗海水族館的照片。還有五個 3D 小遊戲：古宇利大橋跑酷、美麗海潛水拍照、可蓋印章和行程導覽的 3D 沖繩地圖、用小魚乾轉的扭蛋機和風獅爺疊疊樂。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -266,15 +266,6 @@ dd{margin:0}
 .dboost:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.dflash.on,.dpop.on{animation-duration:.01s}}
 .gcoin{margin:-4px 0 16px;font-weight:700;color:var(--sea)}
-.home{border:1px solid var(--edge);background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);margin:6px 0 18px}
-.home h3{font-size:22px;color:var(--sea)}
-.home p{margin:6px 0}
-.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0}
-.hs>div{background:var(--bg);border-radius:16px;padding:10px 14px;border:2px solid var(--edge)}
-.hs>div.me{border-color:var(--sea)}
-.hs>div.me b::after{content:"　← 你的手機";color:var(--hib);font-size:14px}
-.hs ol{margin:6px 0 0;padding-left:1.3em;font-size:15px}
-#cpurl{overflow-wrap:anywhere;user-select:all}
 /* converter */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:6px;font:inherit;font-family:var(--disp);font-size:18px;min-height:56px;padding:6px 18px 6px 8px;border:0;border-radius:999px;background:var(--hib);color:#fff;box-shadow:0 4px 0 #e0584a,0 10px 24px rgba(0,0,0,.2);cursor:pointer}
 .fab img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff}
@@ -571,16 +562,6 @@ dd{margin:0}
    <a class="lk" href="https://www.vjw.digital.go.jp/"><i style="background:#f2665e">入</i><span><b>Visit Japan Web</b><span>出發前填好，存好 QR code</span></span></a>
    <a class="lk" href="https://tenki.jp/forecast/10/50/9110/47201/"><i style="background:#f0b429">晴</i><span><b>那霸天氣</b><span>出發前看一週預報，決定帶什麼衣服</span></span></a>
   </div>
-  <div class="home" id="addhome">
-   <h3>把行程放到手機桌面</h3>
-   <p>放到桌面後會是抱抱的圖示，點一下就打開行程，旅行那幾天會自動跳到當天。請用下面的「桌面版」網址，在手機內建的瀏覽器打開再加入；在 LINE 或 Claude App 裡面開的話找不到這個選項。</p>
-   <div class="hs">
-    <div data-os="ios"><b>iPhone（Safari）</b><ol><li>用 Safari 打開桌面版網址</li><li>點下方的「分享」按鈕（方框加向上箭頭）</li><li>往下滑，點「加入主畫面」</li><li>名稱可以改成「沖繩」，再點「加入」</li></ol></div>
-    <div data-os="android"><b>Android（Chrome）</b><ol><li>用 Chrome 打開桌面版網址</li><li>點右上角的「⋮」</li><li>點「加到主畫面」</li><li>名稱可以改成「沖繩」，再點「新增」</li></ol></div>
-   </div>
-   <div class="go" style="align-items:center"><button type="button" id="cplink">複製桌面版網址</button><span class="msg" id="cpmsg" role="status"></span></div>
-   <p class="tips" style="margin-top:8px">桌面版網址：<span id="cpurl">https://a890823lily-boop.github.io/osk-/</span><br>桌面版的記帳只存在自己的手機裡。要跟旅伴共用同一本記帳，請在 <a href="https://claude.ai/artifact/UHpwwRrL1Z5So9DxUinJhy">claude.ai 版本</a>記。</p>
-  </div>
   <div class="cats"><img src="img/cat-go.jpg" alt="抱抱"><img src="img/cat-hi.jpg" alt="抱抱"><img src="img/cat-tilt.jpg" alt="抱抱"><img src="img/cat-bed.jpg" alt="抱抱"><img src="img/cat-blue.jpg" alt="抱抱"><img src="img/cat-dora.jpg" alt="抱抱"><img src="img/cat-lazy.jpg" alt="抱抱"><img src="img/cat-box.jpg" alt="抱抱"></div>
   <p class="tips">1 月的那霸白天約 20°C，早晚和海邊風大，帶件外套。航班與集合時間以樂桃、KKday 的正式通知為準；交通時間為約略估計。</p>
   <p class="credit">插圖：<a href="https://www.irasutoya.com/">いらすとや</a></p>
@@ -810,17 +791,6 @@ dd{margin:0}
   e.stopPropagation()},true);
  document.addEventListener('okarate',draw);
  draw();
-}
-</script>
-<script>
-{
- const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'';
- if(os){const el=document.querySelector(`#addhome [data-os="${os}"]`);el.classList.add('me');el.parentNode.prepend(el)}
- const url=document.getElementById('cpurl').textContent,m=document.getElementById('cpmsg');
- document.getElementById('cplink').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(url);m.textContent='已複製，貼到 Safari 或 Chrome 的網址列打開'}
-  catch(e){m.textContent='沒辦法自動複製，請長按下面的連結複製';const r=document.createRange();r.selectNodeContents(document.getElementById('cpurl'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
- });
 }
 </script>
 <script src="games.js"></script>
