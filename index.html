@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e2f6fa">
-<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。清爽的白底度假手冊，天藍、海藍配珊瑚橘，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖。右下角有日圓換算台幣的計算機，匯率每天自動更新，附單軌電車時刻、天氣與入境網站的連結。一日遊那天附上導遊背心、萬座毛、古宇利大橋、蝦蝦飯和美麗海水族館的照片。還有五個 3D 小遊戲：古宇利大橋跑酷、美麗海潛水拍照、可蓋印章和行程導覽的 3D 沖繩地圖、用小魚乾轉的扭蛋機和風獅爺疊疊樂。也可稱為旅遊手冊、行程表或自由行攻略。">
+<meta name="claude:search" content="五天四夜沖繩旅遊行程網站，左右滑動或點分頁切換總覽、航班與那霸飯店、每天的時間軸與出發前清單。清爽的白底度假手冊，天藍、海藍配珊瑚橘，每天有自己的主色和いらすとや插圖：一家人搭飛機、鯨鯊、鳥居與達摩、風獅爺、飛機與行李箱；時間軸上還有機場、入境審查、海龜、海豚表演、水族館大水槽、神社、一起吃燒肉、護照的小插圖，航班和住宿頁有登機證和飯店，記帳有錢包，清單有指著確認的人，換算計算機有日圓符號，自由日附沖繩必吃（沖繩麵、塔可飯、苦瓜炒什錦、海葡萄、沙翁、冰淇淋）和沖繩風情（首里城、三線、Eisa、伴手禮）插圖卡。每頁都有一隻虎斑貓的照片貼紙和對話泡泡，像是牠一起去旅行。還有旅費記帳本，可記日圓或台幣花費、看分類長條圖。右下角有日圓換算台幣的計算機，匯率每天自動更新，附單軌電車時刻、天氣與入境網站的連結。一日遊那天附上導遊背心、萬座毛、古宇利大橋、蝦蝦飯和美麗海水族館的照片。還有五個 3D 小遊戲：古宇利大橋跑酷、美麗海潛水拍照、可蓋印章和行程導覽的 3D 沖繩地圖、用小魚乾轉的扭蛋機和風獅爺疊疊樂。也可稱為旅遊手冊、行程表或自由行攻略。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -202,6 +202,14 @@ dd{margin:0}
 .dc .ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:64px;height:64px;object-fit:contain}
 .ib{display:flex;gap:12px;align-items:center}
 .ib img{width:64px;height:auto;flex:none}
+.bx .fi{float:right;width:76px;height:auto;margin:0 0 6px 10px}
+.bx::after{content:"";display:block;clear:both}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:14px 0 4px}
+.strip figure{margin:0;background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:10px 6px 8px;text-align:center;box-shadow:var(--shadow)}
+.strip img{height:64px;width:100%;object-fit:contain}
+.strip figcaption{font-size:14px;font-weight:700;margin-top:4px}
+.sechd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sechd img{width:clamp(64px,16vw,96px);height:auto;margin-bottom:6px}
 .credit{font-size:13px;color:var(--mute);margin-top:22px}
 @media(max-width:600px){.scene .art{width:100%;margin-bottom:24px}}
 
@@ -360,7 +368,7 @@ dd{margin:0}
 
 <section class="pane" id="flights">
  <div class="w body">
-  <h2 class="sec">航班 · 樂桃 A320</h2>
+  <div class="sechd"><h2 class="sec">航班 · 樂桃 A320</h2><img src="img/ira-boarding.png" alt="登機證插圖"></div>
   <div class="buddy"><img src="img/cat-box.jpg" alt="抱抱坐在收納箱裡"><div class="say">我已經把自己裝箱了，記得帶我上飛機！<small>— 抱抱</small></div></div>
   <div class="passes">
    <article class="pass">
@@ -385,7 +393,7 @@ dd{margin:0}
    </article>
   </div>
 
-  <h2 class="sec" id="hotel" style="margin-top:30px">住宿 · 4 晚</h2>
+  <div class="sechd" style="margin-top:30px"><h2 class="sec" id="hotel">住宿 · 4 晚</h2><img src="img/ira-hotel.png" alt="飯店插圖"></div>
     <div class="buddy"><img src="img/cat-bed.jpg" alt="抱抱窩在毯子上撒嬌"><div class="say">飯店的床我先幫你們試睡，很軟喔！<small>— 抱抱</small></div></div>
   <div class="hotel">
    <div class="ph">
@@ -428,9 +436,9 @@ dd{margin:0}
  <div class="w body">
   <div class="buddy"><img src="img/cat-go.jpg" alt="抱抱張嘴喵喵叫"><div class="say">出發囉！窗邊的位子是我的！<small>— 抱抱</small></div></div>
   <ol class="tl">
-   <li><span class="tm">16:20</span><div class="bx"><span class="ti">抵達桃園機場第 1 航廈報到</span><p>樂桃櫃台托運、出境。</p></div></li>
+   <li><span class="tm">16:20</span><div class="bx"><img class="fi" src="img/ira-airport.png" alt="機場插圖"><span class="ti">抵達桃園機場第 1 航廈報到</span><p>樂桃櫃台托運、出境。</p></div></li>
    <li class="k"><span class="tm">18:20</span><div class="bx"><span class="ti">MM930 起飛</span><p>飛行約 1.5 小時（沖繩比台灣快 1 小時）。</p></div></li>
-   <li class="k"><span class="tm">20:50</span><div class="bx"><span class="ti">抵達那霸機場</span><p>入境、領行李，用 Visit Japan Web 的 QR code 會快很多。</p><a class="map" href="https://www.vjw.digital.go.jp/">打開 Visit Japan Web →</a></div></li>
+   <li class="k"><span class="tm">20:50</span><div class="bx"><img class="fi" src="img/ira-immig.png" alt="入境審查插圖"><span class="ti">抵達那霸機場</span><p>入境、領行李，用 Visit Japan Web 的 QR code 會快很多。</p><a class="map" href="https://www.vjw.digital.go.jp/">打開 Visit Japan Web →</a></div></li>
    <li><span class="tm">約<br>21:40</span><div class="bx"><img src="img/ira-yui.png" alt="Yui Rail 單軌電車插圖" style="width:150px;margin-bottom:6px"><span class="ti">單軌：那霸空港 → 美栄橋</span><span class="du">14 分鐘</span><p>出站步行 1 分鐘到飯店，用 Suica 等交通 IC 卡或買單程票。</p><span class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;destination=%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85&amp;travelmode=transit">查班次 →</a><a class="map" href="https://www.yui-rail.co.jp/">Yui Rail 官網 →</a></span></div></li>
    <li><span class="tm">約<br>22:00</span><div class="bx"><span class="ti">入住 HOTEL STRATA NAHA</span><p>附近便利商店補給，早點休息，明天 08:20 集合。</p></div></li>
   </ol>
@@ -448,9 +456,9 @@ dd{margin:0}
    <li><span class="tm">07:55</span><div class="bx"><span class="ti">從飯店出發</span><p>步行到縣廳前約 10–15 分鐘，或單軌美栄橋 → 縣廳前 1 站。</p></div></li>
    <li class="k"><span class="tm">08:20</span><div class="bx"><span class="ti">集合：縣廳前 RYUBO 百貨 BLUE SEAL 店鋪前</span><p>認明穿藍色 Amphibians 背心的導遊，左胸和背後有綠色小鱷魚標誌。</p><img class="pic" src="img/kk-vest.jpg" alt="導遊穿的藍色 Amphibians 背心，正面和背面" loading="lazy"><a class="map" href="https://www.google.com/maps/search/?api=1&query=RYUBO+BLUE+SEAL+那覇">集合點地圖 →</a></div></li>
    <li><span class="tm">09:00</span><div class="bx"><span class="ti">美國村（北谷觀光協會前）</span><p>另一個集合點，我們從縣廳前上車即可。</p></div></li>
-   <li><span class="tm">09:40</span><div class="bx"><span class="ti">萬座毛</span><span class="du">30 分鐘</span><p>象鼻岩斷崖。</p><img class="pic" src="img/kk-manzamo.jpg" alt="萬座毛的象鼻岩斷崖與藍色大海" loading="lazy"></div></li>
+   <li><span class="tm">09:40</span><div class="bx"><img class="fi" src="img/ira-turtle.png" alt="海龜插圖"><span class="ti">萬座毛</span><span class="du">30 分鐘</span><p>象鼻岩斷崖。</p><img class="pic" src="img/kk-manzamo.jpg" alt="萬座毛的象鼻岩斷崖與藍色大海" loading="lazy"></div></li>
    <li><span class="tm">11:15</span><div class="bx"><span class="ti">古宇利島</span><span class="du">50 分鐘</span><p>午餐：古宇利島蝦蝦飯。</p><img class="pic" src="img/kk-kouri.jpg" alt="古宇利大橋橫跨碧綠的海面" loading="lazy"><p style="margin-top:12px">午餐吃這個：大蝦配兩球白飯和一片檸檬。</p><img class="pic" src="img/kk-shrimp.jpg" alt="古宇利島的蝦蝦飯：奶油大蝦、兩球白飯和一片檸檬" loading="lazy" style="aspect-ratio:1.55;object-position:60% 50%"></div></li>
-   <li class="k"><span class="tm">12:30</span><div class="bx"><span class="ti">沖繩美麗海水族館</span><span class="du">3.5 小時</span><p>海豚表演 13:00 / 15:00（在水族館外的海洋博公園）。</p><img class="pic" src="img/kk-aqua.jpg" alt="美麗海水族館門口的鯨鯊雕像" loading="lazy"></div></li>
+   <li class="k"><span class="tm">12:30</span><div class="bx"><img class="fi" src="img/ira-dolphin.png" alt="海豚表演插圖"><span class="ti">沖繩美麗海水族館</span><span class="du">3.5 小時</span><p>海豚表演 13:00 / 15:00（在水族館外的海洋博公園）。</p><img src="img/ira-aqua.png" alt="大水槽裡的鯨鯊和魔鬼魟插圖" style="width:min(100%,300px);margin-top:10px;border-radius:12px"><img class="pic" src="img/kk-aqua.jpg" alt="美麗海水族館門口的鯨鯊雕像" loading="lazy"></div></li>
    <li><span class="tm">17:20</span><div class="bx"><span class="ti">美國村解散</span><p>此站不下車。</p></div></li>
    <li class="k"><span class="tm">18:10</span><div class="bx"><span class="ti">縣廳前解散</span><p>行程可能因交通或天候調整，依導遊指示。晚餐可直接逛國際通。</p></div></li>
   </ol>
@@ -466,11 +474,11 @@ dd{margin:0}
  <div class="w body">
   <div class="buddy"><img src="img/cat-tilt.jpg" alt="抱抱歪著頭"><div class="say">達摩跟我一樣圓圓的嗎？厚切牛舌要分我一片喔。<small>— 抱抱</small></div></div>
   <ol class="tl">
-   <li><span class="tm">上午</span><div class="bx"><span class="ti">達摩寺（西來院）</span><p>位在首里。單軌美栄橋 → 儀保站，再步行約 10 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=達磨寺+西来院+首里">地圖 →</a></div></li>
+   <li><span class="tm">上午</span><div class="bx"><img class="fi" src="img/ira-daruma.png" alt="達摩插圖"><span class="ti">達摩寺（西來院）</span><p>位在首里。單軌美栄橋 → 儀保站，再步行約 10 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=達磨寺+西来院+首里">地圖 →</a></div></li>
    <li><span class="tm">中午</span><div class="bx"><span class="ti">回市區午餐</span><p>單軌儀保 → 縣廳前或旭橋。</p></div></li>
-   <li><span class="tm">下午</span><div class="bx"><span class="ti">波上宮</span><p>蓋在海邊斷崖上的神社，旁邊就是波之上海灘。從縣廳前步行約 15–20 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=波上宮">地圖 →</a></div></li>
+   <li><span class="tm">下午</span><div class="bx"><img class="fi" src="img/ira-shrine.png" alt="神社插圖"><span class="ti">波上宮</span><p>蓋在海邊斷崖上的神社，旁邊就是波之上海灘。從縣廳前步行約 15–20 分鐘。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=波上宮">地圖 →</a></div></li>
    <li><span class="tm">16:30</span><div class="bx"><span class="ti">往久茂地走</span><p>波上宮到久茂地步行約 15 分鐘，也可以先回飯店放東西。</p></div></li>
-   <li class="k"><span class="tm">17:00</span><div class="bx ib"><img src="img/ira-yakiniku.png" alt="燒肉插圖"><div><span class="ti">ぶち 久茂地店</span><span class="tag">已訂位 17:00</span><p>炭火燒肉，Google 4.6 分，每人約 ¥3,000–7,000。必點厚切牛舌。地址：那霸市久茂地 3-12-1。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=ぶち+久茂地店">地圖 →</a></div></div></li>
+   <li class="k"><span class="tm">17:00</span><div class="bx"><img class="fi" src="img/ira-yakinikupeople.png" alt="大家一起吃燒肉插圖" style="width:96px"><div><span class="ti">ぶち 久茂地店</span><span class="tag">已訂位 17:00</span><p>炭火燒肉，Google 4.6 分，每人約 ¥3,000–7,000。必點厚切牛舌。地址：那霸市久茂地 3-12-1。</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=ぶち+久茂地店">地圖 →</a></div></div></li>
   </ol>
  </div>
 </section>
@@ -483,7 +491,23 @@ dd{margin:0}
  <div class="w body">
   <div class="buddy"><img src="img/cat-lazy.jpg" alt="抱抱在洗衣籃裡翻肚"><div class="say">自由日就是要耍廢，跟我一樣躺著也很好。<small>— 抱抱</small></div></div>
   <ol class="tl">
-   <li><span class="tm">全天</span><div class="bx"><span class="ti">尚未安排</span><p>飯店附近步行可到的地方：</p><div class="ideas"><span>國際通</span><span>第一牧志公設市場</span><span>壺屋陶器街</span><span>首里城（儀保／首里站）</span><span>吃一碗沖繩麵</span></div><img src="img/ira-soba.png" alt="沖繩麵插圖" style="width:90px;margin-top:8px"></div></li>
+   <li><span class="tm">全天</span><div class="bx"><span class="ti">尚未安排</span><p>飯店附近步行可到的地方：</p><div class="ideas"><span>國際通</span><span>第一牧志公設市場</span><span>壺屋陶器街</span><span>首里城（儀保／首里站）</span><span>吃一碗沖繩麵</span></div>
+   <p style="margin-top:14px;font-weight:700">沖繩必吃</p>
+   <div class="strip">
+    <figure><img src="img/ira-soba.png" alt=""><figcaption>沖繩麵</figcaption></figure>
+    <figure><img src="img/ira-tacorice.png" alt=""><figcaption>塔可飯</figcaption></figure>
+    <figure><img src="img/ira-goya.png" alt=""><figcaption>苦瓜炒什錦</figcaption></figure>
+    <figure><img src="img/ira-umibudo.png" alt=""><figcaption>海葡萄</figcaption></figure>
+    <figure><img src="img/ira-andagi.png" alt=""><figcaption>沙翁</figcaption></figure>
+    <figure><img src="img/ira-icecream.png" alt=""><figcaption>Blue Seal 冰淇淋</figcaption></figure>
+   </div>
+   <p style="margin-top:14px;font-weight:700">沖繩風情</p>
+   <div class="strip">
+    <figure><img src="img/ira-shurijo.png" alt=""><figcaption>首里城</figcaption></figure>
+    <figure><img src="img/ira-sanshin.png" alt=""><figcaption>三線</figcaption></figure>
+    <figure><img src="img/ira-eisa.png" alt=""><figcaption>Eisa 太鼓舞</figcaption></figure>
+    <figure><img src="img/ira-omiyage.png" alt=""><figcaption>買伴手禮</figcaption></figure>
+   </div></div></li>
    <li class="k"><span class="tm">晚上</span><div class="bx"><span class="ti">收行李、確認明早交通</span><p>明天 06:00 就要出門。查好首班車，或請飯店櫃台幫忙叫計程車。</p><span class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85&amp;destination=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;travelmode=transit">美栄橋 → 機場班次 →</a><a class="map" href="https://www.yui-rail.co.jp/">Yui Rail 時刻表 →</a></span></div></li>
   </ol>
  </div>
@@ -498,7 +522,7 @@ dd{margin:0}
   <div class="buddy"><img src="img/cat-dora.jpg" alt="抱抱戴著竹蜻蜓帽子"><div class="say">戴上竹蜻蜓，一起飛回家囉！<small>— 抱抱</small></div></div>
   <ol class="tl">
    <li><span class="tm">06:00</span><div class="bx"><span class="ti">退房出發</span><p>單軌首班車時間很緊，建議搭計程車到機場（約 15 分鐘），或前一晚查好美栄橋的首班車。</p><span class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85&amp;destination=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;travelmode=transit">美栄橋 → 機場班次 →</a><a class="map" href="https://www.yui-rail.co.jp/">Yui Rail 時刻表 →</a></span></div></li>
-   <li><span class="tm">06:45</span><div class="bx"><span class="ti">抵達那霸機場報到</span><p>樂桃報到截止約為起飛前 50 分鐘（07:25）。</p></div></li>
+   <li><span class="tm">06:45</span><div class="bx"><img class="fi" src="img/ira-passport.png" alt="護照插圖"><span class="ti">抵達那霸機場報到</span><p>樂桃報到截止約為起飛前 50 分鐘（07:25）。</p></div></li>
    <li class="k"><span class="tm">08:15</span><div class="bx"><span class="ti">MM921 起飛</span></div></li>
    <li class="k"><span class="tm">08:55</span><div class="bx"><span class="ti">抵達桃園（台灣時間）</span><p>歡迎回家！</p></div></li>
   </ol>
@@ -523,7 +547,7 @@ dd{margin:0}
 
 <section class="pane" id="pay" style="--c:#2bb5d6">
  <div class="w body">
-  <h2 class="sec">旅費記帳</h2>
+  <div class="sechd"><h2 class="sec">旅費記帳</h2><img src="img/ira-wallet.png" alt="從錢包拿錢的人插圖" style="width:clamp(48px,11vw,68px)"></div>
   <div class="buddy"><img src="img/cat-hi.jpg" alt="抱抱盯著鏡頭"><div class="say">每一筆都要記清楚，我的伴手罐罐也算進去喔！<small>— 抱抱</small></div></div>
   <div class="sum">
    <div><span>總花費</span><b id="tJ">¥0</b><span id="tT">≈ NT$0</span></div>
@@ -553,7 +577,7 @@ dd{margin:0}
 
 <section class="pane" id="todo">
  <div class="w body">
-  <h2 class="sec">出發前清單</h2>
+  <div class="sechd"><h2 class="sec">出發前清單</h2><img src="img/ira-check.png" alt="指著清單確認的人插圖" style="width:clamp(60px,14vw,84px)"></div>
   <div class="buddy"><img src="img/cat-box.jpg" alt="抱抱坐在收納箱裡"><div class="say">出門前要先安排好我的保母喔！<small>— 抱抱</small></div></div>
   <p class="pc" id="pc">0 / 13</p>
   <div class="prog"><i id="bar"></i></div>
@@ -581,7 +605,7 @@ dd{margin:0}
 <button class="fab" id="fab" type="button" aria-haspopup="dialog"><img src="img/cat-go.jpg" alt="">¥ 換算</button>
 <div class="sheet" id="sheet">
  <div class="calc" role="dialog" aria-modal="true" aria-labelledby="ctitle">
-  <div class="ch"><h2 id="ctitle">日圓換算</h2><button type="button" id="cclose" aria-label="關閉">×</button></div>
+  <div class="ch"><h2 id="ctitle"><img src="img/ira-yen.png" alt="" style="width:30px;vertical-align:-6px;margin-right:8px">日圓換算</h2><button type="button" id="cclose" aria-label="關閉">×</button></div>
   <div class="disp" aria-live="polite">
    <div class="in"><span id="cfrom">日圓 ¥</span><b id="cin">0</b></div>
    <div class="out"><span id="cto">台幣 NT$</span><b id="cout">0</b></div>
