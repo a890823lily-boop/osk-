@@ -10,7 +10,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const NOW=(()=>{const q=new URLSearchParams(location.search).get('now');const d=q?new Date(q):null;return d&&!isNaN(d)?()=>new Date(d):()=>new Date()})();
 
 if(!calm)document.documentElement.classList.add('anim');
-else qs('.hero .car').forEach(c=>c.remove());
+else qs('.hero .car, .mmap .walker animateMotion').forEach(c=>c.remove());
 
 /* ---------- 特效：彩帶、噴花 ---------- */
 let fx=null;
