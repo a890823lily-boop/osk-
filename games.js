@@ -32,7 +32,7 @@ const PRIZES = [
   { id: 'icecream', img: 'img/ira-icecream.png', name: '冰淇淋', note: 'Blue Seal 冰淇淋，集合地點就在店前。' },
   { id: 'shisa', img: 'img/ira-shisa.png', name: '風獅爺', note: '屋頂上守護家的シーサー。' },
   { id: 'jinbe', img: 'img/ira-jinbe.png', name: '鯨鯊', note: '1/25 在美麗海水族館見面。' },
-  { id: 'soba', img: 'img/ira-soba.png', name: '沖繩麵', note: '1/27 自由日的午餐候選。' },
+  { id: 'soba', img: 'img/ira-soba.png', name: '沖繩麵', note: '1/27 自由日逛街可以吃。' },
   { id: 'daruma', img: 'img/ira-daruma.png', name: '達摩', note: '1/26 去首里的達摩寺。' },
   { id: 'torii', img: 'img/ira-torii.png', name: '鳥居', note: '波上宮在海邊的懸崖上。' },
   { id: 'yui', img: 'img/ira-yui.png', name: '單軌電車', note: 'ゆいレール，從美栄橋站到機場。' },
@@ -965,7 +965,7 @@ GAMES.map = {
     }
     const STEPS = [
       [1, '1/24（日）20:50', '搭樂桃 MM930 降落那霸機場，坐單軌電車到美栄橋站。', '#d1'],
-      [0, '1/24（日）晚上', '入住 HOTEL STRATA NAHA，這 4 晚都住這裡。', '#hotel'],
+      [0, '1/24（日）晚上', '入住 HOTEL STRATA NAHA，宵夜去暖暮拉麵。', '#hotel'],
       [0, '1/25（一）08:20', '到縣廳前 RYUBO 百貨 BLUE SEAL 店前集合，一日遊出發！', '#d2'],
       [4, '1/25（一）09:00', '美國村集合點，其他旅客也在這裡上車。', '#d2'],
       [5, '1/25（一）09:40', '萬座毛：看像大象鼻子的懸崖，停留 30 分鐘。', '#d2'],
@@ -973,8 +973,8 @@ GAMES.map = {
       [6, '1/25（一）12:30', '美麗海水族館玩 3.5 小時，海豚秀 13:00、15:00。', '#d2'],
       [4, '1/25（一）17:20', '在美國村解散（也可以坐到 18:10 回縣廳前）。', '#d2'],
       [2, '1/26（二）', '參拜蓋在海邊懸崖上的波上宮。', '#d3'],
-      [3, '1/26（二）', '去首里的達摩寺，晚上 17:00 在ぶち 久茂地店吃燒肉。', '#d3'],
-      [0, '1/27（三）', '自由日！睡飽再出門，國際通就在飯店旁邊。', '#d4'],
+      [3, '1/26（二）', '去首里的達摩寺，17:00 吃ぶち燒肉，再逛淳久堂。', '#d3'],
+      [0, '1/27（三）', '自由日！中午走去第一牧志公設市場吃海鮮。', '#d4'],
       [1, '1/28（四）08:15', '搭 MM921 回台北，下次見了沖繩！', '#d5']
     ];
     const tbtn = document.createElement('button'); tbtn.type = 'button'; tbtn.className = 'dboost mtour'; tbtn.textContent = '行程導覽';
